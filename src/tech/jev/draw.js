@@ -1,9 +1,10 @@
 // Jev: the drawings. Their labels are in en.js and vi.js, under `art`.
-// The LLM is a blue brain (slow, writes); Jev is a small yellow box (fast, answers with a number).
+// The LLM is a blue brain (slow, writes); Jev is a yellow box (fast, answers with a number).
 // Running example: the shop's support desk from Building with Claude, order 418.
 import { T, L, C, R, A, brain } from "../../draw.js";
 
-const jevBox = (cx, cy, w = 56, h = 48, sz = 16) => R(cx - w / 2, cy - h / 2, w, h, "fy", "", 10) + T(cx, cy + sz * .35, "Jev", { c: "on b", size: sz });
+const jevBox = (cx, cy, w = 56, h = 48, sz = 16, sub = "") => R(cx - w / 2, cy - h / 2, w, h, "fy", "", 10) +
+  (sub ? T(cx, cy - 4, "Jev", { c: "on b", size: sz }) + T(cx, cy + 16, sub, { c: "on sm", size: 11.5, max: w - 6 }) : T(cx, cy + sz * .35, "Jev", { c: "on b", size: sz }));
 const clock = (x, y) => C(x, y, 8, "fk") + L(x, y, x, y - 5, "thin") + L(x, y, x + 4, y, "thin");
 const coin = (x, y) => C(x, y, 8, "fc") + T(x, y + 4, "$", { c: "on b", size: 11 });
 
@@ -13,12 +14,14 @@ export default {
     let s = "";
     t.qs.forEach((q, i) => {
       const x = 58 + i * 102;
-      s += R(x - 46, 16, 92, 28, "ft", "thin", 6) + T(x, 35, q, { size: 13, max: 82 }) + A(x, 46, x, 66, "thin", 7);
-      s += brain(x, 96, .5) + T(x, 136, "LLM", { c: "sm b blu" }) + clock(x - 12, 156) + coin(x + 12, 156);
-      if (i < 2) s += A(x + 30, 96, x + 72, 96, "thin", 7);
+      s += R(x - 46, 12, 92, 28, "ft", "thin", 6) + T(x, 31, q, { size: 13, max: 82 }) + A(x, 42, x, 62, "thin", 7);
+      s += brain(x, 84, .44) + T(x, 117, "LLM", { c: "sm b blu" }) + R(x - 28, 123, 56, 32, "fk", "", 6);
+      for (const y of [131, 139, 147]) s += L(x - 20, y, y === 147 ? x + 6 : x + 20, y, "thin faint");
+      s += clock(x - 12, 170) + coin(x + 12, 170);
+      if (i < 2) s += A(x + 26, 84, x + 74, 84, "thin", 7);
     });
-    s += L(262, 168, 262, 180, "thin dash") + L(262, 180, 58, 180, "thin dash") + A(58, 180, 58, 170, "thin dash", 6);
-    return s + T(160, 204, t.loopCap, { c: "sm mut", max: 300 });
+    s += L(262, 180, 262, 188, "thin dash") + L(262, 188, 58, 188, "thin dash") + A(58, 188, 58, 180, "thin dash", 6);
+    return s + T(160, 210, t.loopCap, { c: "sm mut", max: 300 });
   },
   jevAsk(lb) {
     const t = lb.jev;
@@ -26,16 +29,17 @@ export default {
     s += R(26, 128, 90, 30, "ft", "thin", 6) + T(71, 148, t.q, { c: "b", size: 14, max: 80 });
     s += A(134, 70, 164, 88, "thin", 7) + A(118, 143, 164, 116, "thin", 7) + jevBox(198, 102, 60, 56, 18);
     s += A(230, 102, 252, 102, "thin", 7) + R(256, 76, 56, 52, "fb", "", 10) + T(284, 97, t.yes, { c: "on sm", size: 12 }) + T(284, 117, t.pct, { c: "on b", size: 15, max: 48 });
-    return s + T(160, 196, t.askCap, { c: "sm mut", max: 300 });
+    s += A(284, 130, 284, 146, "thin", 6) + R(240, 150, 76, 34, "ft", "thin", 6) + T(278, 167, t.act, { size: 11.5, max: 68 });
+    return s + T(160, 208, t.askCap, { c: "sm mut", max: 300 });
   },
   jevPair(lb) {
     const t = lb.jev;
-    let s = L(160, 12, 160, 208, "dash thin faint") + C(160, 110, 13, "fk") + T(160, 116, "+", { c: "b", size: 18 });
-    s += T(80, 26, "LLM", { c: "b blu" }) + T(80, 52, t.sys2, { c: "sm mut", max: 138 }) + brain(80, 100, .7);
-    s += R(22, 146, 116, 46, "fk", "", 10) + T(80, 169, t.reply, { size: 12, max: 104 });
-    s += T(240, 26, "Jev", { c: "b" }) + T(240, 52, t.sys1, { c: "sm mut", max: 138 }) + jevBox(240, 100, 60, 50, 17);
-    s += R(196, 146, 88, 46, "fb", "", 10) + T(240, 169, `${t.q}\n${t.pct}`, { c: "on", size: 13, max: 76 });
-    return s;
+    let s = R(8, 26, 100, 64, "fk", "", 6) + T(58, 58, t.msg, { size: 11.5, max: 90 }) + A(110, 58, 126, 58, "thin", 7);
+    s += jevBox(150, 58, 44, 36, 14) + T(150, 100, t.sys1, { c: "sm mut", max: 100 }) + A(174, 58, 190, 58, "thin", 7);
+    s += R(194, 30, 80, 56, "fb", "", 10) + T(234, 58, `${t.q}\n${t.pct}`, { c: "on b", size: 13, max: 62 });
+    s += A(226, 88, 206, 126, "thin", 7) + brain(190, 158, .6) + T(272, 148, "LLM", { c: "b blu" }) + T(272, 172, t.sys2, { c: "sm mut", max: 88 });
+    s += A(156, 158, 128, 158, "thin", 7) + R(8, 134, 116, 48, "fk", "", 10) + T(66, 158, t.reply, { size: 12, max: 104 });
+    return s + T(160, 208, t.pairCap, { c: "sm mut", max: 300 });
   },
   jevRoute(lb) {
     const t = lb.jev;
@@ -48,9 +52,9 @@ export default {
   jevGuard(lb) {
     const t = lb.jev;
     let s = R(8, 40, 124, 30, "ft", "thin", 6) + T(18, 60, "$ npm test", { a: "start", size: 13, max: 108 });
-    s += R(8, 140, 124, 30, "ft", "thin", 6) + T(18, 160, "$ rm -rf shop/", { a: "start", size: 13, max: 108 });
+    s += R(8, 140, 124, 30, "ft", "thin", 6) + T(18, 160, "$ rm -rf shop/", { a: "start", size: 13, max: 108 }) + T(70, 186, t.rmNote, { c: "sm mut", max: 120 });
     s += A(134, 58, 152, 88, "thin", 7) + A(134, 152, 152, 126, "thin", 7);
-    s += R(154, 80, 56, 56, "fy", "", 10) + T(182, 104, "Jev", { c: "on b", size: 15 }) + T(182, 124, t.risky, { c: "on sm", size: 11.5, max: 50 });
+    s += jevBox(182, 108, 56, 56, 15, t.risky);
     s += A(212, 96, 232, 64, "thin", 7) + R(236, 36, 76, 44, "fm", "", 10) + T(274, 54, t.lowP, { c: "on sm", size: 11.5 }) + T(274, 72, t.run, { c: "on b", size: 13, max: 66 });
     s += A(212, 120, 232, 152, "thin", 7) + R(236, 136, 76, 44, "fc", "", 10) + T(274, 154, t.highP, { c: "on sm", size: 11.5 }) + T(274, 172, t.block, { c: "on b", size: 13, max: 66 });
     return s + T(160, 206, t.guardCap, { c: "sm mut", max: 300 });
