@@ -32,14 +32,34 @@ export default {
     s += A(284, 130, 284, 146, "thin", 6) + R(240, 150, 76, 34, "ft", "thin", 6) + T(278, 167, t.act, { size: 11.5, max: 68 });
     return s + T(160, 208, t.askCap, { c: "sm mut", max: 300 });
   },
+  jevMany(lb) {
+    const t = lb.jev;
+    let s = R(8, 66, 94, 62, "fk", "", 6) + T(55, 97, t.msg, { size: 11, max: 84 }) + A(104, 97, 118, 97, "thin", 7) + jevBox(144, 97, 48, 42, 15);
+    t.many.forEach(([q, a], i) => {
+      const y = 22 + i * 56;
+      s += A(170, 97 + (i - 1) * 8, 194, y + 22 - (i - 1) * 4, "thin", 6) + R(198, y, 116, 44, "fb", "", 8) + T(256, y + 17, q, { c: "on sm", size: 11.5, max: 104 });
+      if (a) s += T(256, y + 36, a, { c: "on b", size: 13, max: 104 });
+      else for (let k = 0; k < 5; k++) s += C(232 + k * 12, y + 31, 4, k < 4 ? "fi" : "", "on-s");
+    });
+    return s + T(160, 208, t.manyCap, { c: "sm mut", max: 300 });
+  },
   jevPair(lb) {
     const t = lb.jev;
     let s = R(8, 26, 100, 64, "fk", "", 6) + T(58, 58, t.msg, { size: 11.5, max: 90 }) + A(110, 58, 126, 58, "thin", 7);
-    s += jevBox(150, 58, 44, 36, 14) + T(150, 100, t.sys1, { c: "sm mut", max: 100 }) + A(174, 58, 190, 58, "thin", 7);
+    s += jevBox(150, 58, 44, 36, 14) + T(150, 100, t.jevDoes, { c: "sm mut", max: 100 }) + A(174, 58, 190, 58, "thin", 7);
     s += R(194, 30, 80, 56, "fb", "", 10) + T(234, 58, `${t.q}\n${t.pct}`, { c: "on b", size: 13, max: 62 });
-    s += A(226, 88, 206, 126, "thin", 7) + brain(190, 158, .6) + T(272, 148, "LLM", { c: "b blu" }) + T(272, 172, t.sys2, { c: "sm mut", max: 88 });
+    s += A(226, 88, 206, 126, "thin", 7) + brain(190, 158, .6) + T(272, 148, "LLM", { c: "b blu" }) + T(272, 172, t.llmDoes, { c: "sm mut", max: 88 });
     s += A(156, 158, 128, 158, "thin", 7) + R(8, 134, 116, 48, "fk", "", 10) + T(66, 158, t.reply, { size: 12, max: 104 });
     return s + T(160, 208, t.pairCap, { c: "sm mut", max: 300 });
+  },
+  jevSystems(lb) {
+    const t = lb.jev;
+    let s = L(160, 12, 160, 208, "dash thin faint") + C(160, 110, 13, "fk") + T(160, 116, "+", { c: "b", size: 18 });
+    s += T(80, 26, "LLM", { c: "b blu" }) + T(80, 52, t.sys2, { c: "sm mut", max: 138 }) + brain(80, 100, .7);
+    s += R(22, 146, 116, 46, "fk", "", 10) + T(80, 169, t.reply, { size: 12, max: 104 });
+    s += T(240, 26, "Jev", { c: "b" }) + T(240, 52, t.sys1, { c: "sm mut", max: 138 }) + jevBox(240, 100, 60, 50, 17);
+    s += R(196, 146, 88, 46, "fb", "", 10) + T(240, 169, `${t.q}\n${t.pct}`, { c: "on", size: 13, max: 76 });
+    return s;
   },
   jevRoute(lb) {
     const t = lb.jev;
