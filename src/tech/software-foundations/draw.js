@@ -59,7 +59,7 @@ export default {
     let s = bust(30, 58, "fk", .8) + bust(30, 98, "fk", .8) + bust(30, 138, "fk", .8) + T(12, 36, t.users, { a: "start", c: "sm mut", max: 70 });
     s += A(50, 108, 80, 108, "thin", 6) + R(85, 72, 14, 72, "fy", "", 4) + T(92, 166, t.youLimit, { c: "sm b", size: 12, max: 84 });
     s += A(102, 108, 126, 108, "thin", 6) + T(167, 66, t.shop, { c: "b", size: 13, max: 90 }) + server(130, 78, 74, 60);
-    s += A(206, 108, 218, 108, "thin", 6) + R(219, 72, 14, 72, "fy", "", 4) + T(226, 166, t.theyLimit, { c: "sm b", size: 12, max: 80 });
+    s += A(206, 108, 218, 108, "thin", 6) + R(219, 72, 14, 72, "fy", "", 4) + T(226, 166, t.theyLimit, { c: "sm b", size: 12, max: 92 });
     s += A(235, 108, 249, 108, "thin", 6) + R(251, 80, 63, 56, "ft", "", 8) + T(282.5, 108, t.outside, { size: 12, max: 56 });
     return s + T(160, 206, t.bothCap, { c: "sm mut", max: 300 });
   },
