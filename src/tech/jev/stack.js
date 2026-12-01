@@ -1,7 +1,7 @@
 export default {
   slug: "jev",
   date: "2026-12-01",
-  by: "Duy Chung",
+  by: { name: "Duy Chung", url: "https://www.linkedin.com/in/chung-khanh-duy-61914317/" },
   related: "building-with-claude",
   panels: [["jevLoop"], ["jevAsk"], ["jevMany"], ["jevPair"], ["jevSystems"], ["jevRoute"], ["jevGuard"]],
   resources: [
