@@ -125,11 +125,12 @@ export function deeper(t, resources, text) {
 
 // *italic* and **bold** in book text
 export const rich = s => E(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\*(.+?)\*/g, "<em>$1</em>");
-// card text: `…` is code (a command, a path, a key), [words](https://…) a link to an official page and [words](slug) a
-// link to another stack on Minideas in the same language (checked once every page exists). Card stacks sit at /<lang>/<slug>/.
+// card text: `…` is code (a command, a path, a key), [words](https://…) a link to an official page (opens in a new tab,
+// like the Go deeper links) and [words](slug) a link to another stack on Minideas in the same language (checked once every
+// page exists). Card stacks sit at /<lang>/<slug>/.
 export const siteLinks = [];
 export const linked = (s, t) => E(s).replace(/`([^`]+)`/g, "<code>$1</code>")
-  .replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, '<a href="$2">$1</a>')
+  .replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
   .replace(/\[([^\]]+)\]\(([a-z0-9-]+)\)/g, (_, words, slug) => { siteLinks.push([t.lang, slug]); return `<a href="${linker(2)(t.lang, slug)}">${words}</a>`; });
 
 // the writer's name, linked to their site if `by` has one
