@@ -120,6 +120,7 @@ a:focus-visible, button:focus-visible, .track:focus-visible { outline: 3px solid
 .shelf-label + .tile-grid { margin-top: 14px; }
 .edition { margin: 6px 0 0; font-size: 13.5px; color: var(--ink-2); }
 .dateline { margin: 6px 0 0; font-size: 13.5px; color: var(--ink-2); }
+.dateline > span { white-space: nowrap; } /* "Updated 5 December 2026" wraps as a whole */
 .gist + .dateline { margin-top: 8px; }
 /* a contributor's name, above the date, after a circle with their initials */
 .byline { display: flex; align-items: center; gap: 12px; margin: 14px 0 0; font-size: 15px; color: var(--ink-2); }

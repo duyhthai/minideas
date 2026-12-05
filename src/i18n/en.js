@@ -38,6 +38,7 @@ export default {
     reviewBy: name => `Review by ${name}`,
     published: date => `Published ${date}`,
     publishedOn: (site, date) => `First published on ${site}, ${date}`,
+    updated: date => `Updated ${date}`,
     readTime: n => `${n} min read`,
     wordsPerMinute: 230,
     share: "Share",

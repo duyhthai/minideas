@@ -44,6 +44,9 @@ export const booksIn = t => BOOKS.filter(b => b[t.lang]);
 // When something went on the site: a collection's or standalone idea's `date`, a book's `added` (a book's `date` is
 // when the review was written, e.g. when it first appeared on Sâu Sách). Things added after launch day (the earliest of these) are marked "New".
 export const siteDate = item => item.added || item.date;
+// The latest day something went into it: for a collection, the newest of its ideas' own `date`s when one was added
+// later, so a collection that gains an idea shows "New" on its tile and "Updated …" on its page again.
+export const latestDate = item => [siteDate(item), ...(item.ideas || []).map(idea => idea.date).filter(Boolean)].sort().pop();
 export const LAUNCH = [...SHELF, ...BOOKS].map(siteDate).sort()[0];
 export const NEW_DAYS = 14;
 export const sizeOf = file => { const [width, height] = jpegSize(file); return { width, height }; };

@@ -38,6 +38,7 @@ export default {
     reviewBy: name => `Người review: ${name}`,
     published: date => `Đăng ngày ${date}`,
     publishedOn: (site, date) => `Đăng lần đầu trên ${site} ngày ${date}`,
+    updated: date => `Cập nhật ngày ${date}`,
     readTime: n => `${n} phút đọc`,
     wordsPerMinute: 330, // a Vietnamese word is one syllable, so the same text has about 1.4× as many
     share: "Chia sẻ",

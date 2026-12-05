@@ -4,7 +4,7 @@ import { E } from "../draw.js";
 import { BOOKS, LANGS, en } from "../content.js";
 import { INDEX, SITE_URL, REPO_URL, OWNER } from "./config.js";
 import { BRAND_MARK, THEME_ICONS, SHARE_ICONS, MAIL_ICON, SUGGEST_ICON, GITHUB_ICON, SHARE_ICON } from "./icons.js";
-import { COLLECTIONS, siteDate, LAUNCH, NEW_DAYS } from "./shelves.js";
+import { COLLECTIONS, latestDate, LAUNCH, NEW_DAYS } from "./shelves.js";
 import { ogUrl } from "./pictures.js";
 
 // The icon (src/assets/icon.svg, a bulb with an "m" filament) becomes the favicon, app icons and web manifest
@@ -22,9 +22,9 @@ export const SITE_LD = SITE_URL ? `<script type="application/ld+json">${JSON.str
 // light and dark) or a book's cover photo; the title says what it is, so the picture is decorative.
 export const tile = (href, pic, title, caption = "", mark = "") =>
   `<li><a class="tile" href="${href}"><span class="tile-art">${pic}</span><span class="tile-body">${mark}<h3 class="tile-title">${E(title)}</h3>${caption}</span></a></li>`;
-// "New" for NEW_DAYS after something is added; site.js shows it only until then, so an old build doesn't keep saying it
+// "New" for NEW_DAYS after something is added (or an idea is added to a collection); site.js shows it only until then, so an old build doesn't keep saying it
 const addDays = (iso, n) => new Date(Date.parse(`${iso}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
-export const newMark = (t, item) => siteDate(item) > LAUNCH ? `<span class="new-mark" data-until="${addDays(siteDate(item), NEW_DAYS)}" hidden>${E(t.ui.new)}</span>` : "";
+export const newMark = (t, item) => latestDate(item) > LAUNCH ? `<span class="new-mark" data-until="${addDays(latestDate(item), NEW_DAYS)}" hidden>${E(t.ui.new)}</span>` : "";
 // the title of a collection, idea or book in this language (a book may not have one)
 function titleOf(t, name) {
   if (COLLECTIONS.some(c => c.id === name)) return t.collections[name]?.title;
@@ -137,12 +137,15 @@ export const linked = (s, t) => E(s).replace(/`([^`]+)`/g, "<code>$1</code>")
 const nameLink = by => by.url ? `<a href="${E(by.url)}" target="_blank" rel="author noopener">${E(by.name)}</a>` : E(by.name);
 // "By Anna Nguyen" (say: t.ui.by)
 export const writer = (say, by) => E(say("\0")).replace("\0", nameLink(by));
-// "Published 8 November 2026" (or where a review first appeared), plus any extras such as reading time, under the
-// writer's name, beside their initials.
-// item: a collection, idea or book, with its date, its writer (`by`) and, for a book, any `source`.
-export function dateline(t, { date, by, author, source }, ...extra) {
-  const line = E(source ? t.ui.publishedOn(source, "\0") : t.ui.published("\0")).replace("\0", `<time datetime="${date}">${E(t.ui.date(date))}</time>`);
-  const when = `<p class="dateline">${[line, ...extra.map(E)].join(" · ")}</p>`;
+// "Published 8 November 2026" (or where a review first appeared), then "Updated …" if something was added later, plus
+// any extras such as reading time, under the writer's name, beside their initials.
+// item: a collection, idea or book, with its date, its writer (`by`), for a book any `source`, and for a collection
+// the day its newest idea was added (`updated`).
+export function dateline(t, { date, by, author, source, updated }, ...extra) {
+  const time = (say, iso) => E(say("\0")).replace("\0", `<time datetime="${iso}">${E(t.ui.date(iso))}</time>`);
+  const line = time(source ? s => t.ui.publishedOn(source, s) : t.ui.published, date);
+  const parts = [line, ...(updated > date ? [time(t.ui.updated, updated)] : []), ...extra.map(E)];
+  const when = `<p class="dateline">${parts.map(part => `<span>${part}</span>`).join(" · ")}</p>`;
   return by ? byline(t, by, author ? t.ui.reviewBy : t.ui.by, when) : when;
 }
 // The initials mean "who wrote this" everywhere on the site, so next to them a writer's name stands alone, a book's

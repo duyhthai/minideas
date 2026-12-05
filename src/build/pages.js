@@ -4,7 +4,7 @@ import { LANGS } from "../content.js";
 import { HOME_PREVIEW } from "./config.js";
 import { tile, tileBy, newMark, relatedCard, linker, shell, shareButton, deeper, rich, linked, dateline, readMinutes } from "./layout.js";
 import { BRAND_MARK, SHELF_ICONS, SERIES_ICON } from "./icons.js";
-import { shelfIn, langsOf, photoSource, jpegSize, booksIn, siteDate } from "./shelves.js";
+import { shelfIn, langsOf, photoSource, jpegSize, booksIn, siteDate, latestDate } from "./shelves.js";
 import { art, sketchPicture, drawing, images, ideaImage, bookArt, bookImage, homePreviewTile, collectionImage, tileDrawing, bookTileArt } from "./pictures.js";
 
 // home-page tiles, for a page `depth` folders below the site root: one per shelf item (a collection's ideas are on its
@@ -30,7 +30,7 @@ export function homePage(t) {
   const ideaTiles = shelf.map(item => shelfTile(t, item, 1)).join("");
   const bookTiles = books.map(b => bookTile(t, b, 1)).join("");
   // the newest stack on the site leads: its tile is always wide (.lead in style.css); Tech wins a tie
-  const booksLead = books.length && (!shelf.length || siteDate(books[0]) > siteDate(shelf[0]));
+  const booksLead = books.length && (!shelf.length || siteDate(books[0]) > latestDate(shelf[0]));
   const tiles = !books.length ? `<ul class="tile-grid shelf-grid shelf lead">${ideaTiles}</ul>` :
     `<h2 class="shelf-label">${SHELF_ICONS.tech}<span>${E(t.ui.shelfTech)}</span></h2><ul class="tile-grid shelf-grid${booksLead ? "" : " lead"}">${ideaTiles}</ul>
 <h2 class="shelf-label">${SHELF_ICONS.books}<span>${E(t.ui.shelfBooks)}</span></h2><ul class="tile-grid shelf-grid${booksLead ? " lead" : ""}">${bookTiles}</ul>`;
@@ -66,7 +66,7 @@ export function collectionPage(t, c) {
   <p class="eyebrow">${E(t.ui.ideaCount(c.ideas.length))}</p>
   <h1>${E(ct.title)}</h1>
   <p class="lede">${E(ct.lede)}</p>
-  ${dateline(t, c)}
+  ${dateline(t, { ...c, updated: latestDate(c) })}
 </section>
 ${groups}
 </main>
