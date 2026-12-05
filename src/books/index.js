@@ -3,6 +3,6 @@
 //   full.js    the full review, written by tools/import-review.mjs
 //   draw.js    its drawings (optional), built from the helpers in src/draw.js
 //   photos/    the reviewer's photos
-export const BOOKS = ["atomic-habits", "the-shallows", "outliers", "steal-like-an-artist"];
-// Ready but not shown: the-second-world-war (later), the-hobbit (fiction is welcome; the owner hasn't decided on this one).
+export const BOOKS = ["the-shallows", "outliers", "steal-like-an-artist"];
+// Ready but not shown: atomic-habits (waits for the owner's own take and a cover photo), the-second-world-war (later), the-hobbit (fiction is welcome; the owner hasn't decided on this one).
 // Add one to BOOKS to publish it.
