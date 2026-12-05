@@ -101,11 +101,15 @@ Read "Writing explainers" and "Vietnamese text" in [CLAUDE.md](CLAUDE.md) first.
 
 ### 📚 Book reviews
 
-- ✅ Your own writing
+- ✅ Your own writing: a full review starts from words you wrote yourself. Its card stack, or a review that is only a card stack, can be drafted with AI tools (see below)
 - ✅ Any book, fiction or non-fiction. For a novel, write about what it made you think or feel rather than retelling the plot, and warn readers before you give away the ending
 - ✅ Photos you took or have the right to use, with a caption in each language you write
 - 🚫 Reviews pasted from other sites
 - The reviews from Sâu Sách, Duy's old book site, stay as he wrote them; typo reports are welcome.
+
+### 🤖 Using AI
+
+You're welcome to use AI tools to research, draft, draw or translate, except for the text of a full book review (see above). What you send goes out under your name, so check that every fact is right and that it says what you mean. Minideas may also use AI tools, mainly Claude, to help edit or translate what you send (see [Privacy](https://minideas.com/en/privacy/)).
 
 ## License
 
