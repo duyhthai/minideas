@@ -23,8 +23,11 @@ export function bookPhotos(b) {
   const inText = [...(original(b).intro || []), ...(original(b).sections || []).flatMap(s => s.body)].map(x => x?.photo);
   return [b.cover, ...(b.photos || []), ...photo(b.panels || []), ...photo(Object.values(b.art?.sections || {})), ...inText].filter(Boolean);
 }
-// the first section with a drawing (not a photo), for a book without a cover photo
-export const firstDrawing = b => Object.keys(b.art?.sections || {}).filter(n => b.art.sections[n][0] !== "photo").sort((x, y) => x - y)[0];
+// for a book without a cover photo: its first card drawn (not a photo), else the first section of its full review with a drawing
+export function firstDrawing(b) {
+  const sections = b.art?.sections || {}, n = Object.keys(sections).filter(n => sections[n][0] !== "photo").sort((x, y) => x - y)[0];
+  return (b.panels || []).find(p => p[0] !== "photo") || sections[n];
+}
 export function photoSource(b, file) { return join(ROOT, "src/books", b.slug, "photos", file); }
 // width × height from a JPEG's frame header, so the page reserves the right space before the photo loads
 export function jpegSize(file) {

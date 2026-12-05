@@ -73,12 +73,12 @@ export function bookArt(t, b, spec, where) {
   const bl = b[t.lang];
   return art({ ...t, art: { ...t.art, book: { ...bl.labels, title: bl.title, author: b.author, facts: bl.facts || [] } } }, spec, where);
 }
-// tile and share image: the title with the reviewer's photo of the book, else the first section drawing
+// tile and share image: the title with the reviewer's photo of the book, else its first drawing
 export function bookImage(t, b, name = b.slug) {
   const path = `og/${t.lang}/${name}.png`, first = firstDrawing(b);
   images[path] ??= { title: b[t.lang].title, footer: [b.author, ...(b.by ? [t.ui.reviewBy(b.by.name)] : [])].join(" · "), ...brand(t),
     ...(b.cover ? { photo: { file: photoSource(b, b.cover), ...sizeOf(photoSource(b, b.cover)) } }
-      : { drawing: first ? bookArt(t, b, b.art.sections[first], path) : "" }) };
+      : { drawing: first ? bookArt(t, b, first, path) : "" }) };
   return path;
 }
 // One stack in the home page's preview: its first drawing and title, or a book's cover and its title up to any colon
@@ -99,7 +99,7 @@ export const tileDrawing = svg => sketchPicture(svg, { viewBox: drawingViewBox(s
 export function bookTileArt(t, b, rel) {
   if (b.cover) { const { width, height } = sizeOf(photoSource(b, b.cover)); return `<img src="${rel}photos/${b.slug}/${b.cover}" alt="" width="${width}" height="${height}" loading="lazy" decoding="async">`; }
   const first = firstDrawing(b);
-  return first ? tileDrawing(bookArt(t, b, b.art.sections[first], `${t.lang}/${b.slug} tile`)) : "";
+  return first ? tileDrawing(bookArt(t, b, first, `${t.lang}/${b.slug} tile`)) : "";
 }
 // Writes the preview images and sketches into dir, rendering only the ones not in the cache. Returns how many it rendered.
 export async function writePictures(dir) {
