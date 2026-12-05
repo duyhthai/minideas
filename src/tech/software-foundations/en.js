@@ -15,6 +15,13 @@ export default {
       ["Retry, but wait longer each time", "Retrying at once only adds to the jam. A good client waits as long as Retry-After says; without it, it waits longer after each failure: 1 second, then 2, then 4. This is exponential backoff. A small random extra on each wait means clients turned away at the same moment don’t all return at the same moment."],
       ["Limits on both sides", "The services your app uses, such as payments, maps or email, limit you, more generously on a paid plan. Your own API should limit its users too, by API key, account or IP address, so one buggy app can’t slow the shop down for everyone."],
     ]},
+    "idempotency": { title: "Idempotency: tap Pay twice, pay once", gist: "Why a retried payment can charge a customer twice, and how an idempotency key makes retrying safe.", panels: [
+      ["Paying twice by accident", "A customer taps Pay for order 418, $30. The shop charges the card, but the reply gets lost on a weak connection, and the app keeps spinning. Did it fail? The customer can’t tell, so they tap again, and the shop charges $30 a second time."],
+      ["Twice should equal once", "Some actions are safe to repeat: press a lift button three times and still only one lift comes. “Charge $30” isn’t like that, because each repeat takes another $30. An action that gives the same result whether it runs once or many times is called idempotent."],
+      ["A label on each payment", "The fix starts in the app. Before the first try, it makes up a long random ID for this one payment, like a7f3… Every time it sends this payment, a second tap or a retry, it sends the same ID. A new order gets a new ID. This ID is the idempotency key."],
+      ["The server remembers", "Before charging, the shop’s server looks the key up in its table. New key: it charges the card, then saves the key with the result, “paid”. Key already there: no second charge, it just sends back the saved result. The customer’s second tap now gets “paid”, and they pay once."],
+      ["Two taps at the same moment", "One catch: two taps can reach the server at the same moment, both find no key, and both charge. So before charging, the server saves the key as “processing”, and the database takes each key only once. The second request is turned away; the app retries later, waiting longer each time as in “[Rate limits](rate-limiting)”, and gets the saved result."],
+    ]},
   },
 
   /* words inside the drawings (draw.js) */
@@ -25,6 +32,13 @@ export default {
       wait: "come back in 30 seconds",
       now: "retry at once", still: "still 429", grow: "wait longer each time", ok: "200 OK",
       users: "users", shop: "shop API", outside: "payments\nAPI", youLimit: "you limit\nyour users", theyLimit: "they limit\nyou", bothCap: "every link in the chain has its own limit",
+    },
+    idem: {
+      shop: "shop", pay: "Pay $30", lost: "reply lost", again: "Pay $30, again", statement: "card statement", order: "order 418", amount: "$30", twiceCap: "one order, charged twice",
+      safe: "safe to repeat", oneLift: "one lift comes", unsafe: "not safe to repeat", charge: "charge $30", total: "$60 taken", safeCap: "idempotent: once or many times, same result",
+      pay418: "pay $30 · order 418", pay419: "pay $12 · order 419", keyA: "key: a7f3", keyB: "key: c91e", first: "first try", retry: "retry", newOrder: "new order", keyCap: "same payment, same key; new payment, new key",
+      colKey: "key", colResult: "result", paid30: "paid $30", paid12: "paid $12", failed: "failed", card: "card", noCharge: "no 2nd charge", paid: "paid", sentBack: "saved result,\nsent back", tableCap: "seen this key? answer from the table",
+      sameMoment: "same moment", tap1: "tap 1 · a7f3", tap2: "tap 2 · a7f3", colStatus: "status", processing: "processing", goesOn: "charged once", later: "retry later", raceCap: "each key gets in only once",
     },
   },
 };
