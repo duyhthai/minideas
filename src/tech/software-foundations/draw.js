@@ -101,27 +101,30 @@ export default {
   },
   idemTable(lb) {
     const t = lb.idem;
-    let s = R(12, 12, 160, 28, "ft", "thin", 6) + T(22, 31, t.retryKey, { a: "start", size: 13, max: 140 }) + A(60, 42, 60, 62, "thin", 6);
-    s += R(12, 64, 198, 112, "fk", "", 6) + T(26, 84, t.colKey, { a: "start", c: "sm mut" }) + T(90, 84, t.colResult, { a: "start", c: "sm mut" }) + L(12, 92, 210, 92, "thin") + L(78, 70, 78, 170, "thin faint");
-    s += R(16, 98, 190, 22, "fy", "", 4) + T(26, 114, "a7f3", { a: "start", c: "on b", size: 13 }) + T(90, 114, t.paid30, { a: "start", c: "on b", size: 13, max: 112 });
-    s += T(26, 140, "b204", { a: "start", size: 13 }) + T(90, 140, t.paid18, { a: "start", size: 13, max: 112 });
-    s += T(26, 164, "e5d0", { a: "start", size: 13 }) + T(90, 164, t.failed, { a: "start", size: 13, max: 112 });
-    s += R(236, 12, 72, 34, "ft", "", 6) + T(272, 34, t.card, { size: 13, max: 62 }) + A(174, 26, 232, 29, "thin dash faint", 6) + cross(203, 27);
-    s += T(272, 64, t.noCharge, { c: "sm cor b", max: 92 });
-    s += A(210, 109, 236, 109, "thin", 6) + R(238, 94, 72, 30, "fm", "", 8) + T(274, 114, t.paid, { c: "on b", size: 13, max: 62 });
-    s += T(274, 146, t.sentBack, { c: "sm", size: 12, max: 82 });
-    return s + T(160, 206, t.tableCap, { c: "sm b", max: 300 });
+    let s = phone(14, 40, 54, 92);
+    s += T(109, 58, t.retry, { c: "sm b", max: 76 }) + A(70, 74, 148, 74, "thin", 7) + R(76, 66, 66, 17, "fy", "", 4) + T(109, 78.5, t.keyA, { c: "on b", size: 12, max: 58 });
+    s += A(148, 114, 72, 114, "thin", 7) + R(84, 104, 50, 20, "fm", "", 8) + T(109, 118.5, t.paid, { c: "on b", size: 13, max: 42 });
+    s += T(109, 147, t.sentBack, { c: "sm", size: 12, max: 82 });
+    s += R(150, 12, 166, 132, "ft", "", 8) + T(160, 29, t.shop, { a: "start", c: "b", size: 13, max: 90 }) + C(294, 25, 3, "fm") + C(304, 25, 3, "fm");
+    s += R(158, 38, 150, 98, "fk", "", 6) + T(166, 54, t.colKey, { a: "start", c: "sm mut" }) + T(207, 54, t.colResult, { a: "start", c: "sm mut", max: 90 }) + L(158, 60, 308, 60, "thin") + L(200, 44, 200, 132, "thin faint");
+    s += R(162, 64, 142, 21, "fy", "", 4) + T(166, 79, "a7f3", { a: "start", c: "on b", size: 13 }) + T(207, 79, t.paid30, { a: "start", c: "on b", size: 13, max: 90 });
+    s += T(166, 104, "c91e", { a: "start", size: 13 }) + T(207, 104, t.paid12, { a: "start", size: 13, max: 90 });
+    s += T(166, 126, "e5d0", { a: "start", size: 13 }) + T(207, 126, t.failed, { a: "start", size: 13, max: 90 });
+    s += A(278, 146, 278, 164, "thin dash faint", 6) + cross(278, 155) + T(266, 159, t.noCharge, { a: "end", c: "sm cor b", max: 100 });
+    s += R(250, 166, 56, 26, "ft", "", 5) + L(250, 174, 306, 174, "thin") + T(278, 187, t.card, { size: 12, max: 50 });
+    return s + T(160, 210, t.tableCap, { c: "sm b", max: 300 });
   },
   idemRace(lb) {
     const t = lb.idem;
-    let s = clock(22, 44) + T(38, 49, t.sameMoment, { a: "start", c: "sm b", max: 80 });
-    s += R(10, 66, 100, 28, "ft", "thin", 6) + T(60, 85, t.tap1, { size: 13, max: 88 });
-    s += R(10, 118, 100, 28, "ft", "thin", 6) + T(60, 137, t.tap2, { size: 13, max: 88 });
-    s += A(110, 80, 128, 98, "thin", 6) + A(110, 132, 128, 116, "thin", 6);
-    s += R(130, 70, 102, 72, "fk", "", 6) + T(138, 88, t.colKey, { a: "start", c: "sm mut" }) + T(172, 88, t.colStatus, { a: "start", c: "sm mut", max: 56 }) + L(130, 95, 232, 95, "thin");
-    s += R(134, 104, 94, 30, "fy", "", 4) + T(140, 123, "a7f3", { a: "start", c: "on b", size: 12 }) + T(174, 123, t.processing, { a: "start", c: "on b", size: 12, max: 54 });
-    s += A(232, 84, 250, 52, "thin", 6) + R(244, 16, 70, 40, "fm", "", 8) + T(279, 36, t.goesOn, { c: "on b", size: 12, max: 62 });
-    s += A(232, 128, 250, 158, "thin", 6) + R(242, 152, 74, 40, "fc", "", 8) + T(279, 172, t.later, { c: "on", size: 12, max: 66 });
-    return s + T(130, 208, t.raceCap, { c: "sm b", max: 220 });
+    let s = R(150, 12, 166, 92, "ft", "", 8) + T(160, 29, t.shop, { a: "start", c: "b", size: 13, max: 90 }) + C(294, 25, 3, "fm") + C(304, 25, 3, "fm");
+    s += R(158, 38, 150, 56, "fk", "", 6) + T(166, 54, t.colKey, { a: "start", c: "sm mut" }) + T(207, 54, t.colStatus, { a: "start", c: "sm mut", max: 90 }) + L(158, 60, 308, 60, "thin") + L(200, 44, 200, 90, "thin faint");
+    s += R(162, 66, 142, 22, "fy", "", 4) + T(166, 81, "a7f3", { a: "start", c: "on b", size: 13 }) + T(207, 81, t.processing, { a: "start", c: "on b", size: 13, max: 90 });
+    s += clock(20, 30) + T(36, 35, t.sameMoment, { a: "start", c: "sm b", max: 100 });
+    s += R(8, 46, 96, 26, "ft", "thin", 6) + T(56, 64, t.tap1, { size: 13, max: 86 }) + A(104, 59, 160, 75, "thin", 7);
+    s += R(8, 96, 96, 26, "ft", "thin", 6) + T(56, 114, t.tap2, { size: 13, max: 86 }) + A(104, 109, 156, 90, "thin", 7) + cross(138, 97);
+    s += A(56, 122, 56, 144, "thin", 6) + R(8, 146, 96, 26, "fc", "", 8) + T(56, 164, t.later, { c: "on b", size: 13, max: 86 });
+    s += A(278, 106, 278, 146, "thin", 7) + T(266, 130, t.goesOn, { a: "end", c: "sm b", max: 110 });
+    s += R(250, 148, 56, 28, "ft", "", 5) + L(250, 156, 306, 156, "thin") + T(278, 171, t.card, { size: 12, max: 50 });
+    return s + T(160, 208, t.raceCap, { c: "sm b", max: 300 });
   },
 };
