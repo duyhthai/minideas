@@ -36,7 +36,7 @@ No code needed. Write your draft anywhere (Google Docs, a blog, a note), then se
 
 ## Writing with GitHub
 
-**Start with [docs/adding-content.md](docs/adding-content.md).** It walks through adding an explainer or book notes, with examples to copy. [CLAUDE.md](CLAUDE.md) goes deeper into how the site is built; it is written for AI coding assistants but works for people too. If you use [Claude Code](https://claude.com/claude-code), `/new-explainer` and `/new-book-review` walk you through it.
+**Start with [docs/adding-content.md](docs/adding-content.md).** It walks through adding an explainer or book notes, with examples to copy. [CLAUDE.md](CLAUDE.md) goes deeper into how the site is built; it is written for AI coding assistants but works for people too. If you use [Claude Code](https://claude.com/claude-code), `/new-explainer` and `/new-book-notes` walk you through it.
 
 You need [Node 22](https://nodejs.org/), [git](https://git-scm.com/) and a GitHub account. No accounts or keys for the site's services: the build works offline with what's in the repo.
 

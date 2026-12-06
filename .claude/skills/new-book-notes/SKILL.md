@@ -1,5 +1,5 @@
 ---
-name: new-book-review
+name: new-book-notes
 description: Add a book to Minideas as a card stack. Usually book notes, drafted from the writer's highlights and reading notes (photos of highlighted pages, a handwritten note); or a review with an optional full article behind it, either one of Duy's old Sâu Sách reviews (through the importer) or one someone wrote themselves (pasted, a file, or a link sent through the Suggest form). Fiction or non-fiction. Use when asked to add, write, import or publish book notes or a book review, or to turn highlights or a submitted review into a stack.
 argument-hint: "[folder of highlight photos | Sâu Sách id | file or link to the review] [slug]"
 ---

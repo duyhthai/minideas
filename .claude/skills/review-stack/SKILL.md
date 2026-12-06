@@ -1,6 +1,6 @@
 ---
 name: review-stack
-description: Review a Minideas stack (a tech explainer, collection, idea in a collection, book notes or a book review) with fresh eyes, against the site's rules for writing, Vietnamese, drawings and book faithfulness. Read-only; returns findings ranked by severity, each with a suggested fix. Runs at the end of new-explainer and new-book-review, and on its own for a contributor's pull request, an edited stack, or before publishing. Use when asked to review, check or proofread a stack.
+description: Review a Minideas stack (a tech explainer, collection, idea in a collection, book notes or a book review) with fresh eyes, against the site's rules for writing, Vietnamese, drawings and book faithfulness. Read-only; returns findings ranked by severity, each with a suggested fix. Runs at the end of new-explainer and new-book-notes, and on its own for a contributor's pull request, an edited stack, or before publishing. Use when asked to review, check or proofread a stack.
 argument-hint: "[slug] [source: <path to the review or draft>] [decisions: <what the owner already approved>]"
 context: fork
 agent: general-purpose
