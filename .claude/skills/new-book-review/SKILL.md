@@ -1,18 +1,18 @@
 ---
 name: new-book-review
-description: Add a book review to Minideas as a card stack, with an optional full review behind it. The review is either one of Duy's old Sâu Sách reviews (through the importer) or a new one someone wrote themselves (pasted, a file, or a link sent through the Suggest form). Fiction or non-fiction. Use when asked to add, import or publish a book review, or to turn a submitted review into a stack.
-argument-hint: "[Sâu Sách id | file or link to the review] [slug]"
+description: Add a book to Minideas as a card stack. Usually book notes, drafted from the writer's highlights and reading notes (photos of highlighted pages, a handwritten note); or a review with an optional full article behind it, either one of Duy's old Sâu Sách reviews (through the importer) or one someone wrote themselves (pasted, a file, or a link sent through the Suggest form). Fiction or non-fiction. Use when asked to add, write, import or publish book notes or a book review, or to turn highlights or a submitted review into a stack.
+argument-hint: "[folder of highlight photos | Sâu Sách id | file or link to the review] [slug]"
 ---
 
-# Adding a book review
+# Adding a book (notes or a review)
 
 Read these first, and follow them over anything here that seems to disagree:
 
-- "A book review" in `docs/adding-content.md`: the file format, with an example.
-- In `CLAUDE.md`: "Adding things → Book review", "Owner preferences", "Vietnamese text" and "Drawing pitfalls".
-- A finished book to copy: `src/books/outliers/` (card stack plus full review), or `src/books/steal-like-an-artist/full.js` for a full review's shape.
+- "Book notes" in `docs/adding-content.md`: the file format, with an example.
+- In `CLAUDE.md`: "Adding things → Book notes" and "→ Book review", "Owner preferences", "Writing explainers", "Vietnamese text" and "Drawing pitfalls".
+- A finished book to copy: `src/books/atomic-habits/` (book notes), `src/books/outliers/` (card stack plus full review), or `src/books/steal-like-an-artist/full.js` for a full review's shape.
 
-The reviewer's words are the content. Card stacks condense what they wrote and add nothing: no new opinions, verdicts, comparisons, ratings they didn't give, or reading-time claims.
+**In a review,** the reviewer's words are the content: card stacks condense what they wrote and add nothing (no new opinions, verdicts, comparisons, ratings they didn't give, or reading-time claims). **In book notes,** the book is the content: say what it says, in its sense, and keep the writer's own take to the intro and the last card, in their voice.
 
 ## 0. Where you're working
 
@@ -22,6 +22,8 @@ The reviewer's words are the content. Card stacks condense what they wrote and a
 ## 1. Settle the source
 
 Ask about anything below you can't tell from the request. Ask everything in one go.
+
+**N. Book notes (the usual case).** The source is the writer's highlights: photos of highlighted pages and any notes, in `ideas/<slug>/` (local, ignored by git). Read every photo and transcribe the highlighted lines word for word, with page numbers, before planning: they are what the notes are built from, and quotes must match them exactly. Note the edition (publisher, translators) from the cover or the title page. Ask whether the writer has an intro (what made them pick up the book) or a few takeaways for a last card. Both are optional: without them, the abstract sums up the book like the other books' do, and the stack ends on the book's ideas. Never write an opinion in their voice that they didn't give. Ideas the book has but the photos don't can come in when they make the path clearer; say which ones you added.
 
 **A. A Sâu Sách review.** Only Duy's: ids 1, 2, 3, 6, 22, 26, 29, 43, 46 (`ideas/sausach/sausach-reviews.json` holds only those). Never import another member's review. Check `src/books/` first: The Hobbit (29) and The Second World War are already built, and publishing them only means adding them to `BOOKS`.
 
@@ -35,7 +37,7 @@ Ask about anything below you can't tell from the request. Ask everything in one 
 
 **Fiction** is welcome. The card stack covers what the book made the reviewer think or feel, not the plot, and leaves out the ending. If the full text gives the ending away, ask the reviewer whether to add a warning before that part (their words, at that spot) or cut it.
 
-**Credit.** A review by anyone other than Duy sets `by` in `book.js`: their name, or `{ name, url }` to link their site (https). It shows with their initials on the page and tile, and as "Review by …" on the share image and the newsletter draft, and the full review shares it. Duy's own reviews leave `by` out; the build credits them to him. A review sent through the Suggest form usually has the name and site to show in its `credit` field (“Your name and site”); if it's empty, ask for the name they want shown.
+**Credit.** Notes or a review by anyone other than Duy set `by` in `book.js`: their name, or `{ name, url }` to link their site (https). It shows with their initials on the page and tile, and as "Notes by …" (a card stack) or "Review by …" (a full review) on the share image and the newsletter draft; the full review shares it. Duy's own reviews leave `by` out; the build credits them to him. A review sent through the Suggest form usually has the name and site to show in its `credit` field (“Your name and site”); if it's empty, ask for the name they want shown.
 
 ## 2. Pick the slug
 
@@ -53,6 +55,7 @@ In both cases the original language's text is the source. A translation has the 
 
 - **A:** the review's folder in `ideas/sausach/Images/` (its `PhotosFolder`, or a folder named after the book). List every photo there and ask the owner which to use. The gallery holds every photo they pick, so ask before leaving one out.
 - **B:** the reviewer's files.
+- **N:** usually just the cover, from a photo of the writer's own copy. Crop it to the book (check the corners for background), correct the whites if the white cover came out grey (sharp's `normalise`, a little `modulate({ saturation })`), and, if creases or smudges show, push near-white, low-colour pixels to white with a smooth ramp so the lettering keeps its colour. If one edge drifts (a line near the spine narrows toward the bottom), the photo has perspective: measure the edge at a few heights and stretch each row so it's straight. Compare it beside the other covers on the home page before keeping it.
 
 Photos must be JPEGs, at most about 1600px on the long side, with their metadata removed. sharp is installed and drops metadata by default:
 
@@ -64,11 +67,14 @@ Placement follows the review: a photo it showed at the start of a section goes i
 
 ## 5. Plan the card stack, then stop
 
-One panel per idea of the review, in the review's order, usually 5–10. Show a list (heading, the sentence of the review it condenses, and a drawing idea or `["photo", file]`) and wait for an OK before writing it out. The first panel is also the home tile and the share image, so it must make sense on its own.
+**Notes:** plan a path, as for an explainer ("Writing explainers" in CLAUDE.md): what a reader must know before each card, the book's ideas in an order that builds, each law or rule with one concrete example, and one idea per card (split rather than cram). Show the list (heading, the highlight or idea it rests on, a drawing idea) and wait for an OK.
+
+**A review:** one panel per idea of the review, in the review's order, usually 5–10. Show a list (heading, the sentence of the review it condenses, and a drawing idea or `["photo", file]`) and wait for an OK before writing it out. The first panel is also the home tile and the share image, so it must make sense on its own.
 
 ## 6. Write `book.js`
 
-- `slug`, `author` (the book's author), `by` (the reviewer, unless it's Duy), `cover`, `related` (optional: suggest one stack to read next), `full` (if any).
+- `slug`, `author` (the book's author), `by` (the writer, unless it's Duy), `cover`, `related` (optional: suggest one stack to read next), `full` (if any).
+- Notes: `edition` in each language, the edition quoted ("Phương Nam Book · NXB Thế Giới · Vũ Phi Yên, Trần Quỳnh Như dịch"), with non-breaking spaces inside each name. Card text can use `**…**` for a rule the book names, `*…*` for a title, `- ` lines for a list-like last card, and `[words](slug#p6)` to link another stack's card.
 - `added`: the day it goes on Minideas (today; tell the owner to change it if it goes live later). `date`: when the review was written (A: `full.date`, from Sâu Sách; B: ask, or leave it out to use `added`).
 - Per language: `title`, `abstract` (one or two sentences in the reviewer's words), `panels` (`[heading, text]`, 2–3 sentences each, about 40–50 words in English and 50–65 in Vietnamese; an idea that needs more becomes two panels), `labels` for the drawings and `captions`. With a full review, reuse its title, labels and captions as `outliers/book.js` does.
 - A rating only if the reviewer gave one, kept in their words in the text.
@@ -87,11 +93,11 @@ Add the slug to the front of `BOOKS` in `src/books/index.js`, unless the owner w
 1. The build is the check: wait for the dev server to rebuild (or use `OUT_DIR`) and fix everything it lists.
 2. Put every card and full-review drawing on one contact sheet and screenshot it in both themes and both languages (see "After visual changes" in `CLAUDE.md`). Look at each picture.
 3. Screenshot the card stack, the full review and the home page at about 1100px and 390px wide, in Vietnamese too.
-4. Re-read each panel against the source: every sentence should come from something the reviewer wrote.
+4. Re-read each panel against the source. A review: every sentence should come from something the reviewer wrote. Notes: every quote matches the highlights word for word, and nothing claims the book says what it doesn't.
 
 ## 10. Get a review
 
-Run the `review-stack` skill once, with the slug and the choices the owner made along the way, so it doesn't flag them again: `review-stack <slug> decisions: <…>` (add `source: <path>` when the review's text isn't in the repo; save a pasted one to a scratch file first). It runs in its own context and sees only the files, not this conversation.
+Run the `review-stack` skill once, with the slug and the choices the owner made along the way, so it doesn't flag them again: `review-stack <slug> decisions: <…>` (add `source: <path>` when the review's text isn't in the repo, or the highlights' folder for notes; save a pasted review to a scratch file first). It runs in its own context and sees only the files, not this conversation.
 
 Fix what's clear-cut (a label that overflows, a missing caption, a panel sentence the reviewer didn't write) and rebuild. Leave judgment calls (which ideas get a panel, retitling) for the owner. Don't run it again on your fixes; the owner can.
 

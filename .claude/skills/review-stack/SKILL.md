@@ -1,6 +1,6 @@
 ---
 name: review-stack
-description: Review a Minideas stack (a tech explainer, collection, idea in a collection, or book review) with fresh eyes, against the site's rules for writing, Vietnamese, drawings and book faithfulness. Read-only; returns findings ranked by severity, each with a suggested fix. Runs at the end of new-explainer and new-book-review, and on its own for a contributor's pull request, an edited stack, or before publishing. Use when asked to review, check or proofread a stack.
+description: Review a Minideas stack (a tech explainer, collection, idea in a collection, book notes or a book review) with fresh eyes, against the site's rules for writing, Vietnamese, drawings and book faithfulness. Read-only; returns findings ranked by severity, each with a suggested fix. Runs at the end of new-explainer and new-book-review, and on its own for a contributor's pull request, an edited stack, or before publishing. Use when asked to review, check or proofread a stack.
 argument-hint: "[slug] [source: <path to the review or draft>] [decisions: <what the owner already approved>]"
 context: fork
 agent: general-purpose
@@ -41,7 +41,9 @@ Read the stack start to finish, in English, then in Vietnamese.
 - **First panel** makes sense alone: it's the home tile and the share image.
 - **Go deeper links:** fetch each one. It must open without an account and say what its description claims.
 
-## 3. Books: faithful to the reviewer
+## 3. Books: faithful to the reviewer (a review) or to the book (notes)
+
+**Book notes** (a card stack with no review behind it, usually drafted from the writer's highlights): every panel says what the book says, in the book's sense. Quotes use the edition's exact wording; check them against the highlight photos when the caller gives a `source`. The edition (publisher, translators) is credited with `edition` in each language. Examples beyond the book are fine when they illustrate its idea, but flag any that reads as the book's own. Any opinion of the writer's own belongs in the abstract or the last card, in their voice; notes without one are fine. The rest of this section is about reviews.
 
 - **Card length** as for explainers (section 2): flag a panel past about 60 words (75 in Vietnamese).
 - **Every sentence of every panel** comes from something the reviewer wrote. Quote the source sentence for any that doesn't. No new opinions, verdicts, comparisons, ratings they didn't give, or reading-time claims. No rating at all in Duy's reviews.

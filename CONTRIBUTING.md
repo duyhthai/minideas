@@ -2,7 +2,7 @@
 
 <img src="brand/minideas-icon.svg" alt="" width="64" align="right">
 
-Thanks for helping! Minideas is a bilingual (English / Vietnamese) site of illustrated explainers and book reviews. You can write in English, Vietnamese or both: a page in one language appears on that language's site, and we can translate it later. Your name goes on what you write, with a link to your site if you like.
+Thanks for helping! Minideas is a bilingual (English / Vietnamese) site of illustrated explainers and book notes. You can write in English, Vietnamese or both: a page in one language appears on that language's site, and we can translate it later. Your name goes on what you write, with a link to your site if you like.
 
 ## Your name on your work
 
@@ -28,7 +28,7 @@ Everything you write carries your name: on its page and on the preview card peop
 | ✏️ | **Fix something:** a typo, awkward Vietnamese or English, a broken link, a drawing that looks wrong | Open an issue, or send the fix as a pull request |
 | 💡 | **Suggest a topic** | Open an issue, or use the [Suggest or send an article](https://minideas.com/en/suggest/) page |
 | 🧩 | **Write a tech explainer:** a short illustrated stack on one idea | [Without GitHub](#writing-without-github) or [with GitHub](#writing-with-github) |
-| 📚 | **Write a book review**, fiction or non-fiction, in your own structure and voice (a rating is fine if you want one) | [Without GitHub](#writing-without-github) or [with GitHub](#writing-with-github) |
+| 📚 | **Write book notes**: the ideas you took from a book, fiction or non-fiction, in your own words (a full review in your own structure and voice is welcome too, with a rating if you want one) | [Without GitHub](#writing-without-github) or [with GitHub](#writing-with-github) |
 
 ## Writing without GitHub
 
@@ -36,7 +36,7 @@ No code needed. Write your draft anywhere (Google Docs, a blog, a note), then se
 
 ## Writing with GitHub
 
-**Start with [docs/adding-content.md](docs/adding-content.md).** It walks through adding an explainer or a book review, with examples to copy. [CLAUDE.md](CLAUDE.md) goes deeper into how the site is built; it is written for AI coding assistants but works for people too. If you use [Claude Code](https://claude.com/claude-code), `/new-explainer` and `/new-book-review` walk you through it.
+**Start with [docs/adding-content.md](docs/adding-content.md).** It walks through adding an explainer or book notes, with examples to copy. [CLAUDE.md](CLAUDE.md) goes deeper into how the site is built; it is written for AI coding assistants but works for people too. If you use [Claude Code](https://claude.com/claude-code), `/new-explainer` and `/new-book-review` walk you through it.
 
 You need [Node 22](https://nodejs.org/), [git](https://git-scm.com/) and a GitHub account. No accounts or keys for the site's services: the build works offline with what's in the repo.
 
@@ -99,12 +99,13 @@ Read "Writing explainers" and "Vietnamese text" in [CLAUDE.md](CLAUDE.md) first.
 - ✅ "Go deeper" links that open without an account
 - 🚫 Vendor product lists
 
-### 📚 Book reviews
+### 📚 Books
 
-- ✅ Your own writing: a full review starts from words you wrote yourself. Its card stack, or a review that is only a card stack, can be drafted with AI tools (see below)
+- ✅ Book notes: the book's ideas in your own words, with short quotes in the edition's wording and the edition credited. They can be drafted with AI tools from your highlights and notes (see below)
+- ✅ A full review starts from words you wrote yourself. Its card stack can be drafted with AI tools
 - ✅ Any book, fiction or non-fiction. For a novel, write about what it made you think or feel rather than retelling the plot, and warn readers before you give away the ending
 - ✅ Photos you took or have the right to use, with a caption in each language you write
-- 🚫 Reviews pasted from other sites
+- 🚫 Notes or reviews pasted from other sites
 - The reviews from Sâu Sách, Duy's old book site, stay as he wrote them; typo reports are welcome.
 
 ### 🤖 Using AI
@@ -113,4 +114,4 @@ You're welcome to use AI tools to research, draft, draw or translate, except for
 
 ## License
 
-Code contributions are under the MIT License. Writing and drawings are published under CC BY-NC 4.0, and you keep the copyright to your own reviews. See [LICENSE-CONTENT.md](LICENSE-CONTENT.md).
+Code contributions are under the MIT License. Writing and drawings are published under CC BY-NC 4.0, and you keep the copyright to your own notes and reviews. See [LICENSE-CONTENT.md](LICENSE-CONTENT.md).

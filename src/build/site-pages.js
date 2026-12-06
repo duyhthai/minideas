@@ -99,7 +99,7 @@ export function suggestPage(t) {
 // Privacy: what the site collects (the two forms' fields), what it doesn't, the services a reader's browser talks to,
 // and where to write to have data deleted. Linked from the footer and from under each form. Change PRIVACY_DATE when
 // the text changes, and the page whenever the site starts using a new service.
-const PRIVACY_DATE = "2026-12-05";
+const PRIVACY_DATE = "2026-12-06";
 export function privacyPage(t) {
   const to = linker(2), u = t.ui, mail = `<a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>`;
   const body = `<main>

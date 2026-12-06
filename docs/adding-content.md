@@ -1,4 +1,4 @@
-# Adding an explainer or a book review
+# Adding an explainer or book notes
 
 This guide walks through adding content to Minideas. Read [CONTRIBUTING.md](../CONTRIBUTING.md) first for what's welcome and how to send it.
 
@@ -7,7 +7,7 @@ You can write in English or Vietnamese, or both. A page in one language appears 
 | | You're adding | Folder | Start by copying |
 | --- | --- | --- | --- |
 | 🧩 | [An explainer](#an-explainer) | `src/tech/<slug>/` | `src/tech/graph-databases/` |
-| 📚 | [A book review](#a-book-review) | `src/books/<slug>/` | `src/books/outliers/` |
+| 📚 | [Book notes](#book-notes) (or a review) | `src/books/<slug>/` | `src/books/atomic-habits/` |
 
 > [!TIP]
 > Run `npm run dev` while you work. It rebuilds on every save, reloads the page, and stops with a list of problems when something doesn't fit (a missing panel, a label that doesn't exist, a photo that isn't there).
@@ -149,13 +149,13 @@ The drawings appear as pencil sketches, and that look is applied at build time, 
 
 A collection groups several stacks that build on each other. Its folder is named after its `id`. In `stack.js` it has an `id`, a `date`, optional `chapters`, `resources` and a list of `ideas` (each a `slug`, a `chapter` and `panels`). In `en.js` / `vi.js` it gets `collections[id]` (`title`, `lede`, `chapters`) plus one `ideas[slug]` entry per idea. See `src/tech/ai-fundamentals/` for the full shape. A collection you write takes `by` like a standalone idea; to add one idea to someone else's collection, put `by` and `date` (the day it goes on the site) on that idea in `ideas` (`{ slug, chapter, by, date, panels }`), and your name and that date show on its page, and your name on its share image and its tile on the collection page. Without its own `date`, an idea shows its collection's. Leave the collection's `date` as it is: the new idea's date shows on the collection's page as “Updated …”, and its home tile is marked “New” again. An idea's title can start with its chapter's name, like “Claude Code: getting started”, so it still makes sense on its own in a link preview; under the chapter's heading (the collection page, its contents list, the idea's own heading) the site leaves that part out.
 
-## A book review
+## Book notes
 
-A book is a card stack too: one panel per idea from your review, each with a drawing or a photo. A full-length review behind it is optional. On the site the card stack is labelled “Book notes”, and the full-length article, if you write one, “Book review”. Everything about it lives in one folder, `src/books/<slug>/`:
+A book is a card stack too: one panel per idea you took from it, each with a drawing or a photo, in an order that builds like an explainer's. On the site it's labelled “Book notes”. Say what the book says in your own words; quote the edition you read word for word, and credit it with `edition` (publisher, translators), shown under the title. If you have a take of your own, put it in the abstract or a last card; if not, the abstract can simply sum up the book. A full-length review behind it is optional, labelled “Book review”. Everything about it lives in one folder, `src/books/<slug>/`:
 
 ```
 src/books/atomic-habits/
-  book.js    the review (step 2)
+  book.js    the card stack (step 2)
   draw.js    its drawings, if it has any
   photos/    its photos, if it has any (step 1)
   full.js    the full review, if you write one
@@ -163,12 +163,12 @@ src/books/atomic-habits/
 
 ### 📷 1. Photos (optional)
 
-Put your photos in `src/books/<slug>/photos/` as JPEGs, with their metadata removed (for example `exiftool -all= photo.jpg`). Every photo needs a caption in each language you write.
+Put your photos in `src/books/<slug>/photos/` as JPEGs, with their metadata removed (for example `exiftool -all= photo.jpg`). Every photo needs a caption in each language you write. A photo of your own copy works as the cover: crop it to the book, shot straight on in daylight.
 
 > [!WARNING]
 > Only use photos you took or have the right to use.
 
-### 📝 2. The review: `book.js`
+### 📝 2. The card stack: `book.js`
 
 ```js
 export default {
@@ -196,7 +196,7 @@ export default {
 };
 ```
 
-Write it your way: your opinions, your structure, a rating if you want to give one (put it in the text). Any book is welcome, fiction or non-fiction. For a novel, write about what it made you think or feel rather than retelling the plot, and warn readers before you give away the ending.
+Write it your way. In notes, keep the book's ideas in the book's sense and your own view in your own voice. In a review, your opinions, your structure, a rating if you want to give one (put it in the text). Any book is welcome, fiction or non-fiction. For a novel, write about what it made you think or feel rather than retelling the plot, and warn readers before you give away the ending.
 
 The book's drawings go in `draw.js` next to it, written like an explainer's (prefix their names with the book, e.g. `habitLoop`). They read their labels from `lb.book`, which holds your `labels` plus the book's `title`, `author` and `facts`.
 

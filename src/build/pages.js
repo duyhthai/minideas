@@ -204,7 +204,7 @@ export function bookPage(t, b, parent = null) {
   const about = [bl.originalTitle && bl.originalTitle !== bl.title ? `${t.ui.originalTitle}: ${bl.originalTitle}` : "", bl.edition].filter(Boolean).join(" · ");
   const body = `<main class="book">
   <a class="back" href="${to(t.lang)}">← ${E(t.ui.allTopics)}</a>
-  <p class="eyebrow">${[t.ui.bookReview, parent && t.ui.fullReview, b.author].filter(Boolean).map(E).join(" · ")}</p>
+  <p class="eyebrow">${[t.ui.bookReview, b.author].map(E).join(" · ")}</p>
   <h1 class="stack-title">${E(bl.title)}</h1>
   ${about ? `<p class="edition">${E(about)}</p>` : ""}
   ${dateline(t, b, t.ui.readTime(readMinutes(t, bl)))}
