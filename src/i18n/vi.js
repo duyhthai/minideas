@@ -26,6 +26,7 @@ export default {
     shelfTech: "Công nghệ",
     shelfBooks: "Sách",
     bookReview: "Điểm sách",
+    bookNotes: "Ghi chú sách", // a book's card stack; a full article is a review
     originalTitle: "Tên gốc",
     conclusion: "Kết luận",
     photos: "Ảnh chụp từ cuốn sách",
@@ -36,6 +37,7 @@ export default {
     date: iso => iso.split("-").reverse().map(Number).join("/"),
     by: name => `Người viết: ${name}`,
     reviewBy: name => `Người review: ${name}`,
+    notesBy: name => `Người ghi chú: ${name}`,
     published: date => `Đăng ngày ${date}`,
     publishedOn: (site, date) => `Đăng lần đầu trên ${site} ngày ${date}`,
     updated: date => `Cập nhật ngày ${date}`,
@@ -93,6 +95,7 @@ export default {
     emailRead: "Đọc trên Minideas →",
     emailSignOff: "Hẹn gặp bạn ở bài tiếp theo!",
     emailBookSubject: title => `Điểm sách “${title}”`,
+    emailNotesSubject: title => `Ghi chú sách “${title}”`,
     rssLine: "Dùng ứng dụng đọc tin (RSS)?",
     copyFeed: "Sao chép",
     copiedShort: "Đã sao chép",

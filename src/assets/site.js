@@ -179,14 +179,17 @@
     prev.textContent = j === 0 && d.prevUrl ? d.tPrevIdea : d.tBack;
     prev.disabled = j === 0 && !d.prevUrl;
     next.textContent = j < n - 1 ? d.tNext : d.nextUrl ? d.tNextIdea : d.tDone;
-    next.disabled = j === n - 1 && !d.nextUrl;
+    next.disabled = j === n - 1 && !d.nextUrl && !d.doneUrl;
     try { history.replaceState(null, "", j ? `#p${j + 1}` : location.pathname + location.search); } catch (e) {}
   }
   const go = j => track.scrollTo({ left: j * track.clientWidth, behavior: reduce ? "auto" : "smooth" });
-  function step(dir) {
+  // past the last card: the next idea or the full review (nextUrl), or, from the Done button only, the home page
+  // (doneUrl), so the arrow keys never leave the reader's path by surprise
+  function step(dir, key) {
     const j = panel + dir;
     if (j >= 0 && j < n) go(j);
     else if (dir > 0 && d.nextUrl) location.href = d.nextUrl;
+    else if (dir > 0 && d.doneUrl && !key) location.href = d.doneUrl;
     else if (dir < 0 && d.prevUrl) location.href = d.prevUrl;
   }
 
@@ -200,8 +203,8 @@
   next.addEventListener("click", () => step(1));
   document.addEventListener("keydown", e => {
     if (e.altKey || e.metaKey || e.ctrlKey || /input|textarea|select/i.test(e.target.tagName)) return;
-    if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
-    if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); step(1, true); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); step(-1, true); }
   });
   addEventListener("resize", () => { track.scrollLeft = panel * track.clientWidth; });
 

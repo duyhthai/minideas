@@ -10,7 +10,7 @@ import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { ROOT, CACHE, SITE_URL } from "./config.js";
 import { BRAND_MARK } from "./icons.js";
-import { ALL_IDEAS, firstDrawing, photoSource, sizeOf } from "./shelves.js";
+import { ALL_IDEAS, firstDrawing, photoSource, sizeOf, bookSay } from "./shelves.js";
 import { problems } from "./checks.js";
 
 export function art(t, [fn, ...args], where) {
@@ -76,7 +76,7 @@ export function bookArt(t, b, spec, where) {
 // tile and share image: the title with the reviewer's photo of the book, else its first drawing
 export function bookImage(t, b, name = b.slug) {
   const path = `og/${t.lang}/${name}.png`, first = firstDrawing(b);
-  images[path] ??= { title: b[t.lang].title, footer: [b.author, ...(b.by ? [t.ui.reviewBy(b.by.name)] : [])].join(" · "), ...brand(t),
+  images[path] ??= { title: b[t.lang].title, footer: [b.author, ...(b.by ? [bookSay(t, b)(b.by.name)] : [])].join(" · "), ...brand(t),
     ...(b.cover ? { photo: { file: photoSource(b, b.cover), ...sizeOf(photoSource(b, b.cover)) } }
       : { drawing: first ? bookArt(t, b, first, path) : "" }) };
   return path;

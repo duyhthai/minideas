@@ -13,7 +13,7 @@ function newsItems(t) {
     ...shelfIn(t).map(item => item.ideas
       ? { name: item.id, date: item.date, by: item.by, title: t.collections[item.id].title, text: t.collections[item.id].lede, og: collectionImage(t, item) }
       : { name: item.slug, date: item.date, by: item.by, title: t.ideas[item.slug].title, text: t.ideas[item.slug].gist, og: ideaImage(t, item) }),
-    ...booksIn(t).map(b => ({ name: b.slug, date: b.added, by: b.by, book: true, title: b[t.lang].title, text: b[t.lang].abstract.replace(/\*/g, ""), og: bookImage(t, b) })),
+    ...booksIn(t).map(b => ({ name: b.slug, date: b.added, by: b.by, book: true, notes: !!b.panels, title: b[t.lang].title, text: b[t.lang].abstract.replace(/\*/g, ""), og: bookImage(t, b) })),
   ].sort((a, b) => b.date.localeCompare(a.date));
 }
 // RSS, one feed per language, each item with its preview image. The channel names the bulb icon twice: RSS's own
@@ -54,9 +54,9 @@ export function newsletterPage() {
   let n = 0;
   const draft = (t, x) => {
     const url = `${SITE_URL}/${t.lang}/${x.name}/`, id = `mail${++n}`;
-    const subject = x.book ? t.ui.emailBookSubject(x.title) : x.title;
+    const subject = x.book ? (x.notes ? t.ui.emailNotesSubject : t.ui.emailBookSubject)(x.title) : x.title;
     const html = `<p><a href="${url}"><img src="${ogUrl(x.og)}" alt="${E(x.title)}" width="600" style="max-width:100%;height:auto;border-radius:8px"></a></p>
-<h2><a href="${url}">${E(x.title)}</a></h2>${x.by ? `\n<p><em>${writer(x.book ? t.ui.reviewBy : t.ui.by, x.by)}</em></p>` : ""}
+<h2><a href="${url}">${E(x.title)}</a></h2>${x.by ? `\n<p><em>${writer(x.book ? (x.notes ? t.ui.notesBy : t.ui.reviewBy) : t.ui.by, x.by)}</em></p>` : ""}
 <p>${E(x.text)}</p>
 <p><a href="${url}"><strong>${E(t.ui.emailRead)}</strong></a></p>
 <p>${E(t.ui.emailSignOff)}<br>Duy, Minideas</p>`;
@@ -65,7 +65,7 @@ export function newsletterPage() {
   <h3>${E(x.title)} <small>${x.date}</small></h3>
   ${field("Subject", subject)}
   ${field("Preview text", x.text)}
-  <div class="field"><span>Email</span><button type="button" data-html="${id}" data-plain="${E(`${x.title}\n\n${x.by ? `${(x.book ? t.ui.reviewBy : t.ui.by)(x.by.name)}\n\n` : ""}${x.text}\n\n${url}\n\n${t.ui.emailSignOff}\nDuy, Minideas`)}">Copy email</button></div>
+  <div class="field"><span>Email</span><button type="button" data-html="${id}" data-plain="${E(`${x.title}\n\n${x.by ? `${(x.book ? (x.notes ? t.ui.notesBy : t.ui.reviewBy) : t.ui.by)(x.by.name)}\n\n` : ""}${x.text}\n\n${url}\n\n${t.ui.emailSignOff}\nDuy, Minideas`)}">Copy email</button></div>
   <template id="${id}">${html}</template>
   <div class="mail">${html.replace(`${SITE_URL}/og/`, "/og/")}</div>
 </article>`;

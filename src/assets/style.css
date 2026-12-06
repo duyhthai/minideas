@@ -32,6 +32,7 @@
   --f-coral: #ff8a72;
   --f-tint: #e1e7f6;
   --chip: #e3e9f8; /* pale blue behind link arrows and action icons, which are the site's blue */
+  --mark: rgba(255, 197, 49, .42); /* yellow highlighter under a rule a card names */
   --display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
   --body: "Lexend", "Segoe UI", system-ui, sans-serif;
   --hand: "Patrick Hand", "Chalkboard SE", "Comic Sans MS", cursive;
@@ -39,14 +40,14 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #0f121a; --card: #191e2b; --art: #1b2030; --ink: #e7eaf3; --ink-2: #a3abc0; --line: #2a3145;
+    --paper: #0f121a; --card: #191e2b; --art: #1b2030; --ink: #e7eaf3; --ink-2: #a3abc0; --line: #2a3145; --mark: rgba(255, 197, 49, .28);
     --blue: #8ba5ff; --coral: #ff8d77; --green: #6cd1b1; --on: #141927; --fk: #20263a;
     --f-blue: #7d97ff; --f-yellow: #f5c542; --f-mint: #4fc9a3; --f-coral: #ff8a70; --f-tint: #283150; --chip: #252e4a;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --paper: #0f121a; --card: #191e2b; --art: #1b2030; --ink: #e7eaf3; --ink-2: #a3abc0; --line: #2a3145;
+  --paper: #0f121a; --card: #191e2b; --art: #1b2030; --ink: #e7eaf3; --ink-2: #a3abc0; --line: #2a3145; --mark: rgba(255, 197, 49, .28);
   --blue: #8ba5ff; --coral: #ff8d77; --green: #6cd1b1; --on: #141927; --fk: #20263a;
   --f-blue: #7d97ff; --f-yellow: #f5c542; --f-mint: #4fc9a3; --f-coral: #ff8a70; --f-tint: #283150; --chip: #252e4a;
   color-scheme: dark;
@@ -121,7 +122,7 @@ a:focus-visible, button:focus-visible, .track:focus-visible { outline: 3px solid
 .edition { margin: 6px 0 0; font-size: 13.5px; color: var(--ink-2); }
 .dateline { margin: 6px 0 0; font-size: 13.5px; color: var(--ink-2); }
 .dateline > span { white-space: nowrap; } /* "Updated 5 December 2026" wraps as a whole */
-.gist + .dateline { margin-top: 8px; }
+.gist + .dateline { margin-top: 16px; }
 /* a contributor's name, above the date, after a circle with their initials */
 .byline { display: flex; align-items: center; gap: 12px; margin: 14px 0 0; font-size: 15px; color: var(--ink-2); }
 .writer { margin: 0; }
@@ -257,7 +258,9 @@ figure.book-photo img { display: block; width: 100%; height: auto; border-radius
 .viewer { min-width: 0; }
 .eyebrow { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin: 0; }
 .stack-title { font-family: var(--display); font-weight: 800; font-size: clamp(28px, 4.5vw, 36px); line-height: 1.08; letter-spacing: -.01em; margin: 8px 0; text-wrap: balance; }
-.gist { margin: 0; color: var(--ink-2); max-width: 50ch; }
+/* the stack's intro: in ink, a little larger, with a yellow bar (the focus colour), so it reads as the way in */
+.gist { margin: 14px 0 0; padding: 2px 0 2px 16px; border-left: 3px solid var(--f-yellow); color: var(--ink); font-size: 17.5px; line-height: 1.55; max-width: 46ch; }
+.hero .gist { max-width: 60ch; } /* a collection's intro, across the page */
 
 .card {
   background: var(--card); border: 1px solid var(--line); border-radius: 22px; margin-top: 18px; max-width: 540px; overflow: hidden;
@@ -271,8 +274,12 @@ figure.book-photo img { display: block; width: 100%; height: auto; border-radius
 .count { font-family: var(--hand); font-size: 16px; color: var(--ink-2); margin: 16px 8px 0; font-variant-numeric: tabular-nums; }
 .slide h2 { font-family: var(--display); font-weight: 700; font-size: 22px; line-height: 1.2; margin: 2px 8px 8px; text-wrap: balance; }
 .slide p { margin: 0 8px; font-size: 16px; line-height: 1.6; max-width: 60ch; }
-.slide p a, .review p a { color: var(--blue); text-decoration: underline; text-underline-offset: 2px; }
-.slide p code { padding: 1px 5px; border-radius: 6px; background: var(--chip); color: var(--ink); font: 0.88em/1 ui-monospace, Menlo, Consolas, monospace; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.slide ul { margin: 8px 8px 0; padding-left: 22px; font-size: 16px; line-height: 1.6; max-width: 60ch; }
+.slide li + li { margin-top: 6px; }
+.slide li::marker { color: var(--ink-2); }
+.slide p a, .slide li a, .review p a { color: var(--blue); text-decoration: underline; text-underline-offset: 2px; }
+.slide p strong, .slide li strong { font-weight: 600; background: linear-gradient(transparent 58%, var(--mark) 0); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.slide p code, .slide li code { padding: 1px 5px; border-radius: 6px; background: var(--chip); color: var(--ink); font: 0.88em/1 ui-monospace, Menlo, Consolas, monospace; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 
 .controls { display: flex; align-items: center; justify-content: space-between; gap: 10px; max-width: 540px; margin-top: 14px; }
 .btn {
@@ -294,7 +301,9 @@ figure.book-photo img { display: block; width: 100%; height: auto; border-radius
 .dot::before { content: ""; width: 9px; height: 9px; border-radius: 5px; background: var(--line); transition: width .2s, background .2s; }
 .dot[aria-current="true"]::before { width: 18px; background: var(--ink); }
 @media (max-width: 480px) {
-  .dot { width: 12px; }
+  /* one row however many cards: the slots shrink (down to the dot itself) instead of wrapping */
+  .dots { flex-wrap: nowrap; }
+  .dot { width: auto; flex: 0 1 12px; min-width: 8px; }
   .dot::before { width: 7px; height: 7px; }
   .dot[aria-current="true"]::before { width: 14px; }
 }

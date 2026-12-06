@@ -4,7 +4,7 @@ import { E } from "../draw.js";
 import { BOOKS, LANGS, en } from "../content.js";
 import { INDEX, SITE_URL, REPO_URL, OWNER } from "./config.js";
 import { BRAND_MARK, THEME_ICONS, SHARE_ICONS, MAIL_ICON, SUGGEST_ICON, GITHUB_ICON, SHARE_ICON } from "./icons.js";
-import { COLLECTIONS, latestDate, LAUNCH, NEW_DAYS } from "./shelves.js";
+import { COLLECTIONS, latestDate, LAUNCH, NEW_DAYS, bookSay } from "./shelves.js";
 import { ogUrl } from "./pictures.js";
 
 // The icon (src/assets/icon.svg, a bulb with an "m" filament) becomes the favicon, app icons and web manifest
@@ -125,13 +125,13 @@ export function deeper(t, resources, text) {
 
 // *italic* and **bold** in book text
 export const rich = s => E(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\*(.+?)\*/g, "<em>$1</em>");
-// card text: `…` is code (a command, a path, a key), [words](https://…) a link to an official page (opens in a new tab,
+// card text: `…` is code (a command, a path, a key), **…** bold (a rule the card names), *…* italic (a book's or film's title), [words](https://…) a link to an official page (opens in a new tab,
 // like the Go deeper links) and [words](slug) a link to another stack on Minideas in the same language (checked once every
-// page exists). Card stacks sit at /<lang>/<slug>/.
+// page exists), or [words](slug#p6) to one of its cards. Card stacks sit at /<lang>/<slug>/.
 export const siteLinks = [];
-export const linked = (s, t) => E(s).replace(/`([^`]+)`/g, "<code>$1</code>")
+export const linked = (s, t) => E(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\*(.+?)\*/g, "<em>$1</em>")
   .replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
-  .replace(/\[([^\]]+)\]\(([a-z0-9-]+)\)/g, (_, words, slug) => { siteLinks.push([t.lang, slug]); return `<a href="${linker(2)(t.lang, slug)}">${words}</a>`; });
+  .replace(/\[([^\]]+)\]\(([a-z0-9-]+)(#p\d+)?\)/g, (_, words, slug, card = "") => { siteLinks.push([t.lang, slug]); return `<a href="${linker(2)(t.lang, slug)}${card}">${words}</a>`; });
 
 // the writer's name, linked to their site if `by` has one
 const nameLink = by => by.url ? `<a href="${E(by.url)}" target="_blank" rel="author noopener">${E(by.name)}</a>` : E(by.name);
@@ -141,17 +141,17 @@ export const writer = (say, by) => E(say("\0")).replace("\0", nameLink(by));
 // any extras such as reading time, under the writer's name, beside their initials.
 // item: a collection, idea or book, with its date, its writer (`by`), for a book any `source`, and for a collection
 // the day its newest idea was added (`updated`).
-export function dateline(t, { date, by, author, source, updated }, ...extra) {
+export function dateline(t, { date, by, author, source, updated, panels }, ...extra) {
   const time = (say, iso) => E(say("\0")).replace("\0", `<time datetime="${iso}">${E(t.ui.date(iso))}</time>`);
   const line = time(source ? s => t.ui.publishedOn(source, s) : t.ui.published, date);
   const parts = [line, ...(updated > date ? [time(t.ui.updated, updated)] : []), ...extra.map(E)];
   const when = `<p class="dateline">${parts.map(part => `<span>${part}</span>`).join(" · ")}</p>`;
-  return by ? byline(t, by, author ? t.ui.reviewBy : t.ui.by, when) : when;
+  return by ? byline(t, by, bookSay(t, { author, panels }), when) : when;
 }
 // The initials mean "who wrote this" everywhere on the site, so next to them a writer's name stands alone, a book's
 // reviewer's too (a book's page and tile name its author in plain text, without initials). Text without the initials
-// (share images, newsletter drafts, the feed) says "By …", or "Review by …" for a book. Screen readers skip the
-// initials, so they still hear that (say: t.ui.by, or t.ui.reviewBy for a book), hidden on screen.
+// (share images, newsletter drafts, the feed) says "By …", or for a book "Notes by …" (its card stack) or "Review by …"
+// (a full article). Screen readers skip the initials, so they still hear that (say: bookSay), hidden on screen.
 const unseen = (say, name) => say("\0").split("\0").map(s => s && `<span class="visually-hidden">${E(s)}</span>`).join(name);
 // the writer's name with small initials, in a tile's caption
 export const tileBy = (t, by, say = t.ui.by) => by ? `<span class="tile-by">${avatar(by)}${unseen(say, E(by.name))}</span>` : "";

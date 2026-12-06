@@ -76,7 +76,7 @@ export default {
 
 If you write both languages, keep `en.js` and `vi.js` line for line, so a translator can read them side by side.
 
-A panel’s text can link to a page with `[words](https://…)`. Keep that for the odd card that sends readers to an official page, such as installation steps; other links go in `links`. To point to another stack on Minideas, use its slug, `[How a chatbot writes](how-chatbots-write)`: it links to that stack in the same language, and the build stops if the slug doesn’t exist there. Wrap something the reader types or presses, such as a command, a path or a key, in backticks (`` `/clear` ``) to show it as code.
+A panel’s text can link to a page with `[words](https://…)`. Keep that for the odd card that sends readers to an official page, such as installation steps; other links go in `links`. To point to another stack on Minideas, use its slug, `[How a chatbot writes](how-chatbots-write)`, or add a card's number to open at that card (`how-chatbots-write#p3`): it links to that stack in the same language, and the build stops if the slug doesn’t exist there. Wrap something the reader types or presses, such as a command, a path or a key, in backticks (`` `/clear` ``) to show it as code. Put a book's or film's title between asterisks (`*The Hobbit*`) to show it in italics, and a rule the card names between double asterisks (`**make it obvious**`) to show it in bold. A card that is a list by nature, such as a recap, can end in lines that start with `- ` (after `\n` in the text), shown as bullets; keep every other card in sentences.
 
 > [!NOTE]
 > Every text the reader sees comes from these files, never from the drawings, so the same drawing works in every language.
@@ -151,7 +151,7 @@ A collection groups several stacks that build on each other. Its folder is named
 
 ## A book review
 
-A book is a card stack too: one panel per idea from your review, each with a drawing or a photo. A full-length review behind it is optional. Everything about it lives in one folder, `src/books/<slug>/`:
+A book is a card stack too: one panel per idea from your review, each with a drawing or a photo. A full-length review behind it is optional. On the site the card stack is labelled “Book notes”, and the full-length article, if you write one, “Book review”. Everything about it lives in one folder, `src/books/<slug>/`:
 
 ```
 src/books/atomic-habits/
@@ -174,7 +174,7 @@ Put your photos in `src/books/<slug>/photos/` as JPEGs, with their metadata remo
 export default {
   slug: "atomic-habits",
   author: "James Clear",                 // the book's author
-  by: { name: "Your Name", url: "https://your.site" },  // you: "Review by Your Name", linked (url is optional)
+  by: { name: "Your Name", url: "https://your.site" },  // you: "Notes by Your Name", linked (url is optional)
   added: "2026-12-01",                   // the day it goes on the site
   date: "2026-11-20",                    // optional: when you wrote it, if earlier
   cover: "cover.jpg",                    // optional: the tile and preview picture

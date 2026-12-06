@@ -26,6 +26,7 @@ export default {
     shelfTech: "Tech",
     shelfBooks: "Books",
     bookReview: "Book review",
+    bookNotes: "Book notes", // a book's card stack; a full article is a review
     originalTitle: "Original title",
     conclusion: "Verdict",
     photos: "Photos from the book",
@@ -36,6 +37,7 @@ export default {
     date: iso => new Date(iso + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }),
     by: name => `By ${name}`,
     reviewBy: name => `Review by ${name}`,
+    notesBy: name => `Notes by ${name}`,
     published: date => `Published ${date}`,
     publishedOn: (site, date) => `First published on ${site}, ${date}`,
     updated: date => `Updated ${date}`,
@@ -93,6 +95,7 @@ export default {
     emailRead: "Read it on Minideas →",
     emailSignOff: "See you at the next card stack!",
     emailBookSubject: title => `Book review: ${title}`,
+    emailNotesSubject: title => `Book notes: ${title}`,
     rssLine: "Use a feed reader (RSS)?",
     copyFeed: "Copy",
     copiedShort: "Copied",

@@ -4,7 +4,7 @@ import { LANGS } from "../content.js";
 import { HOME_PREVIEW } from "./config.js";
 import { tile, tileBy, newMark, relatedCard, linker, shell, shareButton, deeper, rich, linked, dateline, readMinutes } from "./layout.js";
 import { BRAND_MARK, SHELF_ICONS, SERIES_ICON } from "./icons.js";
-import { shelfIn, langsOf, photoSource, jpegSize, booksIn, siteDate, latestDate } from "./shelves.js";
+import { shelfIn, langsOf, photoSource, jpegSize, booksIn, siteDate, latestDate, bookSay } from "./shelves.js";
 import { art, sketchPicture, drawing, images, ideaImage, bookArt, bookImage, homePreviewTile, collectionImage, tileDrawing, bookTileArt } from "./pictures.js";
 
 // home-page tiles, for a page `depth` folders below the site root: one per shelf item (a collection's ideas are on its
@@ -23,7 +23,7 @@ export function shelfTile(t, item, depth) {
   return tile(to(t.lang, item.id), pic, ct.title, tileCaption(t.ui.ideaCount(item.ideas.length), E(ct.lede), SERIES_ICON) + tileBy(t, item.by) + tileGo(t), newMark(t, item));
 }
 export const bookTile = (t, b, depth) => tile(linker(depth)(t.lang, b.slug), bookTileArt(t, b, "../".repeat(depth)), b[t.lang].title,
-  tileCaption(b.panels ? `${b.author} · ${t.ui.panelCount(b.panels.length)}` : b.author, rich(b[t.lang].abstract)) + tileBy(t, b.by, t.ui.reviewBy) + tileGo(t), newMark(t, b));
+  tileCaption(b.panels ? `${b.author} · ${t.ui.panelCount(b.panels.length)}` : b.author, rich(b[t.lang].abstract)) + tileBy(t, b.by, bookSay(t, b)) + tileGo(t), newMark(t, b));
 
 export function homePage(t) {
   const shelf = shelfIn(t), books = booksIn(t);
@@ -65,7 +65,7 @@ export function collectionPage(t, c) {
 <section class="hero">
   <p class="eyebrow">${E(t.ui.ideaCount(c.ideas.length))}</p>
   <h1>${E(ct.title)}</h1>
-  <p class="lede">${E(ct.lede)}</p>
+  <p class="gist">${E(ct.lede)}</p>
   ${dateline(t, { ...c, updated: latestDate(c) })}
 </section>
 ${groups}
@@ -78,6 +78,9 @@ ${deeper(t, c.resources, ct)}`;
 // markup inside the picture box; data: URLs and button labels for site.js; top: what goes above the title;
 // meta: the line under the gist. Three blocks: the title, the stack itself (card, buttons, hint), and what next
 // (pager: where to go, then share and follow).
+// a card's text: a paragraph, then any lines that start with "- " as a list (for a card that is a list by nature)
+const cardText = (p, t) => { const [lead, ...items] = p.split(/\n- /);
+  return (lead ? `<p>${linked(lead, t)}</p>` : "") + (items.length ? `\n      <ul>${items.map(i => `<li>${linked(i, t)}</li>`).join("")}</ul>` : ""); };
 function cardStack({ t, slides, data, top, title, gist, meta = "", pager = "" }) {
   const n = slides.length;
   return `<main class="viewer" id="viewer" ${Object.entries(data).map(([k, v]) => `data-${k}="${E(v)}"`).join(" ")}>
@@ -93,7 +96,7 @@ ${slides.map(({ art, h, p }, j) => `<section class="slide" aria-roledescription=
       <div class="art">${art}</div>
       <div class="count">${j + 1} / ${n}</div>
       <h2>${E(h)}</h2>
-      <p>${linked(p, t)}</p>
+      ${cardText(p, t)}
     </section>`).join("\n")}
   </div></div>
   <div class="controls" hidden>
@@ -112,7 +115,7 @@ ${slides.map(({ art, h, p }, j) => `<section class="slide" aria-roledescription=
 // A book review as a card stack: one panel per idea from the review, ending with a link to the full review.
 export function bookStackPage(t, b) {
   const bl = b[t.lang], to = linker(2), where = `${t.lang}/${b.slug}`, full = b.full?.[t.lang];
-  const fullUrl = full ? to(t.lang, b.slug, "full") : to(t.lang);
+  const fullUrl = full ? to(t.lang, b.slug, "full") : "";
   const slides = b.panels.map((spec, j) => {
     const [h, p] = bl.panels[j];
     const art = spec[0] === "photo"
@@ -120,10 +123,10 @@ export function bookStackPage(t, b) {
       : sketchPicture(bookArt(t, b, spec, `${where}#${j + 1}`), { label: h });
     return { art, h, p };
   });
-  const data = { "prev-url": "", "next-url": fullUrl, "t-back": t.ui.back, "t-prev-idea": t.ui.prevIdea, "t-next": t.ui.next,
+  const data = { "prev-url": "", "next-url": fullUrl, "done-url": to(t.lang), "t-back": t.ui.back, "t-prev-idea": t.ui.prevIdea, "t-next": t.ui.next,
     "t-next-idea": full ? t.ui.fullReviewNext : t.ui.done, "t-done": t.ui.done };
   const top = `<a class="back" href="${to(t.lang)}">← ${E(t.ui.allTopics)}</a>
-  <p class="eyebrow">${E(t.ui.bookReview)} · ${E(b.author)}</p>`;
+  <p class="eyebrow">${E(t.ui.bookNotes)} · ${E(b.author)}</p>`;
   const pager = (full ? `<a class="next" href="${fullUrl}"><small>${E(t.ui.fullReview)}</small><strong>${E(full.title)}</strong></a>` : "") + relatedCard(t, b, to);
 
   const body = `<div class="layout solo">
@@ -151,7 +154,7 @@ export function ideaPage(t, idea, c = null, i = 0) {
   ].join("");
   const data = {
     "prev-url": before ? `${to(t.lang, before.slug)}#p${before.panels.length}` : "",
-    "next-url": after ? to(t.lang, after.slug) : to(t.lang),
+    "next-url": after ? to(t.lang, after.slug) : "", "done-url": to(t.lang),
     "t-back": t.ui.back, "t-prev-idea": t.ui.prevIdea, "t-next": t.ui.next, "t-next-idea": after ? t.ui.nextIdea : t.ui.done, "t-done": t.ui.done,
   };
   const eyebrow = !c ? "" : total > 1 ? [t.ui.ideaOf(i + 1, total), ...(c.chapters ? [ct.chapters[idea.chapter]] : [])].map(E).join(" · ") : E(ct.title);

@@ -50,3 +50,7 @@ export const latestDate = item => [siteDate(item), ...(item.ideas || []).map(ide
 export const LAUNCH = [...SHELF, ...BOOKS].map(siteDate).sort()[0];
 export const NEW_DAYS = 14;
 export const sizeOf = file => { const [width, height] = jpegSize(file); return { width, height }; };
+
+// who wrote it, for text without the writer's initials: "By …", or for a book "Notes by …" (its card stack, labelled
+// t.ui.bookNotes) or "Review by …" (a full article, labelled t.ui.bookReview)
+export const bookSay = (t, b) => !b.author ? t.ui.by : b.panels ? t.ui.notesBy : t.ui.reviewBy;
