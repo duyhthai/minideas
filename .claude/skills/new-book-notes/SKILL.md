@@ -74,7 +74,7 @@ Placement follows the review: a photo it showed at the start of a section goes i
 ## 6. Write `book.js`
 
 - `slug`, `author` (the book's author), `by` (the writer, unless it's Duy), `cover`, `related` (optional: suggest one stack to read next), `full` (if any).
-- Notes: `edition` in each language, the edition quoted ("Phương Nam Book · NXB Thế Giới · Vũ Phi Yên, Trần Quỳnh Như dịch"), with non-breaking spaces inside each name. Card text can use `**…**` for a rule the book names, `*…*` for a title, `- ` lines for a list-like last card, and `[words](slug#p6)` to link another stack's card.
+- Notes: `edition` in the language whose quotes come from a translation, crediting it ("Phương Nam Book · NXB Thế Giới · Vũ Phi Yên, Trần Quỳnh Như dịch"), with non-breaking spaces inside each name. An English page that quotes the original (the book's own English) leaves `edition` out. Card text can use `**…**` for a rule the book names, `*…*` for a title, `- ` lines for a list-like last card, and `[words](slug#p6)` to link another stack's card.
 - `added`: the day it goes on Minideas (today; tell the owner to change it if it goes live later). `date`: when the review was written (A: `full.date`, from Sâu Sách; B: ask, or leave it out to use `added`).
 - Per language: `title`, `abstract` (one or two sentences in the reviewer's words), `panels` (`[heading, text]`, 2–3 sentences each, about 40–50 words in English and 50–65 in Vietnamese; an idea that needs more becomes two panels), `labels` for the drawings and `captions`. With a full review, reuse its title, labels and captions as `outliers/book.js` does.
 - A rating only if the reviewer gave one, kept in their words in the text.

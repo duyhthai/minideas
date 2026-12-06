@@ -59,7 +59,6 @@ export default {
   },
   en: {
     title: "Atomic Habits",
-    edition: "Notes from the Vietnamese edition (Phương\u00a0Nam\u00a0Book, NXB\u00a0Thế\u00a0Giới, translated by Vũ\u00a0Phi\u00a0Yên and Trần\u00a0Quỳnh\u00a0Như)",
     abstract: "You want to read more and exercise, but never find the time. You want to scroll less, but can’t stop. Let’s find out why with this book, and how to change it.",
     panels: [
       ["A little, every day", "Habits don’t come from a few long, heroic sessions; they come from showing up. Ten minutes every day beats two hours once and then nothing for a week: habits form through the number of repetitions, not the time you put in. You don’t need to do it for long, just often."],

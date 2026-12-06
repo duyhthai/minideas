@@ -182,7 +182,7 @@ export default {
   panels: [["photo", "cover.jpg"], ["habitLoop"], ["habitOnePercent"]],
   en: {
     title: "Atomic Habits",
-    edition: "Penguin Random House, 2018",  // optional: the edition you read and quote, shown under the title
+    edition: "Penguin Random House, 2018",  // optional: the edition this page quotes, shown under the title (credit a translation's translators)
     abstract: "One or two sentences on what the book is about and why it’s worth reading.",
     panels: [
       ["Small changes, big results", "…"],
