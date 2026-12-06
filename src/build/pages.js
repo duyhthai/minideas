@@ -81,12 +81,13 @@ ${deeper(t, c.resources, ct)}`;
 // a card's text: a paragraph, then any lines that start with "- " as a list (for a card that is a list by nature)
 const cardText = (p, t) => { const [lead, ...items] = p.split(/\n- /);
   return (lead ? `<p>${linked(lead, t)}</p>` : "") + (items.length ? `\n      <ul>${items.map(i => `<li>${linked(i, t)}</li>`).join("")}</ul>` : ""); };
-function cardStack({ t, slides, data, top, title, gist, meta = "", pager = "" }) {
+function cardStack({ t, slides, data, top, title, edition = "", gist, meta = "", pager = "" }) {
   const n = slides.length;
   return `<main class="viewer" id="viewer" ${Object.entries(data).map(([k, v]) => `data-${k}="${E(v)}"`).join(" ")}>
   <div class="stack-head">
   ${top}
   <h1 class="stack-title">${E(title)}</h1>
+  ${edition ? `<p class="edition">${E(edition)}</p>` : ""}
   <p class="gist">${E(gist)}</p>
   ${meta}
   </div>
@@ -130,7 +131,7 @@ export function bookStackPage(t, b) {
   const pager = (full ? `<a class="next" href="${fullUrl}"><small>${E(t.ui.fullReview)}</small><strong>${E(full.title)}</strong></a>` : "") + relatedCard(t, b, to);
 
   const body = `<div class="layout solo">
-${cardStack({ t, slides, data, top, title: bl.title, gist: bl.abstract.replace(/\*/g, ""), meta: dateline(t, b), pager: pager && `<nav class="pager">${pager}</nav>` })}
+${cardStack({ t, slides, data, top, title: bl.title, edition: bl.edition || full?.edition, gist: bl.abstract.replace(/\*/g, ""), meta: dateline(t, b), pager: pager && `<nav class="pager">${pager}</nav>` })}
 </div>`;
   return shell({ t, depth: 2, segs: [b.slug], title: `${bl.title} · ${t.ui.site}`, desc: bl.abstract.replace(/\*/g, ""), body, og: bookImage(t, b), langs: LANGS.filter(o => b[o.lang]) });
 }

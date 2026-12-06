@@ -15,6 +15,7 @@ export default {
   panels: [["ahDaily"], ["ahValley"], ["ahGoals"], ["ahIdentity"], ["ahBlanks"], ["ahRoom"], ["ahBundle"], ["ahTwoMinutes"], ["ahNowLater"], ["ahFund"], ["ahGoldilocks"], ["ahBored"], ["ahSmallId"], ["ahStairs"]],
   vi: {
     title: "Atomic Habits: Thay đổi tí hon, hiệu quả bất ngờ",
+    edition: "Phương\u00a0Nam\u00a0Book · NXB\u00a0Thế\u00a0Giới · Vũ\u00a0Phi\u00a0Yên, Trần\u00a0Quỳnh\u00a0Như dịch", // the edition quoted, credited under the title
     abstract: "Bạn muốn đọc sách nhiều hơn, muốn tập thể dục, nhưng chẳng bao giờ tìm được thời gian. Bạn muốn bớt lướt điện thoại, nhưng không bỏ được. Hãy cùng cuốn sách này tìm hiểu vì sao, và làm sao để thay đổi.",
     panels: [
       ["Ngắn thôi, nhưng mỗi ngày", "Thói quen không đến từ vài buổi cố gắng thật lâu, mà từ việc làm đều đặn. Mười phút mỗi ngày tốt hơn hai tiếng một lần rồi bỏ cả tuần: thói quen hình thành nhờ số lần lặp lại, không phải nhờ thời gian bỏ ra. Không cần làm lâu, chỉ cần làm đều."],
@@ -32,7 +33,7 @@ export default {
       ["Giữ căn tính nhỏ thôi", "Căn tính giúp giữ thói quen, nhưng bám quá chặt thì dễ vỡ. “Bạn càng để cho một niềm tin định hình mình nhiều bao nhiêu thì bạn càng ít có khả năng thích nghi khi cuộc sống biến thiên quanh bạn.” Tác giả đã chật vật khi giải nghệ bóng chày. Thay vì “tôi là vận động viên”, hãy nghĩ “tôi là người kỷ luật, thích thử thách”."],
       ["Vài điều cơ bản để bắt đầu", "Thấy nhiều quá? Đây là những điều cơ bản tôi chọn:\n- Làm mỗi ngày một chút, thay vì làm quá sức rồi bỏ dở.\n- Lỡ một lần là tai nạn, lỡ lần hai chính là khởi đầu của thói quen mới.\n- Khởi đầu nhẹ nhàng rồi nâng dần: cuốn sách đầu tiên bạn đọc hết hẳn là một cuốn truyện tranh, chứ đâu phải *Chúa tể của những chiếc nhẫn* hay *Suối nguồn*."],
     ],
-    captions: { "cover.jpg": "Bìa trước, bản tiếng Việt (Phương Nam Book)" },
+    captions: { "cover.jpg": "Bìa trước, bản tiếng Việt (Phương\u00a0Nam\u00a0Book)" },
     labels: {
       dailyLong: "2 tiếng,\nmột lần", dailyShort: "10 phút\nmỗi ngày", longSub: "120 phút · lặp lại 1 lần", shortSub: "70 phút · lặp lại 7 lần",
       dailyNote: "thói quen tính bằng số lần, không phải số phút",
@@ -58,6 +59,7 @@ export default {
   },
   en: {
     title: "Atomic Habits",
+    edition: "Notes from the Vietnamese edition (Phương\u00a0Nam\u00a0Book, NXB\u00a0Thế\u00a0Giới, translated by Vũ\u00a0Phi\u00a0Yên and Trần\u00a0Quỳnh\u00a0Như)",
     abstract: "You want to read more and exercise, but never find the time. You want to scroll less, but can’t stop. Let’s find out why with this book, and how to change it.",
     panels: [
       ["A little, every day", "Habits don’t come from a few long, heroic sessions; they come from showing up. Ten minutes every day beats two hours once and then nothing for a week: habits form through the number of repetitions, not the time you put in. You don’t need to do it for long, just often."],
@@ -75,7 +77,7 @@ export default {
       ["Keep your identity small", "Identity helps you keep habits, but hold it too tightly and it becomes brittle. “The more you let a single belief define you, the less capable you are of adapting when life challenges you.” When his baseball career ended, he struggled to find himself. Instead of “I’m an athlete”, think “I’m disciplined and I love a challenge”."],
       ["A few basics to get started", "Too much to take in? Here are the basics I’d start with:\n- A bit every day beats too much to keep up.\n- Missing once is an accident, missing twice is the start of a new habit.\n- Start easy, then move up: your first finished book was likely a comic book, not *The Lord of the Rings* or *The Fountainhead*."],
     ],
-    captions: { "cover.jpg": "The front cover, Vietnamese edition (Phương Nam Book)" },
+    captions: { "cover.jpg": "The front cover, Vietnamese edition (Phương\u00a0Nam\u00a0Book)" },
     labels: {
       dailyLong: "2 hours,\nonce", dailyShort: "10 minutes\na day", longSub: "120 min · 1 repetition", shortSub: "70 min · 7 repetitions",
       dailyNote: "habits count repetitions, not minutes",
