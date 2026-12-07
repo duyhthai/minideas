@@ -101,12 +101,12 @@ export default {
     copiedShort: "Copied",
     // the Privacy page: what the site collects and who sees it; [words](https://…) links, as in card text
     privacyTitle: "Privacy",
-    privacyLede: "Minideas collects as little as it can: no ads, no tracking, no cookies.",
+    privacyLede: "Minideas collects as little as it can: no ads, no cookies, only an anonymous count of visits.",
     privacyUpdated: "Last updated \0",
     privacy: [
       ["What you send us", "If you sign up for emails, your address is kept by [Kit](https://kit.com/privacy), the service that sends them. It is only used for Minideas emails, and every email has a one-click unsubscribe link. If you use the Suggest form, what you write in it (the topic, and any details, link, name, site and email) is emailed to us through [Web3Forms](https://web3forms.com). We use it only to read your suggestion, reply to you and credit you if your article is published."],
-      ["What we don’t collect", "No accounts, no ads, no analytics, no cookies. The site remembers your light or dark theme and your language in your own browser, and they never leave it."],
-      ["Hosting", "[Cloudflare](https://www.cloudflare.com/privacypolicy/) hosts the site, fonts included. Like any web host, it sees each request (your IP address and the page) so that it can deliver the page and protect the site. Apart from sending the two forms above, your browser contacts no other service."],
+      ["What we don’t collect", "No accounts, no ads, no cookies, nothing that follows you from site to site. The site remembers your light or dark theme and your language in your own browser, and they never leave it."],
+      ["Hosting", "[Cloudflare](https://www.cloudflare.com/privacypolicy/) hosts the site, fonts included. Like any web host, it sees each request (your IP address and the page) so that it can deliver the page and protect the site. To see which pages people read, we use [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/): a small script sends Cloudflare the page you opened, the page that linked you there, how fast it loaded, and your browser and country. It sets no cookies and doesn’t recognise you when you come back. Apart from that and the two forms above, your browser contacts no other service."],
       ["How we use AI", "Minideas is written by people with help from AI tools, mainly [Claude](https://www.anthropic.com/legal/privacy) by Anthropic. They help us draft and draw, turn a writer's highlights into book notes, condense book reviews into cards, translate between English and Vietnamese and build the site. The writer named on each stack decides what it says, and we check everything before it goes up. Contributors may use AI tools of their own. If you send us an article, we may use AI tools to help edit or translate it."],
       ["Questions or deletion", "To have your email address or a suggestion deleted, or to ask anything about your data, write to us at \0."],
     ],

@@ -92,14 +92,15 @@ if (moves.length) files["_redirects"] = moves.join("\n") + "\n";
 // scripts: site.js, and the few written inside pages (the theme, the root page's language pick), each allowed by its
 // fingerprint, collected here so the list always matches the pages. Forms send only to Kit and Web3Forms (connect-src;
 // without the script the browser posts them itself, and Kit's and Web3Forms' own pages take over, so form-action is
-// left open). Inline styles stay allowed: sketches set their pictures with style="…". Sketches are named after their shapes and renderer, so a changed
+// left open). Cloudflare adds its Web Analytics script to every page as it serves it (the zone's automatic setup, not in
+// the repo); it loads from static.cloudflareinsights.com and reports to cloudflareinsights.com. Inline styles stay allowed: sketches set their pictures with style="…". Sketches are named after their shapes and renderer, so a changed
 // picture gets a new address and browsers can keep each one for a year; so do the fonts, whose names carry their
 // version. Everything else is checked on every visit.
 const inlineScripts = new Set();
 for (const [path, html] of Object.entries(files)) if (path.endsWith(".html"))
   for (const [, js] of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) inlineScripts.add(`'sha256-${createHash("sha256").update(js).digest("base64")}'`);
-const csp = ["default-src 'self'", `script-src 'self' ${[...inlineScripts].join(" ")}`, "style-src 'self' 'unsafe-inline'",
-  "connect-src 'self' https://app.kit.com https://api.web3forms.com", "object-src 'none'", "base-uri 'self'", "frame-ancestors 'self'"].join("; ");
+const csp = ["default-src 'self'", `script-src 'self' https://static.cloudflareinsights.com ${[...inlineScripts].join(" ")}`, "style-src 'self' 'unsafe-inline'",
+  "connect-src 'self' https://app.kit.com https://api.web3forms.com https://cloudflareinsights.com", "object-src 'none'", "base-uri 'self'", "frame-ancestors 'self'"].join("; ");
 files["_headers"] = `/*
   Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
