@@ -99,15 +99,16 @@ function photoPanel({ file, width, height }, top, boxW, boxH) {
 }
 
 // A book's cover, tilted, with its first drawing on a card in front, so a shared link shows there are drawings
-// to look at, not only a book. The card gets the room (its labels must stay readable); the cover only needs to be
-// recognisable, and shrinks so the pair fits the column, tilts included, with the card covering at most half of it.
+// to look at, not only a book. The card stays on top (its labels must stay readable) and the cover's title in view:
+// the card covers at most a third of the cover's width, or half when the card sits low enough to leave the cover's
+// top clear (a short title leaves the room). A cover too wide for that shrinks.
 function coverAndCard({ file, width, height }, drawing, top, boxH) {
-  const h = Math.min(Math.round(boxH * .88), 300), w = Math.round(h * 320 / 220), pad = Math.round(h / 24), rx = Math.round(h / 12);
+  const h = Math.min(Math.round(boxH * .88), 270), w = Math.round(h * 320 / 220), pad = Math.round(h / 24), rx = Math.round(h / 12);
   const room = COL - 24 - w; // the tilts add about 12px on each side
-  let ch = boxH, cw = Math.round(ch * width / height);
-  if (cw / 2 > room) { cw = room * 2; ch = Math.round(cw * height / width); }
-  const overlap = Math.max(60, cw - room), x = Math.round(CX - (cw + w - overlap) / 2), y = Math.round(top + (boxH - ch) / 2);
-  const dx = x + cw - overlap, dy = top + boxH - h - 6;
+  let ch = Math.min(boxH, 340), cw = Math.round(ch * width / height);
+  const dy = top + boxH - h - 6, share = dy - top >= ch * .3 ? 1 / 2 : 1 / 3;
+  if (cw * (1 - share) > room) { cw = Math.round(room / (1 - share)); ch = Math.round(cw * height / width); }
+  const overlap = Math.max(60, cw - room), x = Math.round(CX - (cw + w - overlap) / 2), y = top, dx = x + cw - overlap;
   const data = `data:image/jpeg;base64,${readFileSync(file).toString("base64")}`;
   return `<g transform="rotate(-4 ${x + cw / 2} ${y + ch / 2})">
 <clipPath id="ph"><rect x="${x}" y="${y}" width="${cw}" height="${ch}" rx="12"/></clipPath>
