@@ -73,11 +73,12 @@ export function bookArt(t, b, spec, where) {
   const bl = b[t.lang];
   return art({ ...t, art: { ...t.art, book: { ...bl.labels, title: bl.title, author: b.author, facts: bl.facts || [] } } }, spec, where);
 }
-// tile and share image: the title with the reviewer's photo of the book, else its first drawing
+// share image: the title with the reviewer's photo of the book, and a card stack's first drawing beside it, so
+// the link shows there are drawings to look at; a full review shows the cover alone, a book without one its drawing
 export function bookImage(t, b, name = b.slug) {
-  const path = `og/${t.lang}/${name}.png`, first = firstDrawing(b);
+  const path = `og/${t.lang}/${name}.png`, first = firstDrawing(b), drawn = b.panels && first;
   images[path] ??= { title: b[t.lang].title, footer: [b.author, ...(b.by ? [bookSay(t, b)(b.by.name)] : [])].join(" · "), ...brand(t),
-    ...(b.cover ? { photo: { file: photoSource(b, b.cover), ...sizeOf(photoSource(b, b.cover)) } }
+    ...(b.cover ? { photo: { file: photoSource(b, b.cover), ...sizeOf(photoSource(b, b.cover)) }, ...(drawn ? { drawing: bookArt(t, b, first, path) } : {}) }
       : { drawing: first ? bookArt(t, b, first, path) : "" }) };
   return path;
 }

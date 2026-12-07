@@ -98,6 +98,27 @@ function photoPanel({ file, width, height }, top, boxW, boxH) {
 <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="16" fill="none" stroke="${C.line}" stroke-width="2"/>`;
 }
 
+// A book's cover, tilted, with its first drawing on a card in front, so a shared link shows there are drawings
+// to look at, not only a book. The card gets the room (its labels must stay readable); the cover only needs to be
+// recognisable, and shrinks so the pair fits the column, tilts included, with the card covering at most half of it.
+function coverAndCard({ file, width, height }, drawing, top, boxH) {
+  const h = Math.min(Math.round(boxH * .88), 300), w = Math.round(h * 320 / 220), pad = Math.round(h / 24), rx = Math.round(h / 12);
+  const room = COL - 24 - w; // the tilts add about 12px on each side
+  let ch = boxH, cw = Math.round(ch * width / height);
+  if (cw / 2 > room) { cw = room * 2; ch = Math.round(cw * height / width); }
+  const overlap = Math.max(60, cw - room), x = Math.round(CX - (cw + w - overlap) / 2), y = Math.round(top + (boxH - ch) / 2);
+  const dx = x + cw - overlap, dy = top + boxH - h - 6;
+  const data = `data:image/jpeg;base64,${readFileSync(file).toString("base64")}`;
+  return `<g transform="rotate(-4 ${x + cw / 2} ${y + ch / 2})">
+<clipPath id="ph"><rect x="${x}" y="${y}" width="${cw}" height="${ch}" rx="12"/></clipPath>
+<image href="${data}" x="${x}" y="${y}" width="${cw}" height="${ch}" clip-path="url(#ph)" preserveAspectRatio="xMidYMid slice"/>
+<rect x="${x}" y="${y}" width="${cw}" height="${ch}" rx="12" fill="none" stroke="${C.line}" stroke-width="2"/></g>
+<g transform="rotate(3 ${dx + w / 2} ${dy + h / 2})">
+<rect x="${dx + 6}" y="${dy + 8}" width="${w}" height="${h}" rx="${rx}" fill="${C.ink}" opacity=".12"/>
+<rect x="${dx}" y="${dy}" width="${w}" height="${h}" rx="${rx}" fill="${C.card}" stroke="${C.line}" stroke-width="2"/>
+${sketchPanel(drawing, dx + pad, dy + pad, w - 2 * pad, h - 2 * pad, "art")}</g>`;
+}
+
 // The logo and the site name, centred on a row whose top is y
 function brandRow(mark, site, y, size) {
   const textW = String(site || "").length * size * .62, w = size * 1.25 + size * .3 + textW, x = CX - w / 2;
@@ -107,13 +128,13 @@ function brandRow(mark, site, y, size) {
 
 /**
  * A page's preview, in a centred column (see sideStacks): the logo and site name, where the page sits as a small
- * capitalised line, the title, then the drawing or the book's cover as large as the rest allows. The page's summary
+ * capitalised line, the title, then the drawing, the book's cover, or both (book notes) as large as the rest allows. The page's summary
  * isn't drawn: link previews print it (og:description) under the picture.
  * @param {object} o
  * @param {string} o.title
  * @param {string} [o.footer]     where the page sits ("Bài 3/15 · Nền tảng AI", "15 bài", the book's author)
  * @param {string} [o.drawing]    inner markup of a 320 × 220 drawing from draw.js
- * @param {object} [o.photo]      { file, width, height }: a JPEG shown whole instead of a drawing
+ * @param {object} [o.photo]      { file, width, height }: a JPEG shown whole instead of a drawing, or beside it
  * @param {string} [o.mark]       the header logo's SVG
  * @param {string} [o.site]       the site name next to the logo
  */
@@ -138,7 +159,8 @@ export function renderOg({ title, footer, drawing, photo, mark, site }) {
   y += 12 + lines.length * size * 1.06;
   const top = y + 22, boxH = 630 - 32 - top;
   let picture;
-  if (photo) picture = photoPanel(photo, top, COL, boxH);
+  if (photo && drawing) picture = coverAndCard(photo, drawing, top, boxH);
+  else if (photo) picture = photoPanel(photo, top, COL, boxH);
   else {
     const h = Math.min(boxH, 340), w = h * 320 / 220, x = CX - w / 2, pad = Math.round(h / 24);
     picture = `<rect x="${x}" y="${top}" width="${w}" height="${h}" rx="${Math.round(h / 12)}" fill="${C.card}" stroke="${C.line}" stroke-width="2"/>
