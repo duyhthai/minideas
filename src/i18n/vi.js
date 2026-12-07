@@ -37,7 +37,7 @@ export default {
     date: iso => iso.split("-").reverse().map(Number).join("/"),
     by: name => `Người viết: ${name}`,
     reviewBy: name => `Người review: ${name}`,
-    notesBy: name => `Người ghi chú: ${name}`,
+    notesBy: name => `Ghi chú: ${name}`,
     published: date => `Đăng ngày ${date}`,
     publishedOn: (site, date) => `Đăng lần đầu trên ${site} ngày ${date}`,
     updated: date => `Cập nhật ngày ${date}`,
