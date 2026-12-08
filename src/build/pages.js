@@ -1,6 +1,6 @@
 // The reading pages: home, a collection, an idea's card stack, a book's card stack and its full review.
 import { E } from "../draw.js";
-import { LANGS } from "../content.js";
+import { LANGS, PINNED } from "../content.js";
 import { HOME_PREVIEW } from "./config.js";
 import { tile, tileBy, newMark, relatedCard, linker, shell, shareButton, deeper, rich, linked, dateline, readMinutes } from "./layout.js";
 import { BRAND_MARK, SHELF_ICONS, SERIES_ICON } from "./icons.js";
@@ -27,12 +27,16 @@ export const bookTile = (t, b, depth) => tile(linker(depth)(t.lang, b.slug), boo
 
 export function homePage(t) {
   const shelf = shelfIn(t), books = booksIn(t);
-  const ideaTiles = shelf.map(item => shelfTile(t, item, 1)).join("");
+  // the pinned stack (PINNED in src/tech/index.js) opens the Tech shelf; the rest keep their SHELF order, newest first
+  const pinned = shelf.filter(item => (item.id || item.slug) === PINNED);
+  const ideaTiles = [...pinned, ...shelf.filter(item => !pinned.includes(item))].map(item => shelfTile(t, item, 1)).join("");
   const bookTiles = books.map(b => bookTile(t, b, 1)).join("");
-  // the newest stack on the site leads: its tile is always wide (.lead in style.css); Tech wins a tie
-  const booksLead = books.length && (!shelf.length || siteDate(books[0]) > latestDate(shelf[0]));
+  // a .lead shelf's first tile is always wide (style.css): the pinned stack's, and the newest book's when a book is the
+  // newest stack on the site. Without a pin in this language, the newest stack leads, and Tech wins a tie
+  const booksLead = books.length && (!shelf.length || siteDate(books[0]) > shelf.map(latestDate).sort().pop());
+  const techLead = pinned.length || !booksLead;
   const tiles = !books.length ? `<ul class="tile-grid shelf-grid shelf lead">${ideaTiles}</ul>` :
-    `<h2 class="shelf-label">${SHELF_ICONS.tech}<span>${E(t.ui.shelfTech)}</span></h2><ul class="tile-grid shelf-grid${booksLead ? "" : " lead"}">${ideaTiles}</ul>
+    `<h2 class="shelf-label">${SHELF_ICONS.tech}<span>${E(t.ui.shelfTech)}</span></h2><ul class="tile-grid shelf-grid${techLead ? " lead" : ""}">${ideaTiles}</ul>
 <h2 class="shelf-label">${SHELF_ICONS.books}<span>${E(t.ui.shelfBooks)}</span></h2><ul class="tile-grid shelf-grid${booksLead ? " lead" : ""}">${bookTiles}</ul>`;
   const body = `<main class="shelves">
 <section class="hero">

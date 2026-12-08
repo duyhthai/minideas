@@ -1,7 +1,7 @@
 // What the build checks before writing anything: names, text in each language, panel and section counts, dates,
 // photos and captions, and links between stacks. Each problem is collected, so the build can list them all at once;
 // drawings and links in card text add theirs while the pages are made (pictures.js, layout.js).
-import { SHELF, BOOKS, LANGS, LOAD_PROBLEMS } from "../content.js";
+import { SHELF, BOOKS, LANGS, LOAD_PROBLEMS, PINNED } from "../content.js";
 import { existsSync } from "node:fs";
 import { KIT_FORMS, HOME_PREVIEW } from "./config.js";
 import { COLLECTIONS, STANDALONE, inLang, shelfIn, langsOf, BOOK_PARTS, original, bookPhotos, photoSource } from "./shelves.js";
@@ -72,6 +72,7 @@ export function checkContent() {
     if (url != null && !/^https:\/\/\S+$/.test(url)) problems.push(`${what}: by.url should be a link starting with https://`);
     if (Object.keys(rest).length) problems.push(`${what}: by takes only name and url, not ${Object.keys(rest).join(", ")}`);
   }
+  if (!SHELF.some(item => (item.id || item.slug) === PINNED)) problems.push(`PINNED: "${PINNED}" isn't on the Tech shelf (SHELF in src/tech/index.js)`);
   for (const name of HOME_PREVIEW) if (!seen.has(name)) problems.push(`HOME_PREVIEW: "${name}" isn't a collection, idea or book`);
   for (const item of [...SHELF, ...BOOKS]) if (item.related && !seen.has(item.related)) problems.push(`"${item.id || item.slug}": related "${item.related}" isn't a collection, idea or book`);
 }

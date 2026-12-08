@@ -64,7 +64,7 @@ Read `docs/drawing-style.md` first: what a drawing shows, the colours, the cast 
 
 ## 6. Put it on the shelf
 
-A new topic goes at the front of `SHELF` in `src/tech/index.js`, unless the owner wants it elsewhere. A new idea in a collection takes its place in the collection's `ideas`.
+A new topic goes at the front of `SHELF` in `src/tech/index.js`, unless the owner wants it elsewhere. On the home page it then comes right after the pinned stack (`PINNED`, the starting point for first-time visitors). Ask the owner whether the new topic should replace the pin, using the test in "Home page stays compact" in CLAUDE.md; don't change it without their answer. A new idea in a collection takes its place in the collection's `ideas`.
 
 ## 7. Check it
 

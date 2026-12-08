@@ -6,6 +6,7 @@
 // differently from its slug, a name used twice) go in LOAD_PROBLEMS, which the build lists with the others.
 import { existsSync } from "node:fs";
 import { SHELF as TOPICS } from "./tech/index.js";
+export { PINNED } from "./tech/index.js";
 import { BOOKS as BOOK_NAMES } from "./books/index.js";
 import { OWNER } from "./build/config.js";
 import enUi from "./i18n/en.js";
