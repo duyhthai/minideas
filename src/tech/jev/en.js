@@ -8,7 +8,7 @@ export default {
       ["Does it replace an LLM? No", "Jev can’t write a reply, explain or plan: that’s still the LLM’s job. The agent asks Jev the small questions, which is much quicker and cheaper, and keeps the LLM for thinking and writing. Here Jev flags order 418 as urgent, then the LLM writes the reply."],
       ["Fast and slow thinking", "Its makers took the two kinds of thinking from psychologist Daniel Kahneman’s book “Thinking, Fast and Slow”, fast and intuitive “System 1” and slow and careful “System 2”, and call Jev a System 1 model. The LLM is System 2: slower, but it can reason and write."],
       ["Use 1: pick the right model", "Before the agent starts, Jev reads the request and picks a model: a fast, cheap one for a quick lookup like “Where’s order 418?”, a powerful one for hard, high-stakes work. It’s the same idea as routing in “[Workflows and agents](workflows-and-agents)”, with Jev doing the sorting instead of an LLM call."],
-      ["Use 2: stop a risky command", "Before the agent runs a command, it asks Jev “is this risky?”. `npm test` goes ahead; a command that deletes files is stopped, and the agent gets an error message instead of a result. Coding agents already have a check like this, such as auto mode in “[Claude Code: rules it follows](claude-code-rules)”; Jev lets you add one to an agent you build."],
+      ["Use 2: stop a risky command", "Before the agent runs a command, it asks Jev “is this risky?”. `npm test` goes ahead; a command that deletes files is stopped, and the agent gets an error message instead of a result. Coding agents already have a check like this, such as auto mode in “[Claude Code: rules it follows](claude-code-rules#p2)”; Jev lets you add one to an agent you build."],
     ]},
   },
 
