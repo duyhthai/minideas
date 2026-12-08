@@ -19,3 +19,6 @@ minideas.md
 ideas/*.pdf
 ideas/ai-fundamentals.html
 ideas/atomic-habits/
+
+# Card pictures for posting on social media (node tools/share-cards.mjs <slug>)
+share/

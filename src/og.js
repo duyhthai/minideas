@@ -179,6 +179,113 @@ ${picture}
   return new Resvg(svg, { font: { fontFiles: FONTS, loadSystemFonts: false, defaultFontFamily: "Lexend" } }).render().asPng();
 }
 
+// How wide a character is, in em, in Lexend (regular or bold) or the display font: measured once with the renderer,
+// as the width of "x?x" less that of "xx", so it includes the spacing around it
+const advances = new Map();
+const FACES = { r: ["Lexend", ""], b: ["Lexend", ' font-weight="700"'], d: ["Bricolage Grotesque", ' font-weight="800"'] };
+function advance(ch, face = "r") {
+  const key = face + ch;
+  if (!advances.has(key)) {
+    const [family, weight] = FACES[face];
+    const box = s => new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="200"><text x="10" y="150" font-family="${family}" font-size="100"${weight} xml:space="preserve">${E(s)}</text></svg>`,
+      { font: { fontFiles: FONTS.slice(1), loadSystemFonts: false, defaultFontFamily: "Lexend" } }).getBBox()?.width || 0;
+    advances.set(key, (box(`x${ch}x`) - box("xx")) / 100);
+  }
+  return advances.get(key);
+}
+const textWidth = (s, face) => [...s].reduce((sum, ch) => sum + advance(ch, face), 0);
+
+// A card's text as lines that fit `width` at font size `size`: paragraphs split on newlines, "- " lines as bullets
+// with a hanging indent, **bold** kept as a flag on each word; `code`, *italic* and [links](…) become plain words
+// (there's no italic or monospace font here).
+function cardLines(text, width, size) {
+  const plain = s => s.replace(/`([^`]+)`/g, "$1").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/(^|[^*])\*([^*]+)\*(?!\*)/g, "$1$2");
+  const widthOf = (s, bold) => textWidth(s, bold ? "b" : "r") * size, space = advance(" ") * size;
+  const indent = size * 1.1, lines = [];
+  for (const para of String(text).split("\n")) {
+    const bullet = /^- /.test(para);
+    let bold = false, line = [], used = 0, room = width - (bullet ? indent : 0), first = true;
+    const flush = () => { lines.push({ words: line, bullet: bullet && first, indent: bullet ? indent : 0 }); line = []; used = 0; first = false; };
+    for (const raw of plain(para.replace(/^- /, "")).split(/ +/).filter(Boolean)) {
+      // a word may open or close bold, or both ("**rõ ràng**.")
+      const parts = raw.split("**"), w = widthOf(parts.join(""), bold || parts.length > 1);
+      if (line.length && used + space + w > room) flush();
+      const word = [];
+      parts.forEach((p, i) => { if (i) bold = !bold; if (p) word.push({ text: p, bold }); });
+      line.push(word); used += (line.length > 1 ? space : 0) + w;
+    }
+    flush();
+  }
+  return lines;
+}
+
+/**
+ * One card of a stack as a 1080 × 1350 picture (4:5, the shape social feeds show largest), for posting the cards
+ * themselves where a link preview is only a thumbnail (tools/share-cards.mjs): the drawing as a light-theme pencil
+ * sketch (or the card's photo), the heading and text below, and the logo, the stack's name and the card's number.
+ * @param {object} o
+ * @param {string} o.heading
+ * @param {string} o.text        the card's text, with the markup cards use (**bold**, "- " bullets…)
+ * @param {string} [o.drawing]   inner markup of a 320 × 220 drawing
+ * @param {object} [o.photo]     { file, width, height }: a JPEG instead of a drawing
+ * @param {string} o.footer      the stack's name and the card's number ("Atomic Habits · 3/14")
+ * @param {string} o.mark        the header logo's SVG
+ * @param {string} o.site        the site's address beside the logo ("minideas.com"), so a reposted card says where it comes from
+ */
+export function renderCard({ heading, text, drawing, photo, footer, mark, site }) {
+  const W = 1080, H = 1350, m = 54, cardW = W - 2 * m, cardH = H - m - 104, pad = 30;
+  const pw = cardW - 2 * pad, ph = Math.round(pw * 220 / 320), px = m + pad, py = m + pad;
+  let picture;
+  if (photo) {
+    const k = Math.min((pw - 24) / photo.width, (ph - 24) / photo.height), w = Math.round(photo.width * k), h = Math.round(photo.height * k);
+    const x = px + Math.round((pw - w) / 2), y = py + Math.round((ph - h) / 2);
+    picture = `<rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="20" fill="${C.art}"/>
+<clipPath id="ph"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10"/></clipPath>
+<image href="data:image/jpeg;base64,${readFileSync(photo.file).toString("base64")}" x="${x}" y="${y}" width="${w}" height="${h}" clip-path="url(#ph)" preserveAspectRatio="xMidYMid meet"/>`;
+  } else picture = sketchPanel(drawing, px, py, pw, ph, "art");
+
+  // the heading as large as fits in two lines, then the text as large as fits in the room left
+  const textW = cardW - 2 * (pad + 16), top = py + ph + 34, bottom = m + cardH - 40;
+  const headLines = size => {
+    const out = [""];
+    for (const word of heading.split(/ +/)) {
+      const next = out.at(-1) ? out.at(-1) + " " + word : word;
+      if (out.at(-1) && textWidth(next, "d") * size > textW - 48) out.push(word); else out[out.length - 1] = next;
+    }
+    return out;
+  };
+  let hs, hLines, ts, lines;
+  for (hs of [52, 48, 44, 40]) if ((hLines = headLines(hs)).length <= 2) break;
+  for (ts of [36, 34, 32, 30, 28, 26]) {
+    lines = cardLines(text, textW - 16, ts); // a little spare: the measured widths leave out kerning
+    if (hLines.length * hs * 1.12 + 22 + lines.length * ts * 1.42 <= bottom - top) break;
+  }
+  const tx = px + 16;
+  let y = top;
+  const head = hLines.map(l => { y += hs * 1.12; return `<text x="${tx}" y="${y - hs * .22}" font-family="Bricolage Grotesque" font-weight="800" font-size="${hs}" fill="${C.ink}">${E(l)}</text>`; }).join("");
+  y += 22;
+  const body = lines.map(l => {
+    y += ts * 1.42;
+    const words = l.words.map((w, i) => (i ? " " : "") + w.map(p => p.bold ? `<tspan font-weight="700">${E(p.text)}</tspan>` : E(p.text)).join("")).join("");
+    return (l.bullet ? `<circle cx="${tx + ts * .35}" cy="${y - ts * .62}" r="${ts * .14}" fill="${C.ink}"/>` : "") +
+      `<text x="${tx + l.indent}" y="${y - ts * .3}" font-family="Lexend" font-size="${ts}" fill="${C.ink}" xml:space="preserve">${words}</text>`;
+  }).join("");
+
+  const fy = H - 52, logo = 40;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+<defs><style>${DRAWING_CSS}</style></defs>
+<rect width="${W}" height="${H}" fill="${C.paper}"/>
+<rect x="${m}" y="${m}" width="${cardW}" height="${cardH}" rx="32" fill="${C.card}" stroke="${C.line}" stroke-width="2"/>
+${picture}
+${head}
+${body}
+<svg x="${m}" y="${fy - logo * .8}" width="${logo}" height="${logo}" viewBox="0 0 32 32">${brandMark(mark)}</svg>
+<text x="${m + logo + 12}" y="${fy}" font-family="Bricolage Grotesque" font-weight="800" font-size="30" fill="${C.ink}">${E(site)}</text>
+<text x="${W - m}" y="${fy}" text-anchor="end" font-family="Lexend" font-weight="700" font-size="24" fill="${C.ink2}">${E(footer)}</text>
+</svg>`;
+  return new Resvg(svg, { font: { fontFiles: FONTS, loadSystemFonts: false, defaultFontFamily: "Lexend" } }).render().asPng();
+}
+
 // Drawings side by side as light-theme pencil sketches with their labels, on the page's paper: the examples in
 // docs/drawing-style.md (tools/drawing-examples.mjs). scale: pixels per drawing unit.
 export function renderStrip(drawings, scale = 1.5) {
