@@ -61,7 +61,7 @@ export default {
     writeHow: "Read the guide",
     suggestTitle: "Suggest or send an article",
     suggestShort: "What would you like explained in a few pictures? Or write it\u00a0yourself.",
-    suggestLede: "What would you like explained in a few pictures? Send Minideas your question: every suggestion is read. Written about it yourself? Send the link too: Minideas welcomes tech explainers and book reviews from anyone, in English or Vietnamese.",
+    suggestLede: "What would you like explained in a few pictures? Send Minideas your question: every suggestion is read. Written about it yourself? Send the link too: Minideas welcomes tech explainers and book notes from anyone, in English or Vietnamese.",
     suggestExamplesLabel: "Not sure? Start with one of these:",
     // a question goes into the topic field as it is; [label, start] puts the start there for the reader to finish
     suggestExamples: ["How do AI image generators work?", "How does paying by QR code work?", "How does GPS know where I am?", ["A book you’d like to see in a few pictures", "Book: "]],

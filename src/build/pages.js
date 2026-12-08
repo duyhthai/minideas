@@ -74,7 +74,7 @@ ${deeper(t, c.resources, ct)}`;
   return shell({ t, depth: 2, segs: [c.id], title: `${ct.title} · ${t.ui.site}`, desc: ct.lede, body, og: collectionImage(t, c), langs: langsOf(c) });
 }
 
-// The swipeable card stack shared by ideas and quick-read reviews. slides: [{ art, h, p }], where art is the
+// The swipeable card stack shared by ideas and books. slides: [{ art, h, p }], where art is the
 // markup inside the picture box; data: URLs and button labels for site.js; top: what goes above the title;
 // meta: the line under the gist. Three blocks: the title, the stack itself (card, buttons, hint), and what next
 // (pager: where to go, then share and follow).
@@ -113,7 +113,7 @@ ${slides.map(({ art, h, p }, j) => `<section class="slide" aria-roledescription=
 </main>`;
 }
 
-// A book review as a card stack: one panel per idea from the review, ending with a link to the full review.
+// A book as a card stack (book notes): one panel per idea, ending with a link to the full review if it has one.
 export function bookStackPage(t, b) {
   const bl = b[t.lang], to = linker(2), where = `${t.lang}/${b.slug}`, full = b.full?.[t.lang];
   const fullUrl = full ? to(t.lang, b.slug, "full") : "";

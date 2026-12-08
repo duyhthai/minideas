@@ -1,6 +1,6 @@
 # Minideas
 
-Ideas, illustrated: short card stacks that explain tech ideas and review books, in English and Vietnamese. Live at **[minideas.com](https://minideas.com)**.
+Ideas, illustrated: short card stacks that explain tech ideas and sum up books, in English and Vietnamese. Live at **[minideas.com](https://minideas.com)**.
 
 [![Minideas: big ideas from tech and from books, each in a few pictures](https://minideas.com/og/en/home.png)](https://minideas.com)
 
@@ -16,7 +16,7 @@ npm run dev      # builds, serves http://localhost:4321 and rebuilds when src/ c
 npm run build    # one-off build into dist/
 ```
 
-To add an explainer or a book review, see [docs/adding-content.md](docs/adding-content.md). [CLAUDE.md](CLAUDE.md) explains how everything is organised.
+To add an explainer or book notes, see [docs/adding-content.md](docs/adding-content.md). [CLAUDE.md](CLAUDE.md) explains how everything is organised.
 
 ## License
 

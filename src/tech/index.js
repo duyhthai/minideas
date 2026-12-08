@@ -10,5 +10,5 @@
 //   en.js, vi.js   its words: ideas[slug] has one entry per panel (plus `links` for a standalone idea),
 //                  collections[id] the collection's title, chapter names and link descriptions, and art the labels
 //                  inside the drawings. A topic is published in each language that has its words.
-// A folder that isn't listed here isn't published. Book reviews live in src/books/.
+// A folder that isn't listed here isn't published. Books live in src/books/.
 export const SHELF = ["software-foundations", "wolverine-outbox", "jev", "building-with-claude", "ai-fundamentals", "clean-code-refactoring", "graph-databases"];

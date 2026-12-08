@@ -61,7 +61,7 @@ export default {
     writeHow: "Xem hướng dẫn (tiếng Anh)",
     suggestTitle: "Gợi ý hoặc gửi bài",
     suggestShort: "Bạn muốn hiểu điều gì qua vài bức hình? Hoặc tự viết\u00a0bài.",
-    suggestLede: "Bạn muốn hiểu điều gì qua vài bức hình? Gửi câu hỏi cho Minideas: mọi gợi ý đều được đọc. Bạn đã tự viết về chủ đề đó? Gửi kèm link: Minideas đón nhận bài giải thích công nghệ và bài điểm sách từ mọi người, bằng tiếng Việt hoặc tiếng Anh.",
+    suggestLede: "Bạn muốn hiểu điều gì qua vài bức hình? Gửi câu hỏi cho Minideas: mọi gợi ý đều được đọc. Bạn đã tự viết về chủ đề đó? Gửi kèm link: Minideas đón nhận bài giải thích công nghệ và ghi chú sách từ mọi người, bằng tiếng Việt hoặc tiếng Anh.",
     suggestExamplesLabel: "Chưa nghĩ ra? Chọn một gợi ý:",
     // a question goes into the topic field as it is; [label, start] puts the start there for the reader to finish
     suggestExamples: ["AI tạo ảnh hoạt động thế nào?", "Quét mã QR để chuyển tiền hoạt động thế nào?", "GPS biết mình ở đâu bằng cách nào?", ["Một cuốn sách bạn muốn xem qua vài bức hình", "Sách: "]],

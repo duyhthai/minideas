@@ -1,8 +1,8 @@
 // Builds the static site into dist/:
 //   index.html                       picks a language (saved choice, then browser language)
-//   <lang>/index.html                home: tiles for collections and standalone ideas, then book reviews
+//   <lang>/index.html                home: tiles for collections and standalone ideas, then books
 //   <lang>/<collection>/index.html   a collection: one tile per idea
-//   <lang>/<slug>/index.html         one idea or one book review, as a swipeable card stack
+//   <lang>/<slug>/index.html         one idea or one book's notes, as a swipeable card stack
 //   <lang>/<slug>/full/index.html    a book's full review as an article
 //   Paths are the same in every language; only the /<lang>/ prefix changes.
 //   og/<lang>/<name>.png             one link preview per page (home, collection, idea, book)
