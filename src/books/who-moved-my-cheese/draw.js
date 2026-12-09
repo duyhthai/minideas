@@ -45,7 +45,7 @@ export default {
     let s = halves() + R(20, 14, 124, 46, "fy", "", 4) + T(82, 37, t.sign, { c: "sm b on", max: 110 });
     [50, 114].forEach(x => { s += C(x, 76, 2.5, "fi") + L(x, 76, x - 8, 96, "thin") + L(x, 76, x + 8, 96, "thin") + shoe(x - 17, 106) + shoe(x + 2, 106); });
     s += L(16, 176, 150, 176, "thin") + fig(82, 176, "walk") + cheese(128, 176, .6);
-    s += L(170, 176, 304, 176, "thin") + mouse(236, 176) + shoe(222, 155) + shoe(238, 155) + sniff(261, 162);
+    s += L(170, 176, 304, 176, "thin") + mouse(236, 176) + shoe(220, 143) + shoe(236, 143) + L(242, 143, 250, 154, "thin") + sniff(261, 162);
     return s + T(82, 198, t.comfortL, { c: "sm b cor", max: 140 }) + T(240, 198, t.comfortR, { c: "sm b blu", max: 140 });
   },
   // the cheese shrinking day by day until it's gone; one little person shouting, a mouse already running
