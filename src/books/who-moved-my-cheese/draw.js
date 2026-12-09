@@ -1,6 +1,6 @@
 // Who Moved My Cheese?: the drawings in its card stack. lb.book holds the book's labels (book.js).
 // The cast: the two mice (mouse), the two little people (fig), the cheese (a yellow wedge) and, in the last cards, AI (a blue robot).
-import { T, L, C, R, P, EL, A, f1, fig } from "../../draw.js";
+import { T, L, C, R, P, EL, A, f1, fig, face } from "../../draw.js";
 
 // a wedge of cheese standing on y, centred on x; with no fill, an outline (pass "dash thin faint" for one that's gone)
 const cheese = (x, y, k = 1, fill = "fy", c = "") => {
@@ -24,14 +24,20 @@ const bot = (x, y) => R(x - 14, y - 26, 28, 26, "fb", "", 4) + R(x - 16, y - 52,
 const halves = () => L(160, 12, 160, 208, "dash thin faint");
 
 export default {
-  // the maze with the cheese in it, and the cast under it: two mice, two little people
+  // the four of them in one dashed outline: four sides of the same reader, each with what it does when things change
+  wmFour(lb) {
+    const t = lb.book, xs = [52, 124, 206, 272];
+    let s = T(160, 22, t.fourTitle, { c: "sm b", max: 280 }) + R(12, 32, 296, 172, "", "dash thin faint", 16);
+    s += mouse(52, 130) + mouse(124, 130) + fig(206, 130, "walk") + fig(272, 130, "walk");
+    return s + xs.map((x, i) => T(x, 152, t.names[i], { c: "sm b", max: 66 }) + T(x, 176, t.traits[i], { c: "sm " + (i === 2 ? "cor" : "mut"), max: 66 })).join("");
+  },
+  // the maze, bigger, with the cheese in the middle: what each one stands for
   wmMaze(lb) {
     const t = lb.book;
-    let s = R(24, 10, 272, 96, "", "", 6);
-    s += [[24, 44, 96, 44], [96, 44, 96, 80], [150, 10, 150, 48], [200, 44, 200, 106], [200, 76, 250, 76], [250, 36, 296, 36], [60, 80, 60, 106]].map(w => L(...w)).join("");
-    s += cheese(150, 98, .9) + T(36, 28, t.maze, { a: "start", c: "sm b", max: 56 });
-    s += mouse(44, 184) + mouse(112, 184) + fig(206, 184, "walk") + fig(272, 184, "walk");
-    return s + [44, 112, 206, 272].map((x, i) => T(x, 206, t.names[i], { c: "sm b" + (i < 2 ? " mut" : ""), max: 64 })).join("");
+    let s = R(24, 14, 272, 150, "", "", 6);
+    s += [[24, 60, 100, 60], [100, 60, 100, 120], [160, 14, 160, 70], [220, 60, 220, 164], [220, 110, 296, 110], [60, 120, 60, 164]].map(w => L(...w)).join("");
+    s += cheese(160, 140, 1.3);
+    return s + T(160, 186, t.cheeseIs, { c: "sm b", max: 280 }) + T(160, 206, t.mazeIs, { c: "sm mut", max: 280 });
   },
   // the little people hang up their shoes under their sign; the mice keep theirs on
   wmComfort(lb) {
@@ -68,15 +74,6 @@ export default {
     s += A(96, 138, 196, 138, "dash thin");
     return s + T(70, 194, t.fearOld, { c: "sm b cor", max: 140 }) + T(244, 194, t.fearNew, { c: "sm b blu", max: 130 });
   },
-  // fresh, going old, mouldy: a mouse sniffing the one going old
-  wmSniff(lb) {
-    const t = lb.book;
-    let s = cheese(60, 110, 1.3) + cheese(160, 110, 1.3, "ft") + C(150, 100, 2.5, "fi") + C(172, 92, 2, "fi");
-    s += cheese(260, 110, 1.3, "fc") + [[248, 102], [262, 96], [272, 88], [244, 92]].map(([x, y]) => C(x, y, 2.5, "fi")).join("");
-    s += T(60, 130, t.fresh, { c: "sm b", max: 90 }) + T(160, 130, t.aging, { c: "sm b", max: 90 }) + T(260, 130, t.mold, { c: "sm b cor", max: 90 });
-    s += mouse(136, 186) + L(166, 168, 172, 148, "thin") + L(172, 172, 182, 152, "thin");
-    return s + T(160, 210, t.sniffNote, { c: "sm b", max: 296 });
-  },
   // one stays by the empty store; the other runs off into the maze toward new cheese
   wmLetGo(lb) {
     const t = lb.book;
@@ -94,20 +91,27 @@ export default {
     s += fig(282, 180, "walk") + L(273, 148, 258, 140, "w3");
     return s + T(160, 204, t.wallNote, { c: "sm b", max: 200 });
   },
+  // picturing the new cheese before finding it: a little person walking on, the cheese big in a thought bubble
+  wmPicture(lb) {
+    const t = lb.book;
+    let s = L(16, 190, 304, 190, "thin faint") + fig(80, 190, "walk") + C(100, 112, 3, "fk") + C(112, 100, 5, "fk");
+    s += R(124, 16, 170, 104, "fk", "", 30) + cheese(209, 90, 1.7);
+    return s + A(104, 172, 170, 172, "dash thin") + T(236, 160, t.picNote, { c: "sm b", max: 136 });
+  },
+  // the foreword's story: annoyed, then the book (a cheese on its cover), then glad to learn something new
+  wmShare(lb) {
+    const t = lb.book;
+    let s = face(70, 80, "down", 28) + R(136, 58, 48, 64, "ft", "", 4) + L(142, 58, 142, 122, "thin") + cheese(162, 104, .6) + face(250, 80, "up", 28);
+    s += A(108, 90, 128, 90, "thin") + A(192, 90, 212, 90, "thin");
+    s += T(70, 140, t.shareBefore, { c: "sm b cor", max: 120 }) + T(250, 140, t.shareAfter, { c: "sm b blu", max: 120 });
+    return s + T(160, 196, t.shareNote, { c: "sm mut", max: 296 });
+  },
   // the book's way: the cheese just shrinks by itself; the real way: someone carries it off
   wmWho(lb) {
     const t = lb.book;
     let s = halves() + cheese(80, 140, 1.7, "", "dash thin faint") + cheese(80, 140, 1.1);
     s += fig(206, 170, "walk") + cheese(236, 138, .9) + A(266, 128, 300, 128, "thin") + T(206, 84, t.whoQ, { c: "b blu", size: 20 });
     return s + T(80, 198, t.whoBook, { c: "sm b cor", max: 140 }) + T(240, 198, t.whoReal, { c: "sm b blu", max: 140 });
-  },
-  // rushing headfirst into a dead end, against sniffing first, then going
-  wmCareful(lb) {
-    const t = lb.book;
-    let s = halves() + L(16, 176, 150, 176, "thin") + R(118, 90, 14, 86, "ft", "thin", 2) + mouse(92, 176);
-    s += L(112, 138, 104, 128, "w3 coral-s") + L(120, 134, 122, 120, "w3 coral-s") + L(106, 146, 96, 140, "w3 coral-s");
-    s += L(170, 176, 304, 176, "thin") + mouse(214, 176) + sniff(239, 162) + cheese(286, 176, .6);
-    return s + T(80, 198, t.carefulRush, { c: "sm b cor", max: 140 }) + T(240, 198, t.carefulSniff, { c: "sm b blu", max: 140 });
   },
   // a real wedge of cheese, against a wedge set on a mousetrap
   wmTrap(lb) {
@@ -135,14 +139,5 @@ export default {
     s += R(166, 70, 64, 34, "fb", "", 10) + T(198, 92, t.askA, { c: "b on", size: 18, max: 56 }) + bot(196, 180) + cheese(230, 170, .7);
     s += A(250, 156, 272, 140, "dash thin") + cheese(286, 126, .7, "", "dash thin") + T(286, 100, t.askNew, { c: "sm mut", max: 60 });
     return s + T(160, 206, t.askNote, { c: "sm b", max: 300 });
-  },
-  // both at once: sniff early beside the new tool; read the rules of whoever moves the cheese
-  wmBoth(lb) {
-    const t = lb.book;
-    let s = halves() + L(16, 150, 150, 150, "thin") + mouse(62, 150) + sniff(87, 136) + bot(130, 150);
-    s += R(196, 26, 90, 112, "fk", "", 4) + T(241, 48, t.bothRules, { c: "sm b", max: 80 });
-    s += [66, 82, 98, 114].map(y => L(208, y, 274, y, "thin faint")).join("") + C(262, 100, 18, "", "w3") + L(275, 113, 292, 130, "w3");
-    s += T(84, 176, t.bothSniff, { c: "sm b blu", max: 140 }) + T(240, 176, t.bothAsk, { c: "sm b blu", max: 140 });
-    return s + T(160, 210, t.bothEq, { c: "b halo", max: 200 });
   },
 };

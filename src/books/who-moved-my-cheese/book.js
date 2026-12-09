@@ -1,10 +1,13 @@
 // Who Moved My Cheese?: a card stack only, Vietnamese only, no full review. Drafted from the Vietnamese edition
-// (First News, 2005: Ai lấy miếng pho mát của tôi?). Two parts:
-// - panels 1–8 say what the book says, in its order: the maze and the cheese, getting comfortable, the cheese running out,
-//   holding on, fear, sniffing the cheese, letting go, the writing on the wall. Quotes use the edition's wording.
-// - panels 9–14 are the writer's own take, in their voice: what the book leaves out (who moved the cheese, careful change,
-//   cheese on a trap), Deepak Malhotra's answer I Moved Your Cheese (2011), and the writer's thesis that "Ai" (who)
-//   is now also AI. The abstract is theirs too.
+// (First News, 2005: Ai lấy miếng pho mát của tôi?). Three parts:
+// - panels 1–9 say what the book says, one idea per card, with the story as the example: the four characters as four
+//   sides of us, what the cheese and the maze stand for, success turning into complacency, change coming slowly, holding
+//   on, fear, picturing the new cheese, not being able to change someone else, and still sniffing at the new station.
+//   Quotes use the edition's wording.
+// - panel 10 is what the writer finds good in it: the foreword's story of Charlie Jones.
+// - panels 11–14 are the writer's own take, in their voice, from the points they gave: the book never answers its own
+//   question, change but carefully (some cheese sits on a trap), Deepak Malhotra's answer I Moved Your Cheese (2011),
+//   and "Ai" (who) being AI today. The abstract is theirs too.
 // Vietnamese only: the "Ai / AI" play on words the stack is built on only works in Vietnamese.
 // Note on the edition: it swaps the two little people's names in places (its foreword makes Ù Lì the one who resists
 // and Chậm Chạp the one who adapts, but some story passages have Chậm Chạp covering his ears). The cards follow the foreword.
@@ -17,44 +20,45 @@ export default {
   added: "2026-12-09", // the day it goes on Minideas: change it if it goes live later
   related: "ai-fundamentals",
   cover: "cover.jpg", // the publisher's front cover, from the Vietnamese ebook
-  panels: [["wmMaze"], ["wmComfort"], ["wmShrink"], ["wmHold"], ["wmFear"], ["wmSniff"], ["wmLetGo"], ["wmWall"],
-    ["wmWho"], ["wmCareful"], ["wmTrap"], ["wmOutside"], ["wmAskAI"], ["wmBoth"]],
+  panels: [["wmFour"], ["wmMaze"], ["wmComfort"], ["wmShrink"], ["wmHold"], ["wmFear"], ["wmPicture"], ["wmLetGo"], ["wmWall"],
+    ["wmShare"], ["wmWho"], ["wmTrap"], ["wmOutside"], ["wmAskAI"]],
   vi: {
     title: "Ai lấy miếng pho mát của tôi?",
     edition: "First\u00a0News · NXB\u00a0Tổng\u00a0hợp\u00a0TP.\u00a0Hồ\u00a0Chí\u00a0Minh · Nguyễn\u00a0Văn\u00a0Phước, Phương\u00a0Anh, Tâm\u00a0Hằng, Ngọc\u00a0Hân dịch",
-    abstract: "Câu hỏi trên bìa sách, cuốn sách trả lời bằng một lời khuyên: đừng hỏi ai lấy, cứ chạy đi tìm pho mát mới. Hôm nay, chữ “Ai” còn đọc được là AI. Đây là những gì sách dạy, chỗ nó còn thiếu, và vì sao thời AI cần vừa đánh hơi sớm, vừa hỏi ai đang dời pho mát.",
+    abstract: "Tựa sách là một câu hỏi: ai lấy miếng pho mát của tôi? Sách khuyên đừng mất công hỏi, cứ đi tìm pho mát mới. Thời AI, câu hỏi ấy đáng hỏi lại, vì chữ “Ai” giờ còn đọc được là AI.",
     panels: [
-      ["Pho Mát và Mê Cung", "Hai chú chuột Đánh Hơi, Nhanh Nhẹn và hai người tí hon Chậm Chạp, Ù Lì ngày ngày chạy vào Mê Cung tìm Pho Mát. Pho Mát là thứ ta muốn có trong đời: một công việc tốt, sức khỏe, tình yêu, sự bình an. Mê Cung là nơi ta đi tìm nó: công ty, gia đình, xã hội, cả cách ta suy nghĩ."],
-      ["Kho Pho Mát P và sự tự mãn", "Tìm được Kho Pho Mát P, hai người tí hon dậy muộn hơn một chút, cởi giày treo lên, dọn nhà về gần đó và viết lên tường: “Pho Mát là Hạnh phúc, là Ý nghĩa của cuộc sống chúng ta!”. Hai chú chuột thì vẫn đeo giày sẵn trên cổ, sáng nào cũng đánh hơi xem có gì khác hôm qua không."],
-      ["Pho mát không mất trong một đêm", "Một sáng, kho trống trơn. Hai chú chuột không hề lúng túng: ngày nào chúng cũng thấy nguồn Pho Mát vơi đi, nên xỏ giày chạy ngay vào Mê Cung. Hai người tí hon thì chẳng để ý gì. Ù Lì gào lên: “Ai đã lấy Pho Mát của tôi?”, như thể la thật to thì ai đó sẽ mang trả lại."],
-      ["Càng quan trọng, càng giữ chặt", "Hôm sau, họ vẫn quay lại kho trống, mong một phép màu. Ù Lì phân tích mãi: “Tại sao người ta lại đối xử với tôi như thế này?”. Chậm Chạp viết lên tường: “Miếng Pho Mát càng quan trọng bao nhiêu thì người ta càng muốn giữ chặt nó bấy nhiêu.” Thứ ta đặt cả tương lai vào là thứ khó buông nhất."],
-      ["Nếu không sợ, bạn sẽ làm gì?", "Đói và mệt, Chậm Chạp quyết định đi tìm. Trước lối rẽ chưa từng đi, cậu viết: “Bạn sẽ làm gì nếu không cảm thấy sợ những điều sắp sửa xảy đến với mình?” Sách không bảo nỗi sợ luôn xấu: sợ vừa đủ thì thúc ta hành động kịp thời, sợ quá mức mới khiến ta đứng yên."],
-      ["Ngửi pho mát mỗi ngày", "Trên đường đi, Chậm Chạp hiểu ra pho mát không biến mất trong một đêm, chỉ là cậu đã không để ý. Cậu viết: “Phải thường xuyên quan sát kho Pho Mát của mình để biết khi nào nó không còn dùng được nữa.” Như hai chú chuột: kiểm tra mỗi ngày thì thay đổi không còn là cú sốc."],
-      ["Buông kho cũ", "Tìm được vài mẩu pho mát mới, Chậm Chạp mang về cho bạn. Ù Lì từ chối: “Chắc là tôi không thích loại Pho Mát mới này đâu. Tôi ăn không quen.” Chậm Chạp quay đi một mình, và viết: “Càng nhanh chóng bỏ kho Pho Mát cũ, thì người ta càng sớm tìm thấy những miếng Pho Mát mới.”"],
-      ["Những dòng chữ trên tường", "Ở Kho Pho Mát M, Chậm Chạp viết lại những gì đã học:\n- Thay Đổi là điều luôn diễn ra.\n- Chuẩn bị cho thay đổi: thường xuyên ngửi pho mát.\n- Thích ứng nhanh: bỏ kho cũ càng sớm, tìm kho mới càng nhanh.\n- Tận hưởng thay đổi, và sẵn sàng thay đổi lần nữa.\nVì “Những kho Pho Mát không ngừng di chuyển.”"],
-      ["Câu hỏi trên bìa, sách không trả lời", "Đến đây là phần mình phản biện. Tựa sách hỏi “ai lấy”, nhưng cả cuốn sách không trả lời: pho mát cứ tự vơi đi như thời tiết. Ngoài đời, pho mát không tự đi; có người dời nó: ban giám đốc, thị trường, một chính sách. Vậy mà người hỏi câu ấy, Ù Lì, lại bị vẽ thành kẻ than vãn."],
-      ["Thay đổi, nhưng phải cẩn thận", "Sách khen hai chú chuột vì chúng “không quen phân tích quá sâu vào một vấn đề”. Nhưng chính sách cũng kể chuột từng lạc hướng, va đầu vào tường. Chạy vội vào lối mới có khi chỉ là đổi ngõ cụt này lấy ngõ cụt khác. Thay đổi là cần, nhưng hãy đánh hơi trước, rồi mới chạy."],
-      ["Có pho mát, cũng có bẫy", "Sách coi mọi kho mới là đích đến. Ngoài đời, có những miếng pho mát đặt sẵn trên bẫy: lời mời việc lương cao bất thường, khóa học hứa giàu nhanh, một cơn sốt ai cũng đổ xô theo. Đi tìm pho mát mới là đúng, nhưng trước khi cắn, hãy nhìn xem nó đang nằm trên cái gì."],
-      ["Hỏi về chính Mê Cung", "Năm 2011, Deepak Malhotra viết cuốn đáp lời *I Moved Your Cheese*, cho “những ai không chịu sống như chuột trong mê cung của người khác”. Ở đó, chuột không chỉ chạy theo pho mát mà hỏi: ai xây Mê Cung, ai đặt pho mát, có lối ra không? Thích nghi với luật chơi là một cách; đôi khi ta có thể đổi luật chơi."],
-      ["Thời AI: hỏi Ai, AI trả lời", "Hôm nay, câu hỏi trên bìa có lời đáp mới. Ai lấy miếng pho mát của tôi? AI: viết, dịch, vẽ, viết code, trả lời khách hàng đang dần chuyển sang máy. Và như Kho Pho Mát P, nó vơi dần chứ không mất trong một đêm. Kho mới ở đâu? Nhiều người cũng đang hỏi chính AI."],
-      ["AI vừa là ai, vừa là A.I.", "Thời AI cần cả hai. Vẫn đánh hơi sớm và học công cụ mới, như Đánh Hơi và Nhanh Nhẹn. Nhưng cũng phải hỏi ai đang dời pho mát, và theo luật chơi nào. Vì AI vừa là “ai”, những người ra quyết định đứng sau, vừa là A.I., công cụ, và cũng có thể là con đường dẫn tới kho pho mát mới."],
+      ["Bốn nhân vật, bốn phần trong ta", "Truyện có hai chú chuột, Đánh Hơi và Nhanh Nhẹn, và hai người tí hon, Chậm Chạp và Ù Lì. Sách nói rõ đây không phải bốn kiểu người, mà là bốn phần trong mỗi chúng ta: lúc ta sớm phát hiện thay đổi, lúc ta hành động ngay, lúc ta chống lại vì sợ điều tồi tệ hơn, và lúc ta thích nghi khi thấy thay đổi mang lại điều tốt hơn."],
+      ["Pho Mát và Mê Cung", "Pho Mát là thứ ta muốn có để thấy hạnh phúc: một công việc tốt, sức khỏe, một tình yêu, sự bình an. Mê Cung là nơi ta đi tìm nó: gia đình, nhà trường, nơi ta sống và làm việc, và cả “mê cung trong chính cách suy nghĩ của chúng ta”. Mỗi người có một miếng Pho Mát của riêng mình."],
+      ["Thành công sinh tự mãn", "Tìm được Kho Pho Mát P, hai người tí hon dậy muộn dần, cởi giày treo lên, và nghĩ Pho Mát ở đó là của riêng mình. Sách gọi tên điều này: “lòng tự tin của Chậm Chạp và Ù Lì nhanh chóng biến thành tính tự mãn”. Hai chú chuột thì sáng nào cũng đánh hơi xem có gì khác hôm qua không."],
+      ["Thay đổi đến từ từ", "Kho P không hết trong một đêm: Pho Mát vơi dần, rồi mốc meo, mà hai người tí hon không để ý. Hai chú chuột đã thấy, nên khi kho trống chúng lên đường ngay, còn Ù Lì chỉ biết gào lên “Ai đã lấy Pho Mát của tôi?”. Về sau Chậm Chạp viết: “Phải thường xuyên quan sát kho Pho Mát của mình để biết khi nào nó không còn dùng được nữa.”"],
+      ["Càng quan trọng, càng giữ chặt", "Pho Mát càng gắn với hạnh phúc và tương lai, ta càng khó chấp nhận nó đã mất. Hai người tí hon ngày nào cũng quay lại kho trống chờ một phép màu, và Ù Lì phân tích mãi “Tại sao người ta lại đối xử với tôi như thế này?”. Chậm Chạp viết: “Miếng Pho Mát càng quan trọng bao nhiêu thì người ta càng muốn giữ chặt nó bấy nhiêu.”"],
+      ["Nỗi sợ giữ chân ta", "Thứ giữ Chậm Chạp lại kho trống là nỗi sợ những gì chưa biết trong Mê Cung. Cậu tự hỏi: “Bạn sẽ làm gì nếu không cảm thấy sợ những điều sắp sửa xảy đến với mình?” Sách không bảo nỗi sợ luôn xấu, vì nó có thể thúc ta hành động. Bước đi rồi, cậu viết: “Khi vượt lên nỗi sợ hãi của chính mình, bạn sẽ cảm thấy không bị trói buộc nữa.”"],
+      ["Hình dung pho mát mới", "Giữa Mê Cung, Chậm Chạp hình dung mình đang thưởng thức pho mát mới, dù chưa thấy nó đâu. Hình ảnh càng rõ, cậu càng tin mình sẽ tìm ra. Cậu viết: “Việc tưởng tượng ra mình đang thưởng thức những miếng Pho Mát Mới - ngay cả khi chưa tìm ra nó - sẽ dẫn đường đưa ta tới đó nhanh hơn.”"],
+      ["Không ai thay đổi thay người khác", "Chậm Chạp mang vài mẩu pho mát mới về cho bạn, nhưng Ù Lì từ chối: “Tôi ăn không quen.” Cậu từng cố thay đổi bạn mình mà không được, và hiểu rằng “Không ai có thể làm điều đó thay cho Ù Lì”. Việc cậu làm được là để lại những dòng chữ trên tường, mong một ngày Ù Lì đọc."],
+      ["Tìm được kho mới, vẫn đánh hơi", "Ở Kho Pho Mát M, Chậm Chạp có nhiều pho mát hơn bao giờ hết, nhưng ngày nào cậu vẫn kiểm tra kho và đi khám phá những khu mới. Cậu biết “nhận thức được những khả năng có thể xảy ra thì an toàn hơn là luôn tự mãn”. Dòng cuối trên bức tường lớn nhất của cậu: “Những kho Pho Mát không ngừng di chuyển.”"],
+      ["Điều hay: một hình ảnh dễ nhớ", "Sách mỏng, đọc một buổi là xong, và hình ảnh miếng pho mát rất dễ nhớ. Lời giới thiệu kể về Charlie Jones, phát thanh viên của đài NBC, bực bội vì bị chuyển sang mảng thể thao anh không thích. Đọc truyện, anh nhận ra chỉ là “Pho Mát quen thuộc” của mình bị lấy đi, nên bắt tay học cái mới, rồi được giao một vị trí tốt hơn."],
+      ["Câu hỏi trên bìa, sách không trả lời", "Đến đây là phần mình phản biện. Tựa sách hỏi “ai lấy”, nhưng truyện không trả lời: Pho Mát cứ tự vơi đi như thời tiết. Ngoài đời, pho mát không tự đi, mà thường có người quyết định dời nó. Vậy mà trong truyện, người hỏi câu ấy, Ù Lì, lại bị vẽ thành kẻ than vãn."],
+      ["Thay đổi, nhưng phải cẩn thận", "Sách khen hai chú chuột vì chúng “không quen phân tích quá sâu vào một vấn đề”, thấy kho trống là lao đi. Nhưng không phải kho mới nào cũng tốt: có những miếng pho mát đặt sẵn trên bẫy. Thay đổi là cần, và cũng cần cẩn thận nhìn xem mình đang chạy tới đâu."],
+      ["Hỏi về chính Mê Cung", "Năm 2011, Deepak Malhotra viết một cuốn đáp lời, *I Moved Your Cheese*, cho “những ai không chịu sống như chuột trong mê cung của người khác”. Trong đó, chuột không chỉ chạy theo pho mát mà còn hỏi: ai xây Mê Cung, ai đặt pho mát, và có lối ra không?"],
+      ["Thời AI: hỏi Ai, AI trả lời", "Hôm nay, chữ “Ai” trên bìa còn đọc được là AI: vừa là “ai”, những người quyết định đứng sau, vừa là A.I., công cụ, và có thể là con đường tới kho pho mát mới. Nên cần cả hai: vẫn đánh hơi sớm và học công cụ mới như Đánh Hơi, nhưng cũng phải hỏi ai đang dời pho mát, và theo luật chơi nào."],
     ],
     captions: { "cover.jpg": "Bìa trước, bản tiếng Việt (First\u00a0News)" },
     labels: {
-      maze: "Mê Cung", names: ["Đánh Hơi", "Nhanh Nhẹn", "Chậm Chạp", "Ù Lì"],
+      fourTitle: "bốn phần trong mỗi chúng ta", names: ["Đánh Hơi", "Nhanh Nhẹn", "Ù Lì", "Chậm Chạp"],
+      traits: ["thấy sớm", "làm ngay", "chống lại", "thích nghi"],
+      cheeseIs: "Pho Mát: điều ta muốn có", mazeIs: "Mê Cung: nơi ta đi tìm",
       sign: "Pho Mát là\nHạnh phúc!", comfortL: "tí hon: treo giày lên", comfortR: "chuột: giày đeo sẵn",
       days: ["ngày 1", "ngày 2", "ngày 3", "ngày 4", "ngày 5"], shrinkSay: "Ai đã lấy\nPho Mát của tôi?", shrinkRun: "chuột:\nchạy đi ngay",
       holdKho: "Kho Pho Mát P", holdNote: "trống trơn, vẫn đứng chờ phép màu",
       fearThink: "Nếu không sợ,\nmình sẽ làm gì?", fearOld: "lối quen: trống rỗng", fearNew: "lối mới: chưa biết",
-      fresh: "tươi", aging: "đang cũ đi", mold: "mốc", sniffNote: "ngửi mỗi ngày, biết sớm khi nào cần đi",
-      letOld: "“ăn không quen”", letNew: "đi tìm kho mới",
+      picNote: "thấy rõ pho mát\ntrước khi tìm ra",
+      letOld: "Ù Lì: “ăn không quen”", letNew: "Chậm Chạp: đi một mình",
       wallHead: "Những kho Pho Mát\nkhông ngừng di chuyển.", wallNote: "Kho Pho Mát M",
+      shareBefore: "bị chuyển việc:\nbực bội", shareAfter: "học cái mới:\nđược giao việc tốt hơn", shareNote: "Charlie Jones, phát thanh viên đài NBC",
       whoBook: "sách: pho mát tự vơi", whoReal: "thực tế: có người dời", whoQ: "ai?",
-      carefulRush: "lao đi: đâm ngõ cụt", carefulSniff: "ngửi trước, rồi chạy",
       trapReal: "kho mới thật", trapBait: "pho mát trên bẫy", trapNote: "nhìn kỹ trước khi cắn",
       outIn: "trong Mê Cung:\nchạy theo pho mát", outOut: "ra ngoài nhìn:\nai xây Mê Cung?",
       askQ: "Ai lấy miếng\npho mát của tôi?", askA: "A.I.", askNew: "kho mới?", askNote: "AI lấy pho mát, AI cũng chỉ đường",
-      bothSniff: "đánh hơi sớm,\nhọc công cụ mới", bothRules: "luật chơi", bothAsk: "hỏi ai dời pho mát,\ntheo luật nào", bothEq: "AI = ai + A.I.",
     },
   },
 };
