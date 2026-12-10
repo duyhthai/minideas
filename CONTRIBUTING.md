@@ -114,4 +114,4 @@ You're welcome to use AI tools to research, draft, draw or translate, except for
 
 ## License
 
-Code contributions are under the MIT License. Writing and drawings are published under CC BY-NC 4.0, and you keep the copyright to your own notes and reviews. See [LICENSE-CONTENT.md](LICENSE-CONTENT.md).
+Code contributions are under the MIT License. Writing and drawings are published under CC BY-NC 4.0. You keep the copyright to everything you write or draw, explainers included, and you can publish it anywhere else too, such as your own blog or LinkedIn. See [LICENSE-CONTENT.md](LICENSE-CONTENT.md).
