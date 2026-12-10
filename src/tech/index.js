@@ -11,7 +11,7 @@
 //                  collections[id] the collection's title, chapter names and link descriptions, and art the labels
 //                  inside the drawings. A topic is published in each language that has its words.
 // A folder that isn't listed here isn't published. Books live in src/books/.
-export const SHELF = ["software-foundations", "wolverine-outbox", "jev", "building-with-claude", "ai-fundamentals", "clean-code-refactoring", "graph-databases"];
+export const SHELF = ["transactional-outbox", "software-foundations", "wolverine-outbox", "jev", "building-with-claude", "ai-fundamentals", "clean-code-refactoring", "graph-databases"];
 // Optional: a starting point for first-time visitors (a folder name). The home page shows it first on the Tech shelf,
 // with the wide tile, whatever its place in SHELF. None for now, so a new stack, often a contributor's, opens the shelf.
 // Ask the owner before setting it; CLAUDE.md says what's worth pinning.
