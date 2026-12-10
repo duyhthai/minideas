@@ -1,6 +1,7 @@
 export default {
   slug: "graph-databases",
   date: "2026-11-19",
+  related: "ai-fundamentals",
   panels: [["graphIntro"], ["graphLabels"], ["graphRel"], ["graphProps"], ["graphTables"], ["graphPattern"], ["graphHops"], ["graphPath"], ["graphRecommend"], ["graphMerge"], ["graphIndex"], ["graphWhen"]],
   resources: [
     { name: "What is a graph database?", url: "https://neo4j.com/docs/getting-started/graph-database/",
