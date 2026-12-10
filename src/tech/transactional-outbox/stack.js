@@ -1,9 +1,9 @@
 export default {
   slug: "transactional-outbox",
-  date: "2026-12-10",
+  date: "2026-12-11",
   by: { name: "Duy Chung", url: "https://www.linkedin.com/in/chung-khanh-duy-61914317/" },
   related: "wolverine-outbox",
-  panels: [["obxCrash"], ["obxDual"], ["obxFlow", 1], ["obxFlow", 2], ["obxFlow", 3], ["obxFlow", 4], ["obxInbox"], ["obxSaga"], ["obxSagaBoxes"], ["obxGps"]],
+  panels: [["obxCrash"], ["obxDual"], ["obxFlow", 1], ["obxFlow", 2], ["obxFlow", 3], ["obxDebezium"], ["obxFlow", 4], ["obxInbox"], ["obxSaga"], ["obxSagaBoxes"], ["obxGps"]],
   resources: [
     { name: "Pattern: Transactional outbox – microservices.io", url: "https://microservices.io/patterns/data/transactional-outbox.html",
       about: "The pattern on its own: messages saved in the same transaction as the data, then relayed to the broker" },

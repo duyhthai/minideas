@@ -47,7 +47,7 @@ export default {
     return s + T(160, 208, t.dualCap, { c: "sm b", max: 300 });
   },
 
-  // 3–6. One picture that builds up: the outbox write, polling, CDC, a duplicate
+  // 3–5, 7. One picture that builds up: the outbox write, polling, CDC, a duplicate
   obxFlow(lb, step) {
     const t = lb.obx, on = c => c === "fy" || c === "fc" || c === "fm" ? "on " : "";
     const pale = step === 1 ? "dash faint" : "";
@@ -57,10 +57,10 @@ export default {
     s += R(86, 54, 88, 38, ordF, "", 4) + T(130, 69, "orders", { c: on(ordF) + "sm", size: 11 }) + T(130, 85, t.row418, { c: on(ordF), size: 12, max: 80 });
     s += R(86, 100, 88, 40, outF, "", 4) + T(130, 114, "outbox", { c: on(outF) + "sm b", size: 11 }) + env(92, 120, 20, 14) + T(142, 132, "OrderPlaced", { c: on(outF), size: 11, max: 58 });
     if (step === 1) s += R(80, 49, 100, 97, "", "dash", 8);
-    if (step === 3) s += R(86, 148, 88, 24, "fy", "", 4) + T(130, 164, "WAL / binlog", { c: "on", size: 11, max: 80 });
+    if (step === 3) s += A(130, 141, 130, 153, "thin", 5) + R(86, 155, 88, 22, "fy", "", 4) + T(130, 170, "WAL / binlog", { c: "on", size: 11, max: 80 });
     const relF = step === 2 || step === 3 ? "fy" : "ft";
-    s += R(194, 96, 56, 36, relF, pale, 6) + T(222, 119, step === 3 ? "Debezium" : t.relay, { c: on(relF) + "sm b", size: 12, max: 50 });
-    s += broker(258, 24, 56, 40, pale) + T(286, 16, step === 3 ? "Kafka" : "broker", { c: "sm b" + (step === 1 ? " mut" : "") });
+    s += R(194, 96, 56, 36, relF, pale, 6) + T(222, 119, t.relay, { c: on(relF) + "sm b", size: 12, max: 50 });
+    s += broker(258, 24, 56, 40, pale) + T(286, 16, "broker", { c: "sm b" + (step === 1 ? " mut" : "") });
     const payF = step === 4 ? "fc" : "ft";
     s += A(252, 106, 268, 70, "thin " + pale, 7) + A(300, 86, 300, 146, "thin " + pale, 7);
     s += R(258, 150, 56, 32, payF, pale, 6) + T(286, 171, "Payment", { c: on(payF) + "sm b", size: 11.5, max: 50 });
@@ -68,7 +68,7 @@ export default {
       s += A(192, 110, 176, 116, "thin", 7) + T(222, 70, t.ask, { c: "sm", size: 11.5, max: 62 });
       s += clock(222, 156) + T(222, 182, t.everySec, { c: "sm mut", size: 11, max: 66 });
     }
-    if (step === 3) s += A(176, 160, 204, 134, "thin", 7);
+    if (step === 3) s += A(176, 166, 204, 134, "thin", 7);
     if (step === 4) {
       s += bolt(250, 92) + env(262, 96, 26, 16) + env(262, 120, 26, 16);
       s += T(222, 160, t.twice, { c: "sm cor b", max: 62 });
@@ -76,7 +76,22 @@ export default {
     return s + T(160, 210, t[`flowCap${step}`], { c: "sm mut", max: 304 });
   },
 
-  // 7. The inbox: the same event twice, charged once
+  // 6. The price of CDC: the same pipeline twice (the polling relay asks the outbox, as in 4; the log feeds Debezium, as in 5), a relay you write against Debezium, one more system to run (the broker is there either way)
+  obxDebezium(lb) {
+    const t = lb.obx;
+    const row = (y, name, src, relay, relayF, under, brokerName) =>
+      T(12, y - 14, name, { a: "start", c: "b", max: 140 }) +
+      db(48, y - 6, 80, 46) + R(16, y + 10, 64, 20, relayF === "fy" ? "fy" : "fk", "", 4) + T(48, y + 24, src, { c: (relayF === "fy" ? "on " : "") + "sm", size: 10.5, max: 58 }) +
+      T(48, y + 56, "database", { c: "sm", size: 11 }) + (relayF === "fy" ? A(82, y + 20, 104, y + 20, "thin", 6) : A(106, y + 20, 84, y + 20, "thin", 6)) +
+      R(108, y + 4, 84, 32, relayF, "", 6) + T(150, y + 25, relay, { c: (relayF === "fy" ? "on " : "") + "sm b", size: 12, max: 76 }) +
+      T(150, y + 50, under, { c: "sm mut", size: 11, max: 90 }) + A(194, y + 20, 236, y + 20, "thin", 7) +
+      broker(240, y + 2, 64, 36) + T(272, y + 50, brokerName, { c: "sm", size: 11 });
+    let s = row(36, t.pollSide, "outbox", t.relay, "ft", t.yourCode, "broker");
+    s += R(100, 130, 100, 68, "", "dash", 8) + T(150, 214, t.moreSys, { c: "sm b", max: 220 });
+    return s + row(140, t.cdcSide, "WAL / binlog", "Debezium", "fy", t.readyMade, "Kafka");
+  },
+
+  // 8. The inbox: the same event twice, charged once
   obxInbox(lb) {
     const t = lb.obx;
     let s = env(12, 24, 32, 22) + T(54, 40, "#e5b2 · " + t.first, { a: "start", c: "sm", max: 100 });
@@ -90,7 +105,8 @@ export default {
     return s + T(160, 212, t.inboxCap, { c: "sm mut", max: 300 });
   },
 
-  // 8. A saga: the restaurant is sold out, so the earlier step is undone
+
+  // 9. A saga: the restaurant is sold out, so the earlier step is undone
   obxSaga(lb) {
     const t = lb.obx;
     const box = (x, name, fill, status, c = "") => R(x, 26, 92, 48, fill, c, 6) + T(x + 46, 46, name, { c: (fill === "ft" || !fill ? "" : "on ") + "sm b", size: 12.5, max: 84 }) +
@@ -104,7 +120,7 @@ export default {
     return s + T(160, 208, t.sagaCap, { c: "sm mut", max: 300 });
   },
 
-  // 9. Each stage of the saga keeps its own outbox and inbox
+  // 10. Each stage of the saga keeps its own outbox and inbox
   obxSagaBoxes(lb) {
     const t = lb.obx;
     const col = (x, name, row, rows) => {
@@ -120,7 +136,7 @@ export default {
     return s + T(160, 212, t.sagaBoxCap, { c: "sm mut", max: 300 });
   },
 
-  // 10. When not to bother: GPS pings against orders and money
+  // 11. When not to bother: GPS pings against orders and money
   obxGps(lb) {
     const t = lb.obx;
     let s = L(160, 12, 160, 186, "dash thin faint");
