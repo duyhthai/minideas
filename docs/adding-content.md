@@ -28,7 +28,7 @@ src/tech/how-qr-payments-work/
   draw.js    the drawings (step 3)
 ```
 
-The easiest start is to copy a small topic, such as `src/tech/graph-databases/`, rename the folder to your slug and replace what's inside. Then add the slug to `SHELF` in `src/tech/index.js`. Its place in that list is its place on the home page, after the one stack pinned first as a starting point for new readers (`PINNED` in the same file); a folder that isn't listed isn't published.
+The easiest start is to copy a small topic, such as `src/tech/graph-databases/`, rename the folder to your slug and replace what's inside. Then add the slug to `SHELF` in `src/tech/index.js`. Its place in that list is its place on the home page; a folder that isn't listed isn't published.
 
 ### 🃏 1. The panels: `stack.js`
 

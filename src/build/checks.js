@@ -72,7 +72,7 @@ export function checkContent() {
     if (url != null && !/^https:\/\/\S+$/.test(url)) problems.push(`${what}: by.url should be a link starting with https://`);
     if (Object.keys(rest).length) problems.push(`${what}: by takes only name and url, not ${Object.keys(rest).join(", ")}`);
   }
-  if (!SHELF.some(item => (item.id || item.slug) === PINNED)) problems.push(`PINNED: "${PINNED}" isn't on the Tech shelf (SHELF in src/tech/index.js)`);
+  if (PINNED && !SHELF.some(item => (item.id || item.slug) === PINNED)) problems.push(`PINNED: "${PINNED}" isn't on the Tech shelf (SHELF in src/tech/index.js)`);
   for (const name of HOME_PREVIEW) if (!seen.has(name)) problems.push(`HOME_PREVIEW: "${name}" isn't a collection, idea or book`);
   for (const item of [...SHELF, ...BOOKS]) if (item.related && !seen.has(item.related)) problems.push(`"${item.id || item.slug}": related "${item.related}" isn't a collection, idea or book`);
 }
