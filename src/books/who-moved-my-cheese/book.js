@@ -16,8 +16,8 @@
 export default {
   slug: "who-moved-my-cheese",
   author: "Spencer Johnson",
-  by: "Sang Nguyen",
-  added: "2026-12-09", // the day it goes on Minideas: change it if it goes live later
+  by: { name: "Sang Nguyen", url: "https://www.linkedin.com/in/sang-nguyen-0111/" },
+  added: "2026-12-10", // the day it goes on Minideas: change it if it goes live later
   related: "ai-fundamentals",
   cover: "cover.jpg", // the publisher's front cover, from the Vietnamese ebook
   panels: [["wmFour"], ["wmMaze"], ["wmComfort"], ["wmShrink"], ["wmHold"], ["wmFear"], ["wmPicture"], ["wmLetGo"], ["wmWall"],
