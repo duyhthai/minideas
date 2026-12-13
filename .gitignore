@@ -3,11 +3,12 @@ dist/
 dist-tmp/
 node_modules/
 
-# Sâu Sách source data: the backup holds member emails and password hashes, so it must never be committed.
-# The raw photo folders are large and include publisher images; photos used on the site are copied into
-# src/books/<book>/photos/.
+# Source material stays on this machine: the owner's notes, slides, PDFs and photos, and the Sâu Sách backup,
+# which holds member emails and password hashes, so it must never be committed. Photos used on the site are
+# copied into src/books/<book>/photos/. Two files in ideas/ were committed before this and stay tracked: the
+# Sâu Sách export the importer reads, and a Neo4j cheat sheet.
 *.bak
-ideas/sausach/Images/
+ideas/
 
 # OS files
 .DS_Store
@@ -16,9 +17,7 @@ ideas/sausach/Images/
 growth-plan.md
 launch-checklist.md
 minideas.md
-ideas/*.pdf
-ideas/ai-fundamentals.html
-ideas/atomic-habits/
+minideas-prioritized-improvement-brief.md
 
 # Card pictures for posting on social media (node tools/share-cards.mjs <slug>)
 share/
