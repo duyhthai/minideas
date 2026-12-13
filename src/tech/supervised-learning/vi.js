@@ -4,7 +4,7 @@ export default {
     "supervised-learning": {
       title: "Học máy: supervised learning",
       lede: "Mô hình học từ ví dụ có đáp án như thế nào, từng công thức một, qua bài toán đoán giá nhà: vẽ một đường thẳng qua dữ liệu, đo xem nó sai bao nhiêu, rồi chỉnh dần cho đến khi sai ít nhất.",
-      chapters: { start: "Mô hình đầu tiên", train: "Huấn luyện mô hình", features: "Nhiều features", classify: "Phân loại", overfit: "Overfitting", lookup: "Tra cứu nhanh" },
+      chapters: { start: "Mô hình đầu tiên", train: "Huấn luyện mô hình", features: "Nhiều features", classify: "Phân loại", overfit: "Overfitting" },
     },
   },
 
@@ -47,9 +47,9 @@ export default {
       ["Gradient descent cho hồi quy tuyến tính", "Tính ~∂J/∂w~ và ~∂J/∂b~ cho đường giá nhà ~f(x) = wx + b~, thay vào công thức cập nhật, ta được hai dòng trong hình."],
       ["Mô hình đã sẵn sàng", "Sau nhiều bước, ~J~ thôi giảm: gradient descent đã tìm được ~w~ và ~b~ tốt. Đưa cho mô hình diện tích một căn nhà mới, nó dự đoán giá. Đó là toàn bộ supervised learning, từ đầu đến cuối: ví dụ có đáp án, một mô hình, một cost để chấm điểm, và đi xuống dốc để cải thiện. Phần sau: thêm features, rồi đến câu trả lời có hoặc không."],
     ]},
-    "supervised-learning-symbols": { title: "Tra cứu nhanh: ký hiệu và toàn bộ quy trình", gist: "Toàn bộ phép tính trong một hình, rồi từng ký hiệu: đọc thế nào và nghĩa là gì.", panels: [
-      ["Toàn bộ quy trình", "Toàn bộ phép tính của phần này trong một hình, từ training set đến giá dự đoán. Đi theo mũi tên: bước 1 đến 3 lặp đi lặp lại đến khi ~J~ thôi giảm, rồi bước 4 dùng mô hình đã huấn luyện."],
-      ["Dữ liệu và mô hình", "Mọi ký hiệu của phần này, đọc thế nào và nghĩa là gì: quay lại đây mỗi khi một công thức làm bạn rối."],
+    "linear-regression-cheat-sheet": { title: "Tra cứu nhanh: hồi quy tuyến tính", gist: "Toàn bộ phép tính của hồi quy tuyến tính trong một hình, rồi từng ký hiệu: đọc thế nào và nghĩa là gì.", panels: [
+      ["Toàn bộ quy trình", "Toàn bộ phép tính của hồi quy tuyến tính trong một hình, từ training set đến giá dự đoán. Đi theo mũi tên: bước 1 đến 3 lặp đi lặp lại đến khi ~J~ thôi giảm, rồi bước 4 dùng mô hình đã huấn luyện."],
+      ["Dữ liệu và mô hình", "Mọi ký hiệu của hồi quy tuyến tính, đọc thế nào và nghĩa là gì: quay lại đây mỗi khi một công thức làm bạn rối."],
       ["Chấm điểm và bước xuống dốc", "Tiếp theo là ký hiệu của phần huấn luyện: cost ~J~, rồi độ dốc và độ dài bước mà gradient descent dùng."],
     ]},
     "multiple-linear-regression": { title: "Hồi quy tuyến tính nhiều biến", gist: "Diện tích, phòng ngủ, số tầng, tuổi nhà: mỗi feature một weight, và vẫn đi xuống dốc như cũ.", panels: [
@@ -121,7 +121,7 @@ export default {
       eachError: "sai số của nhà i", timesSize: "× diện tích", avg: "trung bình trên m",
       wSize: "diện tích", wBed: "phòng ngủ", wFloors: "số tầng", wAge: "tuổi", wPrice: "giá",
       oneMoreBed: "thêm một phòng ngủ,\ngiá thêm bao nhiêu", older: "âm: nhà cũ\nthì rẻ hơn",
-      forJ: "với j = 1, 2, … n", sameTime: "cập nhật cùng lúc", trained: "đã huấn luyện: có w và b tốt", newHouse: "căn mới: 100 m²", newPrice: "≈ 3,35 tỷ", flow: { data: "training set", p1: "1 · dự đoán", p2: "2 · tính cost", p3: "3 · gradient descent", p4: "4 · sử dụng", loop: "lặp lại\nđến khi\nJ thôi\ngiảm", done: "đã huấn\nluyện xong", house: "căn mới\n100 m²", price: "≈ 3,35 tỷ" }, symHead: ["ký hiệu", "đọc là", "nghĩa"], sym1: [["", "diện tích (đầu vào)"], ["", "giá thật (đáp án)"], ["", "số căn nhà"], ["", "số thứ tự dòng"], ["x i, y i", "căn nhà thứ i"], ["f của x", "giá mô hình đưa ra"], ["", "weight (giá mỗi m²)"], ["", "bias (khoản cộng thêm)"], ["y mũ", "giá dự đoán"]], sym2: [["J của w, b", "cost: sai bao nhiêu"], ["", "sai số căn thứ i"], ["bình phương", "làm nó thành dương"], ["sigma", "cộng qua mọi i"], ["1 phần 2m", "trung bình, chia đôi"], ["del J del w", "độ dốc của J theo w"], ["alpha", "learning rate"], ["w trở thành", "cập nhật w"]], repeatUntil: "lặp lại đến khi J thôi giảm", perWeight: "mỗi weight một bước, tất cả cùng lúc",
+      forJ: "với j = 1, 2, … n", sameTime: "cập nhật cùng lúc", trained: "đã huấn luyện: có w và b tốt", newHouse: "căn mới: 100 m²", newPrice: "≈ 3,35 tỷ", flow: { data: "training set", p1: "1 · dự đoán", p2: "2 · tính cost", p3: "3 · gradient descent", p4: "4 · sử dụng", loop: "lặp lại\nđến khi\nJ thôi\ngiảm", done: "đã huấn\nluyện xong", house: "căn mới\n100 m²", price: "≈ 3,35 tỷ" }, symHead: ["ký hiệu", "đọc là", "nghĩa"], symbols: { lrData: [["", "diện tích (đầu vào)"], ["", "giá thật (đáp án)"], ["", "số căn nhà"], ["", "số thứ tự dòng"], ["x i, y i", "căn nhà thứ i"], ["f của x", "giá mô hình đưa ra"], ["", "weight (giá mỗi m²)"], ["", "bias (khoản cộng thêm)"], ["y mũ", "giá dự đoán"]], lrTrain: [["J của w, b", "cost: sai bao nhiêu"], ["", "sai số căn thứ i"], ["bình phương", "làm nó thành dương"], ["sigma", "cộng qua mọi i"], ["1 phần 2m", "trung bình, chia đôi"], ["del J del w", "độ dốc của J theo w"], ["alpha", "learning rate"], ["w trở thành", "cập nhật w"]] }, repeatUntil: "lặp lại đến khi J thôi giảm", perWeight: "mỗi weight một bước, tất cả cùng lúc",
       frontage: "mặt tiền x_{1}", depth: "chiều sâu x_{2}", area: "diện tích đất x_{3} = x_{1} × x_{2}",
       straight: "đường thẳng", levels: "chững lại",
       before: "trước feature scaling", zigzag: "đi zigzag", after: "sau feature scaling", straightDown: "đi thẳng xuống",

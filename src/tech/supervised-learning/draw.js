@@ -22,6 +22,12 @@ const frac = (x, y, top, bottom, o = {}) => {
 };
 const num = (n, t) => String(n).replace(".", t.dec);
 const small = (x, y, s, o = {}) => T(x, y, s, { size: 12.5, ...o, c: `sm ${o.c || "mut"}` });
+// The cheat sheets' tables of symbols, one per group (slSymbols); each part's sheet adds its own. Linear regression's
+// first table keeps to characters the drawing font has, in case it opens a sheet and becomes the share image.
+const SYMBOLS = {
+  lrData: ["x", "y", "m", "i", "x^{(i)}, y^{(i)}", "f(x)", "w", "b", "ŷ"],
+  lrTrain: ["J(w,b)", "ŷ^{(i)} − y^{(i)}", "(…)²", "Σ", "1/2m", "∂J/∂w", "α", "w = …"],
+};
 // a spam email is a coral cross, a good one a mint circle, as in the notes
 const cross = (x, y, k = 5, c = "") => L(x - k, y - k, x + k, y + k, `coral-s w3 ${c}`) + L(x - k, y + k, x + k, y - k, `coral-s w3 ${c}`);
 const ring = (x, y, r = 5, c = "") => C(x, y, r, "fm", c);
@@ -368,13 +374,11 @@ export default {
     return s + R(56, 18, 170, 30, "fy", "", 8) + T(141, 38, t.trained, { c: "on b", size: 14, max: 160 });
   },
 
-  // the cheat sheet: a lookup table, symbol, how to say it, what it means. Part 1 keeps to
-  // glyphs Patrick Hand has, since the first card is also the share image
-  slSymbols(lb, part) {
-    const t = lb.sl, top = 6, hh = 22;
-    const syms = part === 1 ? ["x", "y", "m", "i", "x^{(i)}, y^{(i)}", "f(x)", "w", "b", "ŷ"]
-      : ["J(w,b)", "ŷ^{(i)} − y^{(i)}", "(…)²", "Σ", "1/2m", "∂J/∂w", "α", "w = …"];
-    const rows = part === 1 ? t.sym1 : t.sym2, rh = part === 1 ? 20 : 22, h = hh + rh * syms.length;
+  // a cheat sheet's table of symbols: symbol, how to say it, what it means. Its rows are SYMBOLS[table] (at the
+  // top of this file), their words art.sl.symbols[table]
+  slSymbols(lb, table) {
+    const t = lb.sl, top = 6, hh = 22, syms = SYMBOLS[table], rows = t.symbols[table];
+    const rh = Math.min(22, Math.floor((208 - hh) / syms.length)), h = hh + rh * syms.length;
     let s = R(8, top, 304, h, "fk", "", 8) + R(8, top, 304, hh, "ft", "", 8) + L(100, top, 100, top + h, "grid") + L(176, top, 176, top + h, "grid");
     s += t.symHead.map((v, k) => T([54, 138, 182][k], top + 16, v, { a: k === 2 ? "start" : "middle", size: 13, c: "b", max: [86, 70, 124][k] })).join("");
     syms.forEach((v, k) => {

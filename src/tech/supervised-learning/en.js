@@ -4,7 +4,7 @@ export default {
     "supervised-learning": {
       title: "Machine learning: supervised learning",
       lede: "How a model learns from examples with answers, formula by formula, through one problem, predicting house prices: draw a line through the data, measure how wrong it is, then adjust it until it’s as close as it gets.",
-      chapters: { start: "A first model", train: "Training a model", features: "Many features", classify: "Classification", overfit: "Overfitting", lookup: "Cheat sheet" },
+      chapters: { start: "A first model", train: "Training a model", features: "Many features", classify: "Classification", overfit: "Overfitting" },
     },
   },
 
@@ -47,9 +47,9 @@ export default {
       ["Gradient descent for linear regression", "Work out ~∂J/∂w~ and ~∂J/∂b~ for the house line ~f(x) = wx + b~, put them into the update rule, and you get the two lines in the picture."],
       ["The model is ready", "After many steps, ~J~ stops shrinking: gradient descent has found good ~w~ and ~b~. Give the model a new house’s size and it predicts a price. That’s supervised learning from start to finish: examples with answers, a model, a cost to score it, and a walk downhill to improve it. Next parts: more features, then yes-or-no answers."],
     ]},
-    "supervised-learning-symbols": { title: "Cheat sheet: symbols and the whole flow", gist: "The whole calculation in one picture, then every symbol: how to read it aloud and what it means.", panels: [
-      ["The whole flow", "The whole calculation of this part in one picture, from the training set to a predicted price. Follow the arrows: steps 1 to 3 go round and round until ~J~ stops shrinking, then step 4 uses the trained model."],
-      ["The data and the model", "Every symbol from this part, how to say it and what it means: look back here whenever a formula loses you."],
+    "linear-regression-cheat-sheet": { title: "Cheat sheet: linear regression", gist: "Linear regression’s whole calculation in one picture, then every symbol: how to read it aloud and what it means.", panels: [
+      ["The whole flow", "The whole calculation of linear regression in one picture, from the training set to a predicted price. Follow the arrows: steps 1 to 3 go round and round until ~J~ stops shrinking, then step 4 uses the trained model."],
+      ["The data and the model", "Every symbol from linear regression, how to say it and what it means: look back here whenever a formula loses you."],
       ["Scoring and stepping", "Then the symbols of training: the cost ~J~, and the slopes and step size that gradient descent uses."],
     ]},
     "multiple-linear-regression": { title: "Multiple linear regression: more than one feature", gist: "Size, bedrooms, floors, age: one weight each, and the same walk downhill.", panels: [
@@ -121,7 +121,7 @@ export default {
       eachError: "error for house i", timesSize: "× its size", avg: "average over m",
       wSize: "size", wBed: "bedrooms", wFloors: "floors", wAge: "age", wPrice: "price",
       oneMoreBed: "what one more\nbedroom adds", older: "negative: older\nsells for less",
-      forJ: "for j = 1, 2, … n", sameTime: "updated at the same time", trained: "trained: good w and b", newHouse: "new house: 100 m²", newPrice: "≈ $335k", flow: { data: "training set", p1: "1 · predict", p2: "2 · cost", p3: "3 · gradient descent", p4: "4 · use it", loop: "repeat\nuntil J\nstops\nshrinking", done: "trained:\ngood w, b", house: "new house\n100 m²", price: "≈ $335k" }, symHead: ["symbol", "read as", "means"], sym1: [["", "size (the input)"], ["", "real price (answer)"], ["", "number of houses"], ["", "row number"], ["x i, y i", "house i"], ["f of x", "the model’s price"], ["", "weight (price per m²)"], ["", "bias (amount added)"], ["y-hat", "predicted price"]], sym2: [["J of w, b", "cost: how wrong"], ["", "error on house i"], ["squared", "makes it positive"], ["sigma", "add up over all i"], ["1 over 2m", "average, then halve"], ["del J del w", "slope of J along w"], ["alpha", "learning rate"], ["w becomes", "update w"]], repeatUntil: "repeat until J stops shrinking", perWeight: "one step for every weight, all at once",
+      forJ: "for j = 1, 2, … n", sameTime: "updated at the same time", trained: "trained: good w and b", newHouse: "new house: 100 m²", newPrice: "≈ $335k", flow: { data: "training set", p1: "1 · predict", p2: "2 · cost", p3: "3 · gradient descent", p4: "4 · use it", loop: "repeat\nuntil J\nstops\nshrinking", done: "trained:\ngood w, b", house: "new house\n100 m²", price: "≈ $335k" }, symHead: ["symbol", "read as", "means"], symbols: { lrData: [["", "size (the input)"], ["", "real price (answer)"], ["", "number of houses"], ["", "row number"], ["x i, y i", "house i"], ["f of x", "the model’s price"], ["", "weight (price per m²)"], ["", "bias (amount added)"], ["y-hat", "predicted price"]], lrTrain: [["J of w, b", "cost: how wrong"], ["", "error on house i"], ["squared", "makes it positive"], ["sigma", "add up over all i"], ["1 over 2m", "average, then halve"], ["del J del w", "slope of J along w"], ["alpha", "learning rate"], ["w becomes", "update w"]] }, repeatUntil: "repeat until J stops shrinking", perWeight: "one step for every weight, all at once",
       frontage: "frontage x_{1}", depth: "depth x_{2}", area: "land area x_{3} = x_{1} × x_{2}",
       straight: "straight line", levels: "levels off",
       before: "before scaling", zigzag: "zigzags", after: "after scaling", straightDown: "heads straight down",
