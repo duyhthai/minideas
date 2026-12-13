@@ -9,7 +9,20 @@ import { E } from "./draw.js";
 import { sketchDocument, sketchShapes, sketchLabels } from "./sketch.js";
 
 const FONT_DIR = join(dirname(fileURLToPath(import.meta.url)), "fonts");
-const FONTS = ["PatrickHand-Regular", "Lexend-Regular", "Lexend-Bold", "BricolageGrotesque-ExtraBold"].map(f => join(FONT_DIR, f + ".ttf"));
+const FONTS = ["PatrickHand-Regular", "Lexend-Regular", "Lexend-Bold", "BricolageGrotesque-ExtraBold", "NotoSans-Symbols", "NotoSansMath-Symbols"]
+  .map(f => join(FONT_DIR, f + ".ttf"));
+
+// Characters the site's fonts lack: Greek letters, ∂ and other maths signs, small raised and lowered letters (x⁽ⁱ⁾, wⱼ).
+// Browsers borrow just those from another font, but the renderer switches the whole label to another font, which
+// drops them too. So each goes in a <tspan> set in a fallback font: Noto Sans, or Noto Sans Math for the signs in MATH,
+// both cut down to these characters with fontTools (Noto Sans first fixed at Regular: it's a variable font). HAND is
+// what Patrick Hand (the drawings) lacks, BODY what Lexend or Bricolage Grotesque (titles, a card's text) lack. A new
+// character goes into the fallback font that has it and into these lists.
+const MATH = "∂∇√∑∏∞≤≥≠∈∉∫±∓⋅∘≡∝∀∃";
+const HAND = "ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨαβγδεζηθικνξορςστυφχψωⁱ⁺⁻⁼⁽⁾₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₐₑₒₓₔₕₖₗₘₙₚₛₜⱼᶻᵀᵢᵣᵤᵥ∂∇∏∈∉∓⋅∘≡∝∀∃";
+const BODY = "ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩαβγδεζηθικλμνξορςστυφχψωⁱ⁺⁻⁼⁽⁾ⁿ₊₋₌₍₎ₐₑₒₓₔₕₖₗₘₙₚₛₜⱼᶻᵀᵢᵣᵤᵥ∇∈∉∓⋅∘≡∝∀∃";
+const fallback = (markup, lacks) => markup.replace(new RegExp(`[${lacks}]`, "gu"),
+  ch => `<tspan style="font-family:'${MATH.includes(ch) ? "Noto Sans Math" : "Noto Sans"}'">${ch}</tspan>`);
 
 // Light-theme colors from assets/style.css, written out because the renderer has no CSS variables. art and
 // sketchInk are the drawings' paper and pencil.
@@ -72,7 +85,7 @@ export function drawingViewBox(drawing, pad = 8, minW = 220, minH = 150) {
 function sketchPanel(drawing, x, y, w, h, id) {
   return `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${Math.round(w / 28)}"/></clipPath>
 <image x="${x}" y="${y}" width="${w}" height="${h}" clip-path="url(#${id})" href="data:image/svg+xml;base64,${Buffer.from(sketchDocument(sketchShapes(drawing || ""), "light")).toString("base64")}"/>
-<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 320 220">${withArrows(sketchLabels(drawing || ""))}</svg>`;
+<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 320 220">${fallback(withArrows(sketchLabels(drawing || "")), HAND)}</svg>`;
 }
 
 // Facebook's phone app sometimes crops a preview to the square in its middle (x 285–915), so everything that matters
@@ -156,7 +169,7 @@ export function renderOg({ title, footer, drawing, photo, mark, site }) {
     if (!wrapped.at(-1).endsWith("…") && !tooLong) { lines = wrapped; break; }
     lines = wrapped;
   }
-  out += lines.map((l, i) => `<text x="${CX}" y="${y + 12 + size * .92 + i * size * 1.06}" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="${size}" fill="${C.ink}">${E(l)}</text>`).join("");
+  out += lines.map((l, i) => `<text x="${CX}" y="${y + 12 + size * .92 + i * size * 1.06}" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="${size}" fill="${C.ink}">${fallback(E(l), BODY)}</text>`).join("");
   y += 12 + lines.length * size * 1.06;
   const top = y + 22, boxH = 630 - 32 - top;
   let picture;
@@ -187,7 +200,7 @@ function advance(ch, face = "r") {
   const key = face + ch;
   if (!advances.has(key)) {
     const [family, weight] = FACES[face];
-    const box = s => new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="200"><text x="10" y="150" font-family="${family}" font-size="100"${weight} xml:space="preserve">${E(s)}</text></svg>`,
+    const box = s => new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="200"><text x="10" y="150" font-family="${family}" font-size="100"${weight} xml:space="preserve">${fallback(E(s), BODY)}</text></svg>`,
       { font: { fontFiles: FONTS.slice(1), loadSystemFonts: false, defaultFontFamily: "Lexend" } }).getBBox()?.width || 0;
     advances.set(key, (box(`x${ch}x`) - box("xx")) / 100);
   }
@@ -262,11 +275,11 @@ export function renderCard({ heading, text, drawing, photo, footer, mark, site }
   }
   const tx = px + 16;
   let y = top;
-  const head = hLines.map(l => { y += hs * 1.12; return `<text x="${tx}" y="${y - hs * .22}" font-family="Bricolage Grotesque" font-weight="800" font-size="${hs}" fill="${C.ink}">${E(l)}</text>`; }).join("");
+  const head = hLines.map(l => { y += hs * 1.12; return `<text x="${tx}" y="${y - hs * .22}" font-family="Bricolage Grotesque" font-weight="800" font-size="${hs}" fill="${C.ink}">${fallback(E(l), BODY)}</text>`; }).join("");
   y += 22;
   const body = lines.map(l => {
     y += ts * 1.42;
-    const words = l.words.map((w, i) => (i ? " " : "") + w.map(p => p.bold ? `<tspan font-weight="700">${E(p.text)}</tspan>` : E(p.text)).join("")).join("");
+    const words = l.words.map((w, i) => (i ? " " : "") + w.map(p => p.bold ? `<tspan font-weight="700">${fallback(E(p.text), BODY)}</tspan>` : fallback(E(p.text), BODY)).join("")).join("");
     return (l.bullet ? `<circle cx="${tx + ts * .35}" cy="${y - ts * .62}" r="${ts * .14}" fill="${C.ink}"/>` : "") +
       `<text x="${tx + l.indent}" y="${y - ts * .3}" font-family="Lexend" font-size="${ts}" fill="${C.ink}" xml:space="preserve">${words}</text>`;
   }).join("");
