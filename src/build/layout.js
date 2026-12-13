@@ -125,11 +125,15 @@ export function deeper(t, resources, text) {
 
 // *italic* and **bold** in book text
 export const rich = s => E(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\*(.+?)\*/g, "<em>$1</em>");
-// card text: `…` is code (a command, a path, a key), **…** bold (a rule the card names), *…* italic (a book's or film's title), [words](https://…) a link to an official page (opens in a new tab,
+// card text: `…` is code (a command, a path, a key), ~…~ a symbol or formula (shown in the drawings' handwriting; **…**
+// inside it is a bold vector, not a highlight), **…** bold (a rule the card names), *…* italic (a book's or film's title), [words](https://…) a link to an official page (opens in a new tab,
 // like the Go deeper links) and [words](slug) a link to another stack on Minideas in the same language (checked once every
 // page exists), or [words](slug#p6) to one of its cards. Card stacks sit at /<lang>/<slug>/.
 export const siteLinks = [];
-export const linked = (s, t) => E(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\*(.+?)\*/g, "<em>$1</em>")
+// ~…~ only outside code, where a ~ can be part of a path (`~/.claude`)
+// a word joiner after each "/" so a formula never breaks inside ∂J/∂b
+const maths = s => s.split(/(<code>.*?<\/code>)/).map((part, i) => i % 2 ? part : part.replace(/~([^~]+)~/g, (_, m) => `<span class="math">${m.replaceAll("/", "/\u2060")}</span>`)).join("");
+export const linked = (s, t) => maths(E(s).replace(/`([^`]+)`/g, "<code>$1</code>")).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\*(.+?)\*/g, "<em>$1</em>")
   .replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
   .replace(/\[([^\]]+)\]\(([a-z0-9-]+)(#p\d+)?\)/g, (_, words, slug, card = "") => { siteLinks.push([t.lang, slug]); return `<a href="${linker(2)(t.lang, slug)}${card}">${words}</a>`; });
 

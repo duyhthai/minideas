@@ -1,7 +1,7 @@
 export default {
   id: "ai-fundamentals",
   date: "2026-11-19",
-  related: "the-shallows",
+  related: "supervised-learning",
   chapters: ["big", "learn", "work", "gen", "use"],
   resources: [
     { name: "Machine Learning – Coursera", url: "https://www.coursera.org/specializations/machine-learning-introduction",

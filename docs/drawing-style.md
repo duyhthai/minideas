@@ -31,8 +31,8 @@ The models to copy are **Building with Claude** for showing tools and code, **AI
 
 | Fill | Text | Means |
 | --- | --- | --- |
-| coral `fc` | `cor` | wrong, blocked, an error, a removed line, the costly way |
-| mint `fm` | | right, allowed, passed, done |
+| coral `fc` | `cor` | wrong, blocked, an error, a removed line, the costly way; sometimes just a contrast colour that makes one part stand out (the minus sign that sends gradient descent downhill) |
+| mint `fm` | `grn` | right, allowed, passed, done; the real value next to a prediction |
 | yellow `fy` | | the focus: the key line, the current step, the result |
 | blue `fb` | `blu` | Claude, the model, a prediction; in a comparison, the better way |
 | tint `ft`, paper `fk` | `mut` | containers, and everything else |
@@ -59,7 +59,7 @@ In a comparison, the worse side's label is coral and the better side's blue ("d√
 ## Words in a drawing
 
 - Labels are short; the panel's text does the explaining. A drawing can end with a one-line takeaway along the bottom (small and grey, or small and bold) when the picture needs it. A picture that builds up usually doesn't.
-- **No bullet lists.** A list of points inside a drawing reads like a slide (`shlPaperKindle`, `adapt`). Put the list in the text and draw one of its items as a scene.
+- **Prefer a scene to a list.** A list of points inside a drawing often reads like a slide (`shlPaperKindle`, `adapt`), so usually put the list in the text and draw one of its items as a scene. A list or table is fine when the card is for looking things up, such as a recap of the symbols an idea used (`slSymbols`).
 - `max` only estimates width, at about half an em per character. Bold labels and Vietnamese run wider, so leave about a tenth of the space spare, and look at the rendered sketch in both languages: labels have run into each other or across a divider in drawings that set `max`.
 
 ## Books

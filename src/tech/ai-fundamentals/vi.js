@@ -29,8 +29,8 @@ export default {
       ["Huấn luyện là thu nhỏ sai số", "Huấn luyện là dịch chuyển đường thẳng, hết lần này đến lần khác, cho đến khi tổng sai số nhỏ nhất có thể. Mỗi khoảng cách được bình phương trước để lỗi lớn bị tính nặng hơn. Giới chuyên môn gọi điểm số này là sai số bình phương trung bình (MSE)."],
     ]},
     "overfitting": { title: "Học hiểu hay học vẹt", gist: "Mô hình tốt nắm được xu hướng chung, chứ không học vẹt từng chi tiết của dữ liệu luyện tập.", panels: [
-      ["Quá đơn giản: chưa khớp (underfitting)", "Một đường thẳng không thể đi theo một đường cong. Giống như học sinh chỉ học một công thức rồi dùng cho mọi câu hỏi. Giới chuyên môn gọi đây là độ chệch cao (high bias)."],
-      ["Học vẹt: quá khớp (overfitting)", "Đường này chạm mọi chấm luyện tập nhưng lại ngoằn ngoèo lung tung. Giống học sinh học thuộc lòng đề ôn tập, vào thi thật thì trượt. Giới chuyên môn gọi đây là phương sai cao (high variance)."],
+      ["Quá đơn giản: underfitting (chưa khớp)", "Một đường thẳng không thể đi theo một đường cong. Giống như học sinh chỉ học một công thức rồi dùng cho mọi câu hỏi. Giới chuyên môn gọi đây là high bias (độ chệch cao)."],
+      ["Học vẹt: overfitting (quá khớp)", "Đường này chạm mọi chấm luyện tập nhưng lại ngoằn ngoèo lung tung. Giống học sinh học thuộc lòng đề ôn tập, vào thi thật thì trượt. Giới chuyên môn gọi đây là high variance (phương sai cao)."],
       ["Học hiểu: biết khái quát", "Một đường cong mượt đi theo xu hướng thật và bỏ qua nhiễu. Nhờ vậy nó đoán tốt cả với dữ liệu chưa từng thấy."],
       ["Phép thử thật là dữ liệu mới", "Luôn kiểm tra mô hình bằng những ví dụ nó chưa được học. Đường cong mượt vẫn khớp với các chấm vàng mới. Đường ngoằn ngoèo thì trượt."],
     ]},
@@ -41,23 +41,23 @@ export default {
       ["Bỏ những dòng không cứu được", "Một dòng gần như trống thì gây hại nhiều hơn có ích, nên hãy xóa nó. Sau đó kiểm tra các giá trị bất thường: 3.000.000 một năm là thật, hay gõ nhầm?"],
     ]},
     "types-of-learning": { title: "Ba kiểu học máy", gist: "Có đáp án, không có đáp án, hoặc thử và sai.", panels: [
-      ["Học có giám sát: học có đáp án", "Mỗi ví dụ đều kèm đáp án đúng. Cho nó xem các email đã được đánh dấu là spam hay không, nó sẽ học cách phân loại email mới."],
+      ["Supervised learning: học có đáp án", "Trong supervised learning (học có giám sát), mỗi ví dụ đều kèm đáp án đúng. Cho nó xem các email đã được đánh dấu là spam hay không, nó sẽ học cách phân loại email mới."],
       ["Hai loại đáp án", "Phân loại (classification) chọn một nhóm, ví dụ spam hay không spam. Hồi quy (regression) dự đoán một con số, ví dụ giá nhà. Phần tiếp theo cho thấy một mô hình hồi quy học như thế nào."],
-      ["Học không giám sát: tự tìm nhóm", "Không có đáp án nào được cho trước. Mô hình tự nhận ra ví dụ nào giống nhau, chẳng hạn những khách hàng có thói quen mua sắm giống nhau. Cách này gọi là phân cụm (clustering)."],
+      ["Unsupervised learning: tự tìm nhóm", "Trong unsupervised learning (học không giám sát), không có đáp án nào được cho trước. Mô hình tự nhận ra ví dụ nào giống nhau, chẳng hạn những khách hàng có thói quen mua sắm giống nhau. Cách này gọi là phân cụm (clustering)."],
       ["Học tăng cường: thử và sai", "Mô hình thử các hành động và nhận thưởng hoặc phạt, giống như chú chó học làm trò để được thưởng. AI chơi game và robot học theo cách này."],
     ]},
     "ml-lifecycle": { title: "Từ ý tưởng đến mô hình chạy thật", gist: "Xây mô hình là một vòng lặp: thu thập, huấn luyện, kiểm thử, triển khai, giám sát, rồi lặp lại.", panels: [
       ["Một vòng lặp, không phải làm một lần là xong", "Dự án học máy chạy theo chu kỳ. Công việc không dừng lại khi mô hình được đưa vào sử dụng."],
-      ["Bắt đầu từ bài toán, rồi đến dữ liệu", "Biến mục tiêu kinh doanh thành một câu hỏi mà mô hình có thể trả lời. Sau đó thu thập, làm sạch dữ liệu và chọn ra những thông tin quan trọng (gọi là đặc trưng, hay features)."],
+      ["Bắt đầu từ bài toán, rồi đến dữ liệu", "Biến mục tiêu kinh doanh thành một câu hỏi mà mô hình có thể trả lời. Sau đó thu thập, làm sạch dữ liệu và chọn ra những thông tin quan trọng (gọi là features, hay đặc trưng)."],
       ["Huấn luyện và kiểm thử", "Huấn luyện mô hình, rồi kiểm tra nó theo mục tiêu kinh doanh. Nếu chưa đạt, quay lại lấy thêm dữ liệu hoặc dữ liệu tốt hơn rồi thử lại."],
       ["Triển khai và tiếp tục theo dõi", "Khi đã chạy thật, hãy theo dõi hiệu quả của nó. Thế giới luôn thay đổi, nên cần đưa dữ liệu mới vào và huấn luyện lại. Vận hành tốt vòng lặp này gọi là MLOps."],
     ]},
     "neural-networks": { title: "Mạng nơ-ron", gist: "Những lớp phép tính nhỏ chuyền số cho nhau và tự tìm ra các ý trung gian hữu ích.", panels: [
-      ["Từng lớp phép tính nhỏ", "Mỗi vòng tròn nhận vào các con số, gán cho mỗi số một trọng số thể hiện mức độ quan trọng, rồi truyền đi một con số duy nhất."],
+      ["Từng lớp phép tính nhỏ", "Mỗi vòng tròn nhận vào các con số, gán cho mỗi số một weight (trọng số) thể hiện mức độ quan trọng, rồi truyền đi một con số duy nhất."],
       ["Đầu vào, lớp ẩn, đầu ra", "Lớp đầu vào nhận dữ kiện thô, các lớp ẩn xử lý chúng, và lớp đầu ra đưa ra câu trả lời. “Sâu” đơn giản là có nhiều lớp ẩn."],
       ["Ví dụ: chiếc áo thun này có bán chạy không?", "Bốn dữ kiện được đưa vào. Lớp giữa biến chúng thành những ý như “giá có hợp lý không?” và “nhiều người biết đến chưa?”. Đầu ra là khả năng chiếc áo trở thành hàng bán chạy."],
       ["Không ai đặt tên cho các ý ở giữa", "Ta không hề bảo mạng phải nghĩ về giá cả. Trong lúc huấn luyện, nó tự tìm ra những ý trung gian giúp đoán đúng. Sức mạnh của nó nằm ở đó."],
-      ["Cách nó học: đoán, kiểm tra, chỉnh", "Vẫn là cách làm với đường thẳng giá nhà: mạng đưa ra dự đoán, đo xem lệch bao nhiêu, rồi chỉnh nhẹ mọi trọng số để lần sau đoán tốt hơn. Mạng lớn có hàng tỷ trọng số, nên việc huấn luyện cần rất nhiều dữ liệu và sức mạnh tính toán."],
+      ["Cách nó học: đoán, kiểm tra, chỉnh", "Vẫn là cách làm với đường thẳng giá nhà: mạng đưa ra dự đoán, đo xem lệch bao nhiêu, rồi chỉnh nhẹ mọi weight để lần sau đoán tốt hơn. Mạng lớn có hàng tỷ weights, nên việc huấn luyện cần rất nhiều dữ liệu và sức mạnh tính toán."],
     ]},
     "how-chatbots-write": { title: "Chatbot tạo ra câu trả lời thế nào", gist: "Nó đoán từ tiếp theo, thêm vào, rồi lại đoán tiếp.", panels: [
       ["Nó đoán từ tiếp theo", "Đưa cho nó một đoạn văn, nó sẽ chấm điểm mọi từ có thể đứng tiếp theo. Sau “Con mèo nằm trên”, “ghế” được điểm cao còn “mặt trăng” thì rất thấp. Điểm số đó đến từ những quy luật trong mọi thứ nó từng đọc."],
@@ -100,7 +100,7 @@ export default {
     "responsible-ai": { title: "AI có trách nhiệm", gist: "Bốn câu hỏi cần đặt ra trước khi giao cho AI những quyết định liên quan đến con người.", panels: [
       ["Có công bằng không?", "Giả sử một công ty dùng mô hình để lọc hồ sơ xin việc. Nó học từ những người từng được tuyển, phần lớn là nam giới, nên chấm ứng viên nữ thấp hơn. Như ở bài “[Làm sạch dữ liệu trước](clean-data)”, dữ liệu thế nào thì mô hình thế ấy, mà dữ liệu này mang sẵn định kiến cũ."],
       ["Có bảo vệ dữ liệu cá nhân không?", "Hồ sơ xin việc có số điện thoại, địa chỉ nhà, số CCCD. Dán một bộ hồ sơ vào chatbot để nhờ tóm tắt, nó có thể bị lưu lại, bị nhân viên của công ty làm chatbot đọc, hoặc bị dùng để huấn luyện, và những gì mô hình từng học có thể lộ ra trong câu trả lời cho người khác. Hãy biết dữ liệu đi đâu trước khi chia sẻ, nhất là dữ liệu của người khác."],
-      ["Nó có giải thích được không?", "Một ứng viên bị loại và hỏi vì sao. Họ nên được biết lý do, nhưng nhiều mô hình không nói được, vì lý do nằm rải rác trong hàng nghìn trọng số và những ý trung gian không ai đặt tên, như ở bài “[Mạng nơ-ron](neural-networks)”. Khi việc hệ trọng, hãy dùng hệ thống nêu rõ được lý do để người khác có thể xác minh, và cho mọi người biết khi có AI tham gia."],
+      ["Nó có giải thích được không?", "Một ứng viên bị loại và hỏi vì sao. Họ nên được biết lý do, nhưng nhiều mô hình không nói được, vì lý do nằm rải rác trong hàng nghìn weights và những ý trung gian không ai đặt tên, như ở bài “[Mạng nơ-ron](neural-networks)”. Khi việc hệ trọng, hãy dùng hệ thống nêu rõ được lý do để người khác có thể xác minh, và cho mọi người biết khi có AI tham gia."],
       ["Ai là người chịu trách nhiệm?", "Mỗi hệ thống AI cần có người phụ trách: người xem lại đề xuất của nó trước khi chốt, để ý xem có nhóm người nào luôn chịu thiệt không, tiếp nhận khiếu nại, và có quyền bác bỏ quyết định của mô hình. “Do máy quyết định” không bao giờ là câu trả lời cuối cùng."],
     ]},
   },
@@ -122,7 +122,7 @@ export default {
       unnamed: "không ai đặt tên cho các nhóm này", treat: "+1 phần thưởng", tryFail: "thử, sai, chỉnh, lặp lại",
     },
     loop: { problem: "bài toán", data: "dữ liệu", train: "huấn luyện", test: "kiểm thử", launch: "triển khai", monitor: "giám sát", notYet: "chưa đạt?" },
-    net: { input: "đầu vào", hidden: "các lớp ẩn", output: "đầu ra", flow: "các con số đi theo hướng này", guess: "dự đoán", right: "đáp án đúng", nudge: "chỉnh nhẹ mọi trọng số", repeat: "đoán, kiểm tra, chỉnh, lặp lại" },
+    net: { input: "đầu vào", hidden: "các lớp ẩn", output: "đầu ra", flow: "các con số đi theo hướng này", guess: "dự đoán", right: "đáp án đúng", nudge: "chỉnh nhẹ mọi weight", repeat: "đoán, kiểm tra, chỉnh, lặp lại" },
     demand: {
       inputs: ["giá", "phí ship", "tiếp thị", "chất liệu"], hidden: ["giá hợp lý?", "nhiều người biết?", "chất lượng tốt?"],
       out: "bán chạy?", facts: "4 dữ kiện", ideas: "3 ý", answer: "1 đáp án",

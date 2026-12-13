@@ -13,7 +13,7 @@ const FONTS = ["PatrickHand-Regular", "Lexend-Regular", "Lexend-Bold", "Bricolag
 
 // Light-theme colors from assets/style.css, written out because the renderer has no CSS variables. art and
 // sketchInk are the drawings' paper and pencil.
-const C = { paper: "#edf0f6", card: "#ffffff", art: "#fbf9f3", ink: "#1c2333", ink2: "#56607a", line: "#d8deea", blue: "#2f58d6", coral: "#d4462c",
+const C = { paper: "#edf0f6", card: "#ffffff", art: "#fbf9f3", ink: "#1c2333", ink2: "#56607a", line: "#d8deea", blue: "#2f58d6", coral: "#d4462c", green: "#0f6e50",
   sketchInk: "#2c3038" };
 const DRAWING_CSS = `
 .s{fill:none;stroke:${C.ink};stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;filter:url(#rough)}
@@ -25,7 +25,7 @@ const DRAWING_CSS = `
 .blue-s{stroke:${C.blue}}.head.blue-s{fill:${C.blue}}.coral-s{stroke:${C.coral}}.head.coral-s{fill:${C.coral}}
 .sq{fill:${C.coral};fill-opacity:.2;stroke:${C.coral};stroke-width:1.4}
 .lbl{font-family:"Patrick Hand";font-size:15px;fill:${C.sketchInk}}
-.lbl.on{fill:${C.ink}}.lbl.mut{fill:${C.ink2}}.lbl.cor{fill:${C.coral}}.lbl.blu{fill:${C.blue}}
+.lbl.on{fill:${C.ink}}.lbl.mut{fill:${C.ink2}}.lbl.cor{fill:${C.coral}}.lbl.blu{fill:${C.blue}}.lbl.grn{fill:${C.green}}
 .lbl.halo{paint-order:stroke;stroke:${C.art};stroke-width:5px;stroke-linejoin:round}`;
 
 // Greedy word wrap by estimated character width; the last line gets "…" if the text runs over. Non-breaking spaces hold words together.
@@ -199,7 +199,7 @@ const textWidth = (s, face) => [...s].reduce((sum, ch) => sum + advance(ch, face
 // with a hanging indent, **bold** kept as a flag on each word; `code`, *italic* and [links](…) become plain words
 // (there's no italic or monospace font here).
 function cardLines(text, width, size) {
-  const plain = s => s.replace(/`([^`]+)`/g, "$1").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/(^|[^*])\*([^*]+)\*(?!\*)/g, "$1$2");
+  const plain = s => s.replace(/`([^`]+)`/g, "$1").replace(/~([^~]+)~/g, "$1").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/(^|[^*])\*([^*]+)\*(?!\*)/g, "$1$2");
   const widthOf = (s, bold) => textWidth(s, bold ? "b" : "r") * size, space = advance(" ") * size;
   const indent = size * 1.1, lines = [];
   for (const para of String(text).split("\n")) {
