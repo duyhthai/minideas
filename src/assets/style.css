@@ -237,6 +237,23 @@ figure.book-photo img { display: block; width: 100%; height: auto; border-radius
   .tile-caption { margin-top: 8px; max-width: 42ch; font-size: 16px; }
   .tile .tile-go { display: inline-flex; margin-top: 20px; }
 }
+/* phones (one column): each home shelf opens with its first tile as a full card (the newest stack, or the pinned one), and
+   every other tile is a compact row, a small picture beside the title, count and writer, without the summary, so the
+   shelves don't run to a dozen screens */
+@container shelves (width < 614px) {
+  .shelf-grid { gap: 10px; }
+  .shelf-grid > :not(:first-child) > .tile { display: grid; grid-template-columns: 120px minmax(0, 1fr); border-radius: 12px; }
+  .shelf-grid > :not(:first-child) .tile-art { aspect-ratio: auto; min-height: 80px; padding: 6px; border-bottom: 0; border-right: 1px solid var(--line); }
+  .shelf-grid > :not(:first-child) .tile-art img { height: auto; max-height: 84px; } /* a cover sets the row's height otherwise */
+  .shelf-grid > :not(:first-child) .tile-body { align-self: center; padding: 10px 12px; }
+  .shelf-grid > :not(:first-child) .tile-title { font-size: 17px; }
+  .shelf-grid > :not(:first-child) .tile-caption { margin-top: 4px; }
+  .shelf-grid > :not(:first-child) .count { margin: 0; font-size: 16px; }
+  .shelf-grid > :not(:first-child) .tile-gist { display: none; }
+  .shelf-grid > :not(:first-child) .tile-by { margin-top: 6px; font-size: 13px; }
+  .shelf-grid > :not(:first-child) .avatar { width: 20px; height: 20px; font-size: 9px; line-height: 20px; }
+  .shelf-grid > :not(:first-child) .new-mark { margin-left: 8px; padding: 0 8px; font-size: 11px; }
+}
 .series-icon { width: 18px; height: 18px; margin-right: 6px; vertical-align: -3px; fill: var(--chip); stroke: var(--blue); stroke-width: 1.4; stroke-linejoin: round; }
 .series-icon .front { fill: var(--card); }
 

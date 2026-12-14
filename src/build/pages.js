@@ -9,7 +9,8 @@ import { art, sketchPicture, drawing, images, ideaImage, bookArt, bookImage, hom
 
 // home-page tiles, for a page `depth` folders below the site root: one per shelf item (a collection's ideas are on its
 // own page), one per book with a review in this language
-const tileCaption = (count, html, icon = "") => `<span class="tile-caption"><span class="count">${icon}${E(count)}</span>${html}</span>`;
+// The summary has its own span so phones can leave it out of the compact rows (.shelf-grid in style.css).
+const tileCaption = (count, html, icon = "") => `<span class="tile-caption"><span class="count">${icon}${E(count)}</span><span class="tile-gist">${html}</span></span>`;
 // shown only when the tile is the wide first one on a home shelf (see .shelf-grid in style.css)
 const tileGo = t => `<span class="btn primary tile-go">${E(t.ui.startReading)}</span>`;
 export function shelfTile(t, item, depth) {
