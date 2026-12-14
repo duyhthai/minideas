@@ -25,7 +25,7 @@ export default {
   // in "The model is ready" (gradient-descent-in-practice).
   ideas: [
     // Part 1, linear regression
-    { slug: "supervised-vs-unsupervised", chapter: "start", panels: [["slEveryday"], ["slMap"], ["slTwoAnswers"], ["slClusters"], ["slAnomaly"]] },
+    { slug: "supervised-vs-unsupervised", chapter: "start", panels: [["slEveryday"], ["slMap"], ["slTwoAnswers"], ["slClusters"], ["slAnomaly"], ["slWhyInside"]] },
     { slug: "linear-regression", chapter: "start", panels: [["slTrainSet", 1], ["slTrainSet", 2], ["slPipeline"], ["slReadFormula", 1], ["slReadFormula", 2], ["slLine"]] },
     { slug: "cost-function", chapter: "train", panels: [["slErrorOne"], ["slCostFormula"], ["slCostWorked"], ["slCostTries"]] },
     { slug: "gradient-descent", chapter: "train", panels: [["slDescent"], ["slBowl3D"], ["slContour"], ["slUpdate"], ["slPartial"], ["slOneStep"]] },

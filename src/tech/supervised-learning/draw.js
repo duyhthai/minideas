@@ -136,6 +136,38 @@ export default {
     return s + C(262, 40, 6, "fc") + C(262, 40, 16, "", "dash coral-s") + small(240, 44, t.odd, { c: "cor b", a: "end" });
   },
 
+  // why look inside: the house-price model and a chatbot, the same kind of box, two parameters against billions,
+  // and the loop both learn with, in everyday words (the cost and gradient descent come later) and the colours of
+  // the cheat sheet's flow (predict blue, cost coral, step green)
+  slWhyInside(lb) {
+    // a dial: a pointer at its own angle (degrees from straight up), and for the big ones a scale of ticks around it
+    const knob = (x, y, r, deg, ticks) => {
+      const a = deg * Math.PI / 180;
+      let k = C(x, y, r, "fk") + L(x, y, x + r * .72 * Math.sin(a), y - r * .72 * Math.cos(a), r > 8 ? "w3" : "thin");
+      if (ticks) for (let i = 0; i < 7; i++) {
+        const b = (-135 + i * 45) * Math.PI / 180;
+        k += L(x + (r + 3) * Math.sin(b), y - (r + 3) * Math.cos(b), x + (r + 7) * Math.sin(b), y - (r + 7) * Math.cos(b), "thin on-s");
+      }
+      return k;
+    };
+    const t = lb.sl.why;
+    let s = R(16, 10, 128, 94, "fb", "", 12) + knob(49, 48, 17, 40, true) + knob(111, 48, 17, -60, true) + T(49, 95, "w", { c: "on b", size: 15 }) + T(111, 95, "b", { c: "on b", size: 15 });
+    s += R(176, 10, 128, 94, "fb", "", 12);
+    // so many knobs the grid runs on past what's drawn: the last row fades
+    for (let r = 0; r < 6; r++) for (let c = 0; c < 10; c++)
+      s += r < 5 ? knob(188 + c * 11.6, 23 + r * 14.5, 4.4, ((r * 7 + c * 3) % 9) * 32 - 128) : C(188 + c * 11.6, 23 + r * 14.5, 4.4, "fk", "faint");
+    s += T(80, 124, t.small, { size: 13, max: 124 }) + T(240, 124, t.big, { size: 13, max: 132 });
+    // the loop: guess, how wrong, adjust a little, and round again
+    const chips = [[12, 64, "fb"], [96, 96, "fc"], [212, 96, "fm"]], y = 168;
+    s += T(160, 158, t.same, { c: "b", size: 13, max: 290 });
+    chips.forEach(([x, w, fill], k) => {
+      s += R(x, y, w, 24, fill, "", 8) + T(x + w / 2, y + 17, t.loop[k], { size: 13, c: "on b", max: w - 10 });
+      if (k < 2) s += A(x + w + 2, y + 12, chips[k + 1][0] - 2, y + 12, "", 6);
+    });
+    s += P(`M260,${y + 24} L260,${y + 40} L44,${y + 40} L44,${y + 30}`, "", "thin") + head(44, y + 25, -Math.PI / 2, "", 6);
+    return s;
+  },
+
 
 
   /* ---------- linear regression ---------- */
