@@ -1,6 +1,6 @@
 export default {
   slug: "transactional-outbox",
-  date: "2026-12-11",
+  date: "2026-12-14",
   by: { name: "Duy Chung", url: "https://www.linkedin.com/in/chung-khanh-duy-61914317/" },
   related: "wolverine-outbox",
   panels: [["obxCrash"], ["obxDual"], ["obxFlow", 1], ["obxFlow", 2], ["obxFlow", 3], ["obxDebezium"], ["obxFlow", 4], ["obxInbox"], ["obxSaga"], ["obxSagaBoxes"], ["obxGps"]],
