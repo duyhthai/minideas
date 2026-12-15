@@ -131,9 +131,10 @@ export default {
   slAnomaly(lb) {
     const t = lb.sl;
     let s = axes() + small(300, 213, t.amount, { a: "end" }) + small(46, 12, t.timeOfDay, { a: "start" });
-    [[80, 150], [96, 136], [110, 158], [124, 142], [92, 164], [140, 154], [118, 128], [104, 146], [134, 170], [150, 138], [84, 124], [128, 160], [146, 168], [100, 174]].forEach(([x, y]) => s += C(x, y, 4.5, "ft"));
-    s += small(162, 182, t.payments, { a: "start" });
-    return s + C(262, 40, 6, "fc") + C(262, 40, 16, "", "dash coral-s") + small(240, 44, t.odd, { c: "cor b", a: "end" });
+    // everyday payments: small amounts in the daytime, halfway up; the odd one: a large amount at 3 a.m., near the bottom
+    [[80, 150], [96, 136], [110, 158], [124, 142], [92, 164], [140, 154], [118, 128], [104, 146], [134, 170], [150, 138], [84, 124], [128, 160], [146, 168], [100, 174]].forEach(([x, y]) => s += C(x, y - 54, 4.5, "ft"));
+    s += small(162, 128, t.payments, { a: "start" });
+    return s + C(262, 172, 6, "fc") + C(262, 172, 16, "", "dash coral-s") + small(240, 176, t.odd, { c: "cor b", a: "end" });
   },
 
   // why look inside: the house-price model and a chatbot, the same kind of box, two parameters against billions,
@@ -171,6 +172,13 @@ export default {
 
 
   /* ---------- linear regression ---------- */
+  // the question the idea answers: a new house's size on the line through the houses that sold, and its price still a "?"
+  slGuess(lb) {
+    const t = lb.sl, x = 180, y = 108;
+    let s = housePlot(t, { line: true }) + L(x, 196, x, y, "dash thin") + L(x, y, 40, y, "dash thin") + C(x, y, 7, "fy");
+    s += T(x, 212, t.size90, { size: 14, c: "b" }) + T(22, y + 7, "?", { size: 24, c: "b cor" });
+    return s + small(x - 12, y - 40, t.guessHouse, { a: "end" }) + A(x - 12, y - 34, x - 6, y - 10, "", 6);
+  },
   // step 1: the columns x and y, and m rows; step 2: one row, house i = 2
   slTrainSet(lb, step) {
     const t = lb.sl, cx = [16, 50, 128, 214], top = 12, hh = 30, rh = 26;
@@ -236,7 +244,7 @@ export default {
     s += small(282, 40, t.square, { c: "blu b" }) + A(284, 46, 284, y - 24, "", 6);
     s += L(176, y + 12, 268, y + 12, "coral-s w3") + small(222, y + 30, t.error, { c: "cor b" });
     s += A(150, 152, 150, y + 36, "", 6) + small(150, 166, t.addUp, { max: 90 }) + A(80, 140, 106, y + 22, "", 6) + small(64, 152, t.average);
-    return s + small(160, 204, t.tidy) + T(16, 26, t.costName, { a: "start", c: "b blu", size: 14, max: 220 });
+    return s + T(16, 26, t.costName, { a: "start", c: "b blu", size: 14, max: 220 });
   },
   // the cost worked out for three houses: errors, squared, added, averaged
   slCostWorked(lb) {
@@ -417,6 +425,21 @@ export default {
       const y = top + hh + k * rh, mid = y + rh / 2 + 5;
       if (k) s += L(8, y, 312, y, "grid");
       s += fx(54, mid, v, { size: 14, c: "blu b" }) + T(138, mid, rows[k][0], { size: 13, c: "mut", max: 70 }) + T(182, mid, rows[k][1], { a: "start", size: 13, max: 124 });
+    });
+    return s;
+  },
+
+  // a cheat sheet's table of terms: the name a reader will meet in courses and searches, and what it means. Its rows
+  // are art.sl.terms[table], related terms next to each other
+  slTerms(lb, table) {
+    const t = lb.sl, top = 6, hh = 22, rows = t.terms[table];
+    const rh = Math.min(22, Math.floor((208 - hh) / rows.length)), h = hh + rh * rows.length;
+    let s = R(8, top, 304, h, "fk", "", 8) + R(8, top, 304, hh, "ft", "", 8) + L(136, top, 136, top + h, "grid");
+    s += T(72, top + 16, t.termHead[0], { size: 13, c: "b", max: 120 }) + T(144, top + 16, t.termHead[1], { a: "start", size: 13, c: "b", max: 160 });
+    rows.forEach(([term, means], k) => {
+      const y = top + hh + k * rh, mid = y + rh / 2 + 5;
+      if (k) s += L(8, y, 312, y, "grid");
+      s += T(72, mid, term, { size: 13, c: "blu b", max: 120 }) + T(144, mid, means, { a: "start", size: 13, max: 162 });
     });
     return s;
   },
