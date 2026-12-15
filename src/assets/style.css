@@ -390,7 +390,7 @@ figure.book-photo img { display: block; width: 100%; height: auto; border-radius
 
 /* go deeper */
 .deeper { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--line); }
-.deeper h2 { font-family: var(--display); font-weight: 800; font-size: 26px; margin: 0 0 6px; }
+.deeper h2 { font-family: var(--display); font-weight: 800; font-size: 26px; margin: 0 0 18px; }
 .deeper > p { color: var(--ink-2); margin: 0 0 18px; max-width: 60ch; }
 .links { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
 .links a { display: block; min-width: 0; padding: 16px 18px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; color: var(--ink); text-decoration: none; }

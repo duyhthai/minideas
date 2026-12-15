@@ -114,6 +114,5 @@ export default {
     notFoundText: "Có thể liên kết đã cũ hoặc bị gõ sai.",
     homeLink: "Về trang chủ",
     deeperTitle: "Tìm hiểu sâu hơn",
-    deeperIntro: "Mỗi bộ thẻ cho bạn ý chính. Các nguồn mở dưới đây đi vào chi tiết.",
   },
 };

@@ -114,6 +114,5 @@ export default {
     notFoundText: "The link may be old or mistyped.",
     homeLink: "Home page (English)",
     deeperTitle: "Go deeper",
-    deeperIntro: "Each card stack gives you the idea. These open resources go into the detail.",
   },
 };

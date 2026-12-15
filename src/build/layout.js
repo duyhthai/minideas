@@ -115,7 +115,6 @@ export const shareButton = (t, text, cls = "share-solo") => `<div class="share-w
 export function deeper(t, resources, text) {
   return `<section class="deeper">
   <h2>${E(t.ui.deeperTitle)}</h2>
-  <p>${E(t.ui.deeperIntro)}</p>
   <div class="links">
     ${resources.map(r => `<a href="${E(r.url)}" target="_blank" rel="noopener"><strong>${E(r.name)}</strong><span>${E(r.about)}</span></a>`).join("\n    ")}
   </div>
