@@ -2,8 +2,8 @@
 import { f1, E, T, L, C, R, P, EL, A, head, pill, pillW, crPath, axes, env, brain } from "../../draw.js";
 
 /* A formula, as one label: ^{…} is raised, _{…} lowered (both smaller), *{…} bold (a vector). The drawing
-   font has no Σ, α, σ or ∂, so those come from the browser's fallback font: keep them off an idea's first
-   panel, which is also its share image. */
+   font has no Σ, α, σ or ∂: pages set them in the small Noto fonts declared in style.css, share images in
+   og.js's fallback fonts. */
 function fx(x, y, src, o = {}) {
   const sz = o.size || 16, small = f1(sz * .68);
   let out = "", at = 0;
