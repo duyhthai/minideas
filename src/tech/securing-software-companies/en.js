@@ -1,7 +1,7 @@
 // Securing a software company: the idea and the words inside its drawings.
 export default {
   ideas: {
-    "securing-software-companies": { title: "When attackers have AI, how long do you have to patch?", gist: "AI helps attackers find and exploit flaws faster than ever. Seven habits help a software team close the doors first.", panels: [
+    "securing-software-companies": { title: "When attackers have AI, how long do you have to patch?", gist: "AI helps attackers find and exploit flaws faster than ever. A few habits help a software team close the doors first.", panels: [
       ["Attackers have AI too", "A popular library announces a flaw. Attackers used to need time to understand it and write an exploit, so teams had days, sometimes weeks, to patch. Now AI does that part fast, then scans the whole internet for servers still exposed. Defense has to get faster, and more automatic, too."],
       ["How attackers get in", "Even with AI, attacks follow a few familiar steps. Find an open door, like an old test server everyone forgot. Get in through an unpatched flaw, or a leaked password or key. Move on to production, then steal customer data or encrypt it for a ransom (ransomware). Each card that follows cuts one link."],
       ["Find: know what you run", "You can’t patch a server you’ve forgotten. List everything the company runs: cloud accounts, domains, servers, and the libraries inside your product (that list of libraries is called an SBOM). Then scan for flaws continuously, from the outside, the way attackers do: that old test server is still open to the internet."],
