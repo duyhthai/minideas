@@ -62,8 +62,9 @@ const css = t => `
 .sq{fill:${t.coral};fill-opacity:.2;stroke:${t.coral};stroke-width:1.4}`;
 
 // A drawing split in two: its shapes (for the picture) and its labels (real text on the page). A drawing's own
-// group (a tilted stamp) stays in both, so its labels still turn with it.
-const LABEL = /<text[\s\S]*?<\/text>/g, SHAPE = /<(?:line|rect|circle|ellipse|path|polygon)\b[^>]*\/>/g;
+// group (a tilted stamp) stays in both, so its labels still turn with it. A <polyline> is a mark that belongs to a
+// label, such as the arrow over a vector: it stays sharp with the text instead of going through the pencil.
+const LABEL = /<text[\s\S]*?<\/text>|<polyline\b[^>]*\/>/g, SHAPE = /<(?:line|rect|circle|ellipse|path|polygon)\b[^>]*\/>/g;
 export const sketchShapes = drawing => drawing.replace(LABEL, "");
 export const sketchLabels = drawing => drawing.replace(SHAPE, "");
 

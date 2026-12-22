@@ -1,19 +1,35 @@
 // Supervised learning: the drawings. Their labels are in en.js and vi.js, under `art.sl`.
 import { f1, E, T, L, C, R, P, EL, A, head, pill, pillW, crPath, axes, env, brain } from "../../draw.js";
+import { handWidth } from "../../og.js";
 
-/* A formula, as one label: ^{…} is raised, _{…} lowered (both smaller), *{…} bold (a vector). The drawing
-   font has no Σ, α, σ or ∂: pages set them in the small Noto fonts declared in style.css, share images in
-   og.js's fallback fonts. */
+/* A formula, as one label: ^{…} is raised, _{…} lowered (both smaller), *{…} a vector, with an arrow drawn over it as
+   the course writes it, √{…} a square root, drawn by hand over what's inside, since the fonts' √ is far taller than the
+   handwriting and has no bar (its character stays in the label, unseen, for copying and screen readers). Both are lines,
+   so they're sketched with the shapes, placed by measuring the label. The drawing font has
+   no Σ, α, σ or ∂: pages set them in the small Noto fonts declared in style.css, share images in og.js's fallback fonts. */
 function fx(x, y, src, o = {}) {
   const sz = o.size || 16, small = f1(sz * .68);
-  let out = "", at = 0;
-  for (const m of String(src).matchAll(/([\^_*])\{([^}]*)\}|[^^_*]+|[\^_*]/g)) {
-    const kind = m[1], text = m[2] ?? m[0];
+  let out = "", at = 0, pos = 0;
+  const vecs = [], roots = [];
+  for (const m of String(src).matchAll(/([\^_*√])\{([^}]*)\}|[^^_*√]+|[\^_*√]/g)) {
+    const kind = m[1], text = m[2] ?? m[0], raised = kind === "^" || kind === "_";
+    const sign = kind === "√" ? handWidth("√", sz) : 0, w = sign + handWidth(text, raised ? sz * .68 : sz);
     const to = kind === "^" ? -.4 * sz : kind === "_" ? .24 * sz : 0, dy = f1(to - at);
     at = to;
-    out += `<tspan${dy ? ` dy="${dy}"` : ""}${kind === "^" || kind === "_" ? ` style="font-size:${small}px"` : ""}${kind === "*" ? ` font-weight="700"` : ""}>${E(text)}</tspan>`;
+    if (kind === "*") vecs.push([pos, w]);
+    if (kind === "√") roots.push([pos, sign, w - sign]);
+    pos += w;
+    out += `<tspan${dy ? ` dy="${dy}"` : ""}${raised ? ` style="font-size:${small}px"` : ""}>${sign ? `<tspan style="fill-opacity:0">√</tspan>` : ""}${E(text)}</tspan>`;
   }
-  return `<text x="${f1(x)}" y="${f1(y)}" class="lbl ${o.c || ""}" text-anchor="${o.a || "middle"}" style="font-size:${sz}px"${o.rot ? ` transform="rotate(${o.rot} ${x} ${y})"` : ""}>${out}</text>`;
+  const label = `<text x="${f1(x)}" y="${f1(y)}" class="lbl ${o.c || ""}" text-anchor="${o.a || "middle"}" style="font-size:${sz}px"${o.rot ? ` transform="rotate(${o.rot} ${x} ${y})"` : ""}>${out}</text>`;
+  if (!vecs.length && !roots.length) return label;
+  // each vector's arrow and each root's sign, as marks that stay sharp with the label (see sketch.js), in its colour
+  const x0 = o.a === "start" ? x : o.a === "end" ? x - pos : x - pos / 2, k = sz * .16, ay = y - sz * .84;
+  const mark = pts => `<polyline points="${pts.map(([a, b]) => `${f1(a)},${f1(b)}`).join(" ")}" class="mark ${(String(o.c || "").match(/\b(on|mut|cor|blu|grn)\b/) || [""])[0]}"/>`;
+  const arrows = vecs.map(([p, w]) => { const a = x0 + p + w * .1, b = x0 + p + w * .9; return mark([[a, ay], [b, ay]]) + mark([[b - k, ay - k * .65], [b, ay], [b - k, ay + k * .65]]); }).join("") +
+    roots.map(([p, sw, w]) => { const a = x0 + p, top = y - sz * .84;
+      return mark([[a + sw * .1, y - sz * .3], [a + sw * .28, y - sz * .38], [a + sw * .52, y + sz * .04], [a + sw * .9, top], [a + sw + w + sz * .04, top]]); }).join("");
+  return label + (o.rot ? `<g transform="rotate(${o.rot} ${x} ${y})">${arrows}</g>` : arrows);
 }
 // a fraction: top over bottom, with a bar
 const frac = (x, y, top, bottom, o = {}) => {
@@ -26,7 +42,25 @@ const small = (x, y, s, o = {}) => T(x, y, s, { size: 12.5, ...o, c: `sm ${o.c |
 // first table keeps to characters the drawing font has, in case it opens a sheet and becomes the share image.
 const SYMBOLS = {
   lrData: ["x", "y", "m", "i", "x^{(i)}, y^{(i)}", "f(x)", "w", "b", "ŷ"],
-  lrTrain: ["J(w,b)", "ŷ^{(i)} − y^{(i)}", "(…)²", "Σ", "1/2m", "∂J/∂w", "α", "w = …"],
+  lrTrain: ["J(w,b)", "ŷ^{(i)} − y^{(i)}", "(…)^{2}", "Σ", "1/2m", "∂J/∂w", "α", "w = …"],
+  mfModel: ["x_{j}", "n", "*{x}^{(i)}", "x_{j}^{(i)}", "w_{j}", "*{w}", "*{w} · *{x}", "w_{j} = …"],
+  mfScale: ["x^{2}", "√{x}", "x / max", "μ", "max − min", "σ", "(x − μ) / σ"],
+  lgModel: ["y", "z", "g(z)", "e", "e^{−z}", "f(*{x})", "*{w} · *{x} + b = 0"],
+  lgCost: ["L(f, y)", "−log(f)", "−log(1 − f)", "J(*{w}, b)", "w_{j} = …"],
+  rg: ["x^{3}, x^{4}", "λ", "λ/2m Σ w_{j}^{2}", "λ/m w_{j}", "1 − αλ/m"],
+};
+// The cheat sheets' flow pictures (slFlow), one per part: the training set's columns, each step's formulas as
+// [formula, size, class] lines, and what step 4 works out. Step names and the words around them are art.sl.flow,
+// with each part's own words in art.sl.flows[part].
+const FLOWS = {
+  lr: { cols: ["x", "y"], p1: [["ŷ^{(i)} = wx^{(i)} + b", 15]], p2: [["J = 1/2m Σ (ŷ^{(i)} − y^{(i)})^{2}", 12.5]],
+    p3: [["w = w − α ∂J/∂w", 14], ["b = b − α ∂J/∂b", 14]], use: () => "f(100)" },
+  mf: { cols: ["*{x}", "y"], scale: "(x − μ) / σ", p1: [["f(*{x}^{(i)}) = *{w} · *{x}^{(i)} + b", 13]], p2: [["J = 1/2m Σ (f(*{x}^{(i)}) − y^{(i)})^{2}", 11.5]],
+    p3: [["w_{j} = w_{j} − α ∂J/∂w_{j}", 13], ["b = b − α ∂J/∂b", 13]], use: () => "f(*{x})" },
+  lg: { cols: ["*{x}", "y"], p1: [["f(*{x}^{(i)}) = g(*{w} · *{x}^{(i)} + b)", 12.5]], p2: [["J = 1/m Σ L(f(*{x}^{(i)}), y^{(i)})", 12]],
+    p3: [["w_{j} = w_{j} − α ∂J/∂w_{j}", 13], ["b = b − α ∂J/∂b", 13]], use: t => `f(*{x}) = ${num(0.8, t)}` },
+  rg: { cols: ["*{x}", "y"], p1: [["f(*{x}^{(i)}) = *{w} · *{x}^{(i)} + b", 13]], p2: [["J = 1/2m Σ (f(*{x}^{(i)}) − y^{(i)})^{2}", 11.5], ["+ λ/2m Σ w_{j}^{2}", 14, "b"]],
+    p3: [["w_{j} = w_{j} − α [… + λ/m w_{j}]", 13], ["b = b − α ∂J/∂b", 13]], use: () => "f(*{x})" },
 };
 // a spam email is a coral cross, a good one a mint circle, as in the notes
 const cross = (x, y, k = 5, c = "") => L(x - k, y - k, x + k, y + k, `coral-s w3 ${c}`) + L(x - k, y + k, x + k, y - k, `coral-s w3 ${c}`);
@@ -432,48 +466,89 @@ export default {
   // a cheat sheet's table of terms: the name a reader will meet in courses and searches, and what it means. Its rows
   // are art.sl.terms[table], related terms next to each other
   slTerms(lb, table) {
-    const t = lb.sl, top = 6, hh = 22, rows = t.terms[table];
+    // the many-features table has long names (multiple linear regression), so its terms column is wider
+    const t = lb.sl, top = 6, hh = 22, rows = t.terms[table], x = table === "mf" ? 164 : 136, tx = (8 + x) / 2;
     const rh = Math.min(22, Math.floor((208 - hh) / rows.length)), h = hh + rh * rows.length;
-    let s = R(8, top, 304, h, "fk", "", 8) + R(8, top, 304, hh, "ft", "", 8) + L(136, top, 136, top + h, "grid");
-    s += T(72, top + 16, t.termHead[0], { size: 13, c: "b", max: 120 }) + T(144, top + 16, t.termHead[1], { a: "start", size: 13, c: "b", max: 160 });
+    let s = R(8, top, 304, h, "fk", "", 8) + R(8, top, 304, hh, "ft", "", 8) + L(x, top, x, top + h, "grid");
+    s += T(tx, top + 16, t.termHead[0], { size: 13, c: "b", max: x - 16 }) + T(x + 8, top + 16, t.termHead[1], { a: "start", size: 13, c: "b", max: 296 - x });
     rows.forEach(([term, means], k) => {
       const y = top + hh + k * rh, mid = y + rh / 2 + 5;
       if (k) s += L(8, y, 312, y, "grid");
-      s += T(72, mid, term, { size: 13, c: "blu b", max: 120 }) + T(144, mid, means, { a: "start", size: 13, max: 162 });
+      s += T(tx, mid, term, { size: 13, c: "blu b", max: x - 16 }) + T(x + 8, mid, means, { a: "start", size: 13, max: 298 - x });
     });
     return s;
   },
 
-  // the whole calculation: predict, cost, gradient descent, round and round until J stops
-  // shrinking, then out to use the trained model on a new house
-  slFlow(lb) {
-    const t = lb.sl.flow, box = (y, h, title) => R(84, y, 140, h, "", "", 8) + T(154, y + 16, title, { size: 13, c: "b", max: 128 });
-    // the training set: a little table of sizes x and real prices y
+  // a part's whole calculation: predict, cost, gradient descent, round and round until J stops shrinking, then out
+  // to use the trained model. Its formulas are FLOWS[part] (at the top of this file)
+  slFlow(lb, part = "lr") {
+    const f = FLOWS[part], t = { ...lb.sl.flow, ...lb.sl.flows?.[part] }, steps = [[t.p1, f.p1, "blu"], [t.p2, f.p2, "cor"], [t.p3, f.p3, "grn"]];
+    const hs = steps.map(([, lines]) => 24 + 22 * lines.length), gap = Math.min(20, (208 - hs[0] - hs[1] - hs[2]) / 2);
+    const ys = [6, 6 + hs[0] + gap, 6 + hs[0] + hs[1] + 2 * gap];
+    // the training set: a little table of inputs x and real answers y
     let s = R(8, 6, 52, 42, "fk", "", 6) + L(8, 22, 60, 22, "grid") + L(34, 6, 34, 48, "grid") + L(8, 35, 60, 35, "grid");
-    s += T(21, 18, "x", { size: 13, c: "blu b" }) + T(47, 18, "y", { size: 13, c: "grn b" }) + small(34, 62, t.data, { max: 56 }) + A(60, 22, 84, 22, "", 7);
-    s += box(6, 46, t.p1) + fx(154, 42, "ŷ^{(i)} = wx^{(i)} + b", { size: 15, c: "blu" }) + A(154, 52, 154, 72, "", 7);
-    s += box(72, 46, t.p2) + fx(154, 108, "J = 1/2m Σ (ŷ^{(i)} − y^{(i)})²", { size: 12.5, c: "cor" }) + A(154, 118, 154, 138, "", 7);
-    s += box(138, 76, t.p3) + fx(154, 177, "w = w − α ∂J/∂w", { size: 14, c: "grn" }) + fx(154, 199, "b = b − α ∂J/∂b", { size: 14, c: "grn" });
-    // back to the start: every round predicts again with the new w and b
-    s += P("M84,190 L76,190 Q70,190 70,184 L70,46 Q70,40 76,40 L78,40", "", "w3") + head(84, 40, 0, "", 7) + T(34, 126, t.loop, { size: 12, c: "b", max: 54 });
-    // once J stops shrinking, out of the loop after a round: the trained model prices a new house
-    s += A(224, 176, 240, 176, "", 7) + R(240, 72, 74, 142, "fk", "", 8) + T(277, 88, t.p4, { size: 13, c: "b", max: 66 });
-    s += small(277, 112, t.done, { max: 64 }) + T(277, 146, t.house, { size: 12.5, max: 64 }) + fx(277, 176, "f(100)", { size: 15, c: "blu" }) + T(277, 200, t.price, { size: 14, c: "blu b", max: 66 });
+    s += fx(21, 18, f.cols[0], { size: 13, c: "blu b" }) + fx(47, 18, f.cols[1], { size: 13, c: "grn b" }) + small(34, 62, t.data, { max: 56 }) + A(60, 22, 84, 22, "", 7);
+    // features on different scales are rescaled before training starts
+    if (f.scale) s += small(34, 78, t.scale, { max: 56, c: "b" }) + fx(34, 94, f.scale, { size: 11.5 });
+    steps.forEach(([title, lines, c], k) => {
+      s += R(84, ys[k], 140, hs[k], "", "", 8) + T(154, ys[k] + 16, title, { size: 13, c: "b", max: 128 });
+      lines.forEach(([v, size, more = ""], i) => s += fx(154, ys[k] + 36 + 22 * i, v, { size, c: `${c} ${more}` }));
+      if (k < 2) s += A(154, ys[k] + hs[k], 154, ys[k + 1], "", 7);
+    });
+    // back to the start: every round predicts again with the new weights
+    const yb = ys[2] + hs[2] - 22, mid = (40 + yb) / 2;
+    s += P(`M84,${yb} L76,${yb} Q70,${yb} 70,${yb - 6} L70,46 Q70,40 76,40 L78,40`, "", "w3") + head(84, 40, 0, "", 7) + T(34, mid + (f.scale ? 34 : 14), t.loop, { size: 12, c: "b", max: 54 });
+    // once J stops shrinking, out of the loop after a round: the trained model answers for a new example
+    const ya = ys[2] + 38, top = ys[1];
+    s += A(224, ya, 240, ya, "", 7) + R(240, top, 74, 214 - top, "fk", "", 8) + T(277, top + 16, t.p4, { size: 13, c: "b", max: 66 });
+    s += small(277, top + 40, t.done, { max: 64 }) + T(277, top + 74, t.house, { size: 12.5, max: 64 }) + fx(277, top + 104, f.use(lb.sl), { size: 14, c: "blu" }) + T(277, top + 128, t.price, { size: 14, c: "blu b", max: 66 });
     return s;
   },
 
   /* ---------- multiple linear regression ---------- */
+  // two houses of the same size, sold for very different prices: the size-only model from part 1
+  // (w = $3,000, b = $35,000) gives both the same price
+  slTwoHouses(lb) {
+    const t = lb.sl, w = t.twoHouses;
+    // a house: roof, walls, door; the new one has three bedroom windows, the old one a crooked roof, a crack and
+    // one boarded window
+    const house = (cx, old) => {
+      let h = P(old ? `M${cx - 44},44 L${cx + 5},13 L${cx + 44},40 Z` : `M${cx - 44},42 L${cx},12 L${cx + 44},42 Z`, "fk") + R(cx - 36, 42, 72, 46, "fk", "", 2);
+      h += R(cx - 6, 64, 12, 24, "ft", "thin", 1);
+      if (!old) return h + R(cx - 29, 52, 14, 11, "ft", "thin", 1) + R(cx + 15, 52, 14, 11, "ft", "thin", 1) + C(cx, 31, 5.5, "ft", "thin");
+      h += R(cx - 29, 52, 14, 11, "ft", "thin", 1) + L(cx - 31, 51, cx - 13, 64, "w3") + L(cx - 31, 64, cx - 13, 51, "w3");
+      return h + P(`M${cx + 22},43 L${cx + 18},54 L${cx + 25},62 L${cx + 20},74`, "", "thin") + P(`M${cx + 30},88 L${cx + 32},80 M${cx + 34},88 L${cx + 38},81 M${cx + 38},88 L${cx + 37},82`, "", "thin");
+    };
+    let s = L(160, 10, 160, 150, "dash thin faint");
+    [[80, false, w.newer, w.sold[0]], [240, true, w.older, w.sold[1]]].forEach(([cx, old, about, sold]) => {
+      s += (old ? `<g transform="rotate(3 ${cx} 88)">${house(cx, old)}</g>` : house(cx, old) + L(22, 66, 22, 96, "w3") + C(15, 64, 9, "ft") + C(29, 62, 9, "ft") + C(22, 52, 10, "ft")) + L(cx - 36, 96, cx + 36, 96, "thin") + L(cx - 36, 91, cx - 36, 101, "thin") + L(cx + 36, 91, cx + 36, 101, "thin");
+      s += T(cx, 113, "90 m²", { size: 14, c: "b" }) + small(cx, 128, about, { max: 140 }) + pill(cx, 147, sold, "fm", { on: true, size: 12.5 });
+    });
+    // the size-only model gives both the same guess
+    s += R(108, 168, 104, 30, "fb", "", 8) + fx(160, 188, "f(x) = wx + b", { size: 16, c: "on" });
+    s += A(108, 183, 92, 183, "blue-s", 6) + A(212, 183, 228, 183, "blue-s", 6);
+    s += T(56, 184, w.guess, { size: 15, c: "blu b", max: 66 }) + T(264, 184, w.guess, { size: 15, c: "blu b", max: 66 });
+    s += small(56, 200, w.tooLow, { c: "cor", max: 90 }) + small(264, 200, w.tooHigh, { c: "cor", max: 90 });
+    return s + small(160, 214, w.same, { c: "b", max: 300 });
+  },
   slFeatures(lb, step) {
-    const t = lb.sl, cx = [12, 70, 130, 184, 230, 308], top = 10, hh = 44, rh = 26;
+    const t = lb.sl, cx = [12, 36, 92, 154, 208, 252, 308], top = 10, hh = 44, rh = 26;
+    // the row number i first, as in the training set of part 1, then the features and the price
     const heads = [[t.wSize, "x_{1}"], [t.wBed, "x_{2}"], [t.wFloors, "x_{3}"], [t.wAge, "x_{4}"], [t.wPrice, "y"]];
-    const rows = [["48", "2", "1", "32", t.prices[0]], ["75", "3", "2", "40", t.prices[1]], ["92", "3", "2", "15", t.prices[2]]];
-    let s = R(12, top, 296, hh + rh * 3, "fk", "", 8) + R(12, top, 296, hh, step === 1 ? "fy" : "ft", "", 8) + (step === 2 ? R(14, top + hh + rh + 2, 292, rh - 4, "fy", "", 4) : "");
+    const rows = [["1", "48", "2", "1", "32", t.prices[0]], ["2", "75", "3", "2", "40", t.prices[1]], ["3", "92", "3", "2", "15", t.prices[2]]];
+    let s = R(12, top, 296, hh + rh * 3, "fk", "", 8) + R(12, top, 296, hh, "ft", "", 8);
+    s += step === 1 ? R(cx[1] + 2, top + 2, 308 - cx[1] - 4, hh - 4, "fy", "", 6) : R(14, top + 2, cx[1] - cx[0] - 4, hh - 4, "fy", "", 5) + R(14, top + hh + rh + 2, 292, rh - 4, "fy", "", 4);
     for (let r = 1; r < 3; r++) s += L(12, top + hh + r * rh, 308, top + hh + r * rh, "grid");
-    for (let c = 1; c < 5; c++) s += L(cx[c], top, cx[c], top + hh + rh * 3, "grid");
-    heads.forEach(([h, v], c) => s += T((cx[c] + cx[c + 1]) / 2, top + 18, h, { size: 13, c: `b ${step === 1 ? "on" : ""}`, max: cx[c + 1] - cx[c] - 8 }) + fx((cx[c] + cx[c + 1]) / 2, top + 37, v, { size: 15, c: step === 1 ? "on b" : "blu" }));
-    rows.forEach((row, r) => row.forEach((v, c) => s += T((cx[c] + cx[c + 1]) / 2, top + hh + r * rh + 18, v, { size: 14, max: cx[c + 1] - cx[c] - 10, c: r === 1 && step === 2 ? "on" : "" })));
-    if (step === 1) return s + fx(160, 176, "n = 4", { size: 22, c: "b" }) + small(160, 198, t.nFeatures);
-    s += C(157, top + hh + rh + 13, 12, "", "blue-s");
+    for (let c = 1; c < 6; c++) s += L(cx[c], top, cx[c], top + hh + rh * 3, "grid");
+    s += fx((cx[0] + cx[1]) / 2, top + 28, "i", { size: 15, c: `b ${step === 2 ? "on" : ""}` });
+    heads.forEach(([h, v], k) => {
+      const c = k + 1, mid = (cx[c] + cx[c + 1]) / 2;
+      s += T(mid, top + 18, h, { size: 13, c: `b ${step === 1 ? "on" : ""}`, max: cx[c + 1] - cx[c] - 6 }) + fx(mid, top + 37, v, { size: 15, c: step === 1 ? "on b" : "blu" });
+    });
+    rows.forEach((row, r) => row.forEach((v, c) => s += T((cx[c] + cx[c + 1]) / 2, top + hh + r * rh + 18, v, { size: 14, max: cx[c + 1] - cx[c] - 8, c: r === 1 && step === 2 ? "on" : "" })));
+    // n counts the features: four here, tens in real models
+    if (step === 1) return s + fx(160, 168, "n = 4", { size: 22, c: "b" }) + small(160, 188, t.nFeatures, { max: 200 }) + small(160, 204, t.realTens, { max: 200 });
+    s += C((cx[3] + cx[4]) / 2, top + hh + rh + 13, 12, "", "blue-s");
     return s + fx(20, 166, "*{x}^{(2)} = [75, 3, 2, 40]", { a: "start", size: 17 }) + fx(20, 198, "x_{3}^{(2)} = 2", { a: "start", size: 17, c: "blu" });
   },
   slMultiModel(lb) {
@@ -490,6 +565,11 @@ export default {
     const t = lb.sl, y = 56;
     let s = fx(40, y, "w_{j} = w_{j} − α", { size: 18 }) + frac(98, y - 4, "1", "m", { size: 16, w: 16 }) + fx(118, y + 4, "Σ", { size: 24 });
     s += fx(194, y, "(f(*{x}^{(i)}) − y^{(i)})", { size: 18 }) + fx(276, y, "x_{j}^{(i)}", { size: 18, c: "b blu" });
+    // the same parts as linear regression's update: the prediction, its error, times feature j, averaged over m houses
+    s += P(`M146,${y - 24} L146,${y - 30} L198,${y - 30} L198,${y - 24}`, "", "thin blue-s") + fx(172, y - 38, "ŷ^{(i)}", { size: 16, c: "blu b" });
+    s += L(142, y + 12, 246, y + 12, "coral-s w3") + small(194, y + 28, t.eachError, { c: "cor b", max: 110 });
+    s += L(262, y + 12, 292, y + 12, "blue-s w3") + small(277, y + 28, t.timesFeature, { c: "blu b", max: 60 });
+    s += L(86, y + 12, 130, y + 12, "w3") + small(108, y + 28, t.avg, { max: 84 });
     s += small(160, 104, t.forJ);
     [["w_{1}", 48], ["w_{2}", 104], ["w_{3}", 160], ["w_{4}", 216], ["b", 272]].forEach(([v, x], i) => {
       s += C(x, 148, 17, "fb") + L(x, 148, x + 9, 136, "on-s w3") + C(x, 148, 2.5, "fi", "on-s") + A(x + 26, 132, x + 26, 160, "blue-s", 6) + fx(x, 186, v, { size: 16 });
@@ -499,10 +579,22 @@ export default {
   slEngineer(lb) {
     const t = lb.sl;
     let s = R(50, 34, 170, 112, "fy", "", 4);
-    s += P("M112,108 L112,84 L136,66 L160,84 L160,108 Z", "fk") + R(130, 92, 10, 16, "ft", "thin", 1);
+    s += P("M112,92 L112,68 L136,50 L160,68 L160,92 Z", "fk") + R(130, 76, 10, 16, "ft", "thin", 1);
     s += L(50, 166, 220, 166, "thin") + L(50, 160, 50, 172, "thin") + L(220, 160, 220, 172, "thin") + fx(135, 190, t.frontage, { size: 16 });
     s += L(240, 34, 240, 146, "thin") + L(234, 34, 246, 34, "thin") + L(234, 146, 246, 146, "thin") + fx(250, 95, t.depth, { size: 16, a: "start" });
-    return s + fx(135, 132, t.area, { size: 16, c: "on b" });
+    return s + T(135, 118, t.area, { size: 15, c: "on b", max: 156 });
+  },
+  // location as a number: the address becomes the house's distance to the city centre
+  slLocation(lb) {
+    const t = lb.sl, w = t.location;
+    let s = R(10, 8, 300, 136, "ft", "thin", 10);
+    [[10, 52, 310, 52], [10, 104, 310, 104], [96, 8, 96, 144], [206, 8, 206, 144]].forEach(([a, b, c, e]) => s += L(a, b, c, e, "thin faint"));
+    s += C(70, 42, 10, "fy") + small(70, 70, w.centre, { c: "b", max: 110 });
+    s += P("M236,112 L236,98 L250,88 L264,98 L264,112 Z", "fk") + R(246, 102, 7, 10, "ft", "thin", 1);
+    s += L(80, 48, 232, 100, "dash w3 blue-s") + T(156, 66, w.km, { size: 16, c: "blu b halo" });
+    s += R(14, 158, 128, 30, "fk", "", 6) + T(78, 178, t.address, { size: 13, max: 118 }) + L(18, 173, 138, 173, "coral-s w3");
+    s += A(146, 173, 172, 173, "", 7) + R(178, 158, 128, 30, "fy", "", 6) + T(242, 178, w.distance, { size: 14, c: "on b", max: 118 });
+    return s + small(160, 210, w.caption, { max: 300 });
   },
   slPoly(lb) {
     const t = lb.sl, k = x => 60 + 130 * Math.exp(-(x - 40) / 70);
@@ -512,24 +604,60 @@ export default {
     s += P(crPath(xs.map(x => [x, f1(k(x))])), "", "blue-s w3");
     [[58, 154], [80, 138], [104, 112], [124, 104], [150, 84], [176, 82], [200, 70], [228, 72], [256, 62], [286, 66]].forEach(([x, y]) => s += C(x, y, 5, "fm"));
     s += small(250, 96, t.levels, { c: "blu b" });
-    return s + R(52, 154, 228, 32, "fk", "", 8) + fx(166, 176, "f(x) = w_{1}x + w_{2}√x + b", { size: 18 });
+    return s + R(52, 154, 228, 32, "fk", "", 8) + fx(166, 176, "f(x) = w_{1}x + w_{2}√{x} + b", { size: 18 });
   },
 
   /* ---------- feature scaling ---------- */
+  // powers stretch ranges fast: on a ruler to 90,000, x is a sliver, x² fills it and x³ runs far off the end; after
+  // scaling, all three share one short ruler
+  slPowerScales(lb) {
+    const t = lb.sl, w = t.powers, at = v => 46 + v * 254 / 90000;
+    let s = small(10, 14, t.before, { a: "start", c: "b" });
+    const row = (y, v) => fx(26, y + 10, v, { size: 15 });
+    s += row(22, "x") + R(at(0), 24, 4, 12, "fy", "thin", 1) + small(56, 34, w.x, { a: "start" });
+    s += row(44, "x^{2}") + R(at(900), 46, at(90000) - at(900), 12, "fy", "thin", 2);
+    s += row(66, "x^{3}") + R(at(27000), 68, at(90000) - at(27000), 12, "fc", "thin", 2) + A(300, 74, 316, 74, "coral-s w3", 6) + small(186, 78, w.x3, { c: "on b", max: 140 });
+    s += L(46, 90, 300, 90, "thin") + w.ticks.map((v, k) => L(at(k * 45000), 86, at(k * 45000), 94, "thin") + small(at(k * 45000), 106, v)).join("");
+    s += L(8, 116, 312, 116, "dash thin faint") + small(10, 132, t.after, { a: "start", c: "b" });
+    [["x", 140], ["x^{2}", 160], ["x^{3}", 180]].forEach(([v, y]) => s += row(y - 2, v) + R(70, y, 200, 12, "fb", "thin", 2));
+    s += L(70, 200, 270, 200, "thin") + L(70, 196, 70, 204, "thin") + L(270, 196, 270, 204, "thin");
+    return s + small(70, 214, w.unit[0]) + small(270, 214, w.unit[1]);
+  },
+  // size runs 30 to 300, bedrooms 0 to 5: on one ruler bedrooms is a sliver; with one α, w₁'s steps overshoot the
+  // bottom while w₂'s barely move
+  slTwoScales(lb) {
+    const t = lb.sl, w = t.scales, at = v => 20 + v * 280 / 300;
+    let s = L(20, 46, 300, 46, "thin") + [0, 100, 200, 300].map(v => L(at(v), 42, at(v), 50, "thin") + small(at(v), 66, String(v))).join("");
+    s += R(at(30), 36, at(300) - at(30), 18, "fy", "", 4) + T(174, 50, w.size, { size: 13, c: "on b", max: 220 });
+    s += R(at(0), 36, at(5) - at(0), 18, "fb", "thin", 1) + A(36, 22, 25, 34, "", 5) + small(40, 22, w.bed, { a: "start", c: "b", max: 120 });
+    s += small(160, 86, w.same, { c: "b", max: 200 });
+    // w₁: three long hops back and forth across the bottom; w₂: small hops, still far from it
+    const hop = (a, b, y, h, hs = 8) => P(`M${a},${y} Q${(a + b) / 2},${y - h} ${b},${y}`, "", "coral-s w3") + head(b, y, Math.atan2(h, (b - a) / 2), "coral-s", hs);
+    s += L(44, 132, 300, 132, "thin") + C(172, 132, 6, "fy") + hop(64, 268, 132, 40) + hop(268, 86, 132, 26) + hop(86, 248, 132, 12) + small(172, 120, t.bottom, { c: "b halo" });
+    s += fx(24, 137, "w_{1}", { size: 16 }) + small(172, 150, w.over, { c: "cor", max: 250 });
+    s += L(44, 188, 300, 188, "thin") + C(272, 188, 6, "fy") + small(272, 176, t.bottom, { c: "b" }) + [0, 1, 2, 3, 4].map(k => hop(60 + 12 * k, 72 + 12 * k, 188, 8, 5)).join("");
+    return s + fx(24, 193, "w_{2}", { size: 16 }) + small(172, 206, w.crawl, { c: "cor", max: 250 });
+  },
   slStretched(lb) {
     const t = lb.sl;
-    let s = half() + axes(14, 176, 152, 18) + fx(150, 190, "w_{1}", { a: "end", size: 14 }) + fx(20, 18, "w_{2}", { a: "start", size: 14 });
-    [[30, 76], [20, 52], [10, 28]].forEach(([rx, ry]) => s += EL(84, 98, rx, ry, rx === 10 ? "fy" : "", "thin"));
-    s += P("M58,30 L110,46 L60,62 L106,78 L66,92 L84,98", "", "coral-s w3");
+    // w₁ is size's weight and w₂ bedrooms', as in the card before
+    const names = x => small(x + 136, 170, `(${t.wSize})`, { a: "end", max: 70 }) + small(x + 22, 18, `(${t.wBed})`, { a: "start", max: 100 });
+    let s = half() + axes(14, 176, 152, 18) + fx(150, 190, "w_{1}", { a: "end", size: 14 }) + fx(20, 18, "w_{2}", { a: "start", size: 14 }) + names(14);
+    // a narrow valley: J changes fast along w₁ and slowly along w₂, so each step bounces from wall to wall
+    [[14, 70], [9, 48], [5, 26]].forEach(([rx, ry]) => s += EL(52, 96, rx, ry, rx === 5 ? "fy" : "", "thin"));
+    s += P("M38,32 L66,39 L38,46 L66,53 L39,60 L65,67 L40,74 L64,80 L43,86 L61,91 L48,94 L52,96", "", "coral-s w3");
+    // why it's narrow along w₁: from the bottom, a small nudge to w₁ crosses every ring, a long one along w₂ the same rings
+    s += A(55, 98, 74, 98, "", 6) + small(80, 94, t.valley.narrow, { a: "start", max: 70 });
+    s += A(52, 104, 52, 164, "", 6) + L(56, 146, 76, 142, "thin faint") + small(80, 138, t.valley.long, { a: "start", max: 70 });
     s += small(84, 196, t.before, { c: "b" }) + small(84, 212, t.zigzag, { c: "cor" });
-    s += axes(172, 176, 310, 18) + fx(308, 190, "w_{1}", { a: "end", size: 14 }) + fx(178, 18, "w_{2}", { a: "start", size: 14 });
+    s += axes(172, 176, 310, 18) + fx(308, 190, "w_{1}", { a: "end", size: 14 }) + fx(178, 18, "w_{2}", { a: "start", size: 14 }) + names(172);
     [60, 40, 20].forEach(r => s += C(242, 98, r, r === 20 ? "fy" : "", "thin"));
     s += A(196, 52, 238, 94, "blue-s w3", 8);
     return s + small(242, 196, t.after, { c: "b" }) + small(242, 212, t.straightDown, { c: "blu" });
   },
   slScale(lb, kind) {
     const t = lb.sl, top = 96, bot = 168;
-    const forms = { max: "x_{1} = x_{1} / 300", mean: "x_{1} = (x_{1} − μ_{1}) / (max − min)", z: "x_{1} = (x_{1} − μ_{1}) / σ_{1}" };
+    const forms = { max: "x_{1} = x_{1} / max_{1}", mean: "x_{1} = (x_{1} − μ_{1}) / (max_{1} − min_{1})", z: "x_{1} = (x_{1} − μ_{1}) / σ_{1}" };
     let s = R(30, 10, 260, 34, "fy", "", 8) + fx(160, 34, forms[kind], { size: 18, c: "on" });
     s += L(40, top, 284, top) + L(40, bot, 284, bot) + small(40, top - 12, t.original, { a: "start" }) + small(40, bot + 30, t.scaled, { a: "start" });
     const tx = v => 40 + v * .8;

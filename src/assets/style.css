@@ -313,7 +313,16 @@ figure.book-photo img { display: block; width: 100%; height: auto; border-radius
 .slide p a, .slide li a, .review p a { color: var(--blue); text-decoration: underline; text-underline-offset: 2px; }
 .slide p strong, .slide li strong { font-weight: 600; background: linear-gradient(transparent 58%, var(--mark) 0); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .slide p .math, .slide li .math { font-family: var(--hand); font-size: 1.3em; line-height: 1; letter-spacing: .02em; color: var(--blue); }
-.slide .math strong { background: none; font-weight: 400; -webkit-text-stroke: .05em currentColor; }
+/* a vector (**x** inside ~…~): an arrow over the letter, as the course writes it, drawn with borders since the fonts have no arrow */
+.slide .math strong { position: relative; display: inline-block; background: none; font-weight: 400; }
+.slide .math strong::before { content: ""; position: absolute; left: .1em; right: .12em; top: .06em; border-top: .06em solid currentColor; }
+.slide .math strong::after { content: ""; position: absolute; right: .1em; top: .015em; width: .13em; height: .13em; border-top: .06em solid currentColor; border-right: .06em solid currentColor; transform: rotate(45deg); }
+/* a square root: its sign drawn (layout.js) from the bottom up to the bar, the top border of what's under it */
+.slide .math .sqrt { position: relative; display: inline-block; padding-left: .5em; white-space: nowrap; }
+.slide .math .sqrt svg { position: absolute; left: 0; top: 0; width: .56em; height: 100%; overflow: visible; fill: none; stroke: currentColor; stroke-width: .07em; stroke-linecap: round; stroke-linejoin: round; }
+.slide .math .rad { position: absolute; left: 0; opacity: 0; }
+.slide .math .root { display: inline-block; line-height: 1; border-top: .07em solid currentColor; padding: .06em .04em 0 .03em; }
+.slide .math .low .root { line-height: .8; }
 .slide p code, .slide li code { padding: 1px 5px; border-radius: 6px; background: var(--chip); color: var(--ink); font: 0.88em/1 ui-monospace, Menlo, Consolas, monospace; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 
 .controls { display: flex; align-items: center; justify-content: space-between; gap: 10px; max-width: 540px; margin-top: 14px; }
@@ -492,6 +501,9 @@ figure.book-photo img { display: block; width: 100%; height: auto; border-radius
 .lbl.on { fill: var(--on); } .lbl.mut { fill: var(--ink-2); } .lbl.cor { fill: var(--coral); } .lbl.blu { fill: var(--blue); } .lbl.grn { fill: var(--green); }
 .lbl.b { font-weight: 700; }
 .lbl.halo { paint-order: stroke; stroke: var(--art); stroke-width: 5px; stroke-linejoin: round; }
+/* a mark that belongs to a label (a vector's arrow, a square root's sign), drawn in the label's colour */
+.mark { fill: none; stroke: var(--ink); stroke-width: 1.6px; stroke-linecap: round; stroke-linejoin: round; }
+.mark.on { stroke: var(--on); } .mark.mut { stroke: var(--ink-2); } .mark.cor { stroke: var(--coral); } .mark.blu { stroke: var(--blue); } .mark.grn { stroke: var(--green); }
 
 
 @media (prefers-reduced-motion: reduce) {

@@ -39,7 +39,9 @@ const DRAWING_CSS = `
 .sq{fill:${C.coral};fill-opacity:.2;stroke:${C.coral};stroke-width:1.4}
 .lbl{font-family:"Patrick Hand";font-size:15px;fill:${C.sketchInk}}
 .lbl.on{fill:${C.ink}}.lbl.mut{fill:${C.ink2}}.lbl.cor{fill:${C.coral}}.lbl.blu{fill:${C.blue}}.lbl.grn{fill:${C.green}}
-.lbl.halo{paint-order:stroke;stroke:${C.art};stroke-width:5px;stroke-linejoin:round}`;
+.lbl.halo{paint-order:stroke;stroke:${C.art};stroke-width:5px;stroke-linejoin:round}
+.mark{fill:none;stroke:${C.sketchInk};stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.mark.on{stroke:${C.ink}}.mark.mut{stroke:${C.ink2}}.mark.cor{stroke:${C.coral}}.mark.blu{stroke:${C.blue}}.mark.grn{stroke:${C.green}}`;
 
 // Greedy word wrap by estimated character width; the last line gets "…" if the text runs over. Non-breaking spaces hold words together.
 function wrap(text, perLine, maxLines) {
@@ -207,6 +209,19 @@ function advance(ch, face = "r") {
   return advances.get(key);
 }
 const textWidth = (s, face) => [...s].reduce((sum, ch) => sum + advance(ch, face), 0);
+// How wide a label is, in px at font size `size`, in the drawings' handwriting (Patrick Hand, with its fallback fonts),
+// measured the same way: for drawings that place a shape over part of a label, such as a vector's arrow
+const handAdvances = new Map();
+export function handWidth(s, size) {
+  return [...s].reduce((sum, ch) => {
+    if (!handAdvances.has(ch)) {
+      const box = t => new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="200"><text x="10" y="150" font-family="Patrick Hand" font-size="100" xml:space="preserve">${fallback(E(t), HAND)}</text></svg>`,
+        { font: { fontFiles: FONTS, loadSystemFonts: false, defaultFontFamily: "Patrick Hand" } }).getBBox()?.width || 0;
+      handAdvances.set(ch, (box(`x${ch}x`) - box("xx")) / 100);
+    }
+    return sum + handAdvances.get(ch) * size;
+  }, 0);
+}
 
 // A card's text as lines that fit `width` at font size `size`: paragraphs split on newlines, "- " lines as bullets
 // with a hanging indent, **bold** kept as a flag on each word; `code`, *italic* and [links](…) become plain words
