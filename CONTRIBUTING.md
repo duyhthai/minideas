@@ -2,13 +2,18 @@
 
 <img src="brand/minideas-icon.svg" alt="" width="64" align="right">
 
-Thanks for helping! Minideas is a bilingual (English / Vietnamese) site of illustrated explainers and book notes. You can write in English, Vietnamese or both: a page in one language appears on that language's site, and we can translate it later. Your name goes on what you write, with a link to your site if you like.
+Thanks for helping! Minideas is a bilingual (English / Vietnamese) site of illustrated explainers and book notes. You can write in English, Vietnamese or both: a page in one language appears on that language's site, and we can translate it later.
 
-## Your name on your work
+## Why write for Minideas
 
-Everything you write carries your name: on its page and on the preview card people see when they share the link. It also shows in the RSS feed and the newsletter.
+- **You'll remember it.** Explaining an idea in a few short cards shows you which parts you only half understood. The finished stack is notes you can come back to, and point others to.
+- **Your name on it, linked to you.** Your name appears on the page, on the preview card people see when they share the link, in the RSS feed and in the newsletter. It can link to your blog, portfolio, GitHub or LinkedIn, so readers who liked it can find more of your work.
+- **Something to share.** Post the link anywhere, or we can make images of your cards for you to post.
+- **Readers in two languages.** Write in English or Vietnamese, and it can be translated later.
+- **No drawing or code needed.** Send a draft and Minideas turns it into an illustrated card stack. If you know GitHub, you can build it yourself.
+- **It stays yours.** You keep the copyright and can publish it anywhere else too, such as your own blog.
 
-**Your name can link to you:** your blog, portfolio, GitHub or LinkedIn, any `https://` page. Readers who like what you wrote can find more of your work. Sending it [without GitHub](#writing-without-github), fill in "Your name and site" on the form; [with GitHub](#writing-with-github), it's the `by` line in your stack.
+**Your name can link to you:** any `https://` page. Sending it [without GitHub](#writing-without-github), fill in "Your name and site" on the form; [with GitHub](#writing-with-github), it's the `by` line in your stack.
 
 <table>
 <tr>
