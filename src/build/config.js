@@ -19,7 +19,7 @@ export const KIT_FORMS = { en: 10201800, vi: 10201799 };
 export const CONTACT_EMAIL = "hello@minideas.com";
 // The site's code, public on GitHub (linked from the footer), and its guide for writing for Minideas (linked from the
 // bottom of the Suggest page, whose form also takes the link to an article someone wrote)
-export const REPO_URL = "https://github.com/duyhthai/minideas";
+export const REPO_URL = "https://github.com/minideas/minideas";
 export const CONTRIBUTE_URL = `${REPO_URL}/blob/main/CONTRIBUTING.md`;
 // Who wrote every stack without a `by` (src/content.js gives them this one): a name, or { name, url }
 export const OWNER = { name: "Duy Thai", url: "https://github.com/duyhthai/" };

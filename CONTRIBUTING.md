@@ -54,7 +54,7 @@ You need [Node 22](https://nodejs.org/), [git](https://git-scm.com/) and a GitHu
    ```sh
    git clone https://github.com/<your-name>/minideas.git
    cd minideas
-   git remote add upstream https://github.com/duyhthai/minideas.git
+   git remote add upstream https://github.com/minideas/minideas.git
    git fetch upstream
    git checkout -b dev upstream/dev
    npm install

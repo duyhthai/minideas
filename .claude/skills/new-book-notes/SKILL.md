@@ -16,7 +16,7 @@ Read these first, and follow them over anything here that seems to disagree:
 
 ## 0. Where you're working
 
-- `git remote -v`: if `origin` is `duyhthai/minideas`, you're working for the owner: work on `dev`, commit there, and never merge into or push `main` (every push to `main` goes live). If there's an `upstream` remote, this is a contributor's fork: start a branch from `upstream/dev`.
+- `git remote -v`: if `origin` is `minideas/minideas`, you're working for the owner: work on `dev`, commit there, and never merge into or push `main` (every push to `main` goes live). If there's an `upstream` remote, this is a contributor's fork: start a branch from `upstream/dev`.
 - The dev server may be running on port 4321 (`lsof -i :4321`). Never kill it, and don't run `npm run build` while it runs. To build without touching `dist/`: `OUT_DIR=<scratch folder> node build.mjs`.
 
 ## 1. Settle the source
@@ -104,6 +104,6 @@ Fix what's clear-cut (a label that overflows, a missing caption, a panel sentenc
 ## 11. Finish
 
 - **For the owner:** one commit on `dev` that says what the book is and what's in it. Don't merge into `main`.
-- **For a contributor:** commit on their branch, push to their fork and open a pull request into `dev` (`gh pr create --repo duyhthai/minideas --base dev`).
+- **For a contributor:** commit on their branch, push to their fork and open a pull request into `dev` (`gh pr create --repo minideas/minideas --base dev`).
 
 Then report: what was added, what the review found and what you fixed, what still needs a decision (the review's judgment calls, photos left out, typos found), and that the Vietnamese should be read by a native speaker before it goes live.
